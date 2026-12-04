@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음탄탄 한국사 06 · 1~7장 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1f2430;
+    --muted: #5b6170;
+    --line: #e4d8c4;
+    --brand: #1f5f8b;
+    --brand-soft: #e7f2fa;
+    --good: #1b7a4a;
+    --good-bg: #e7f7ee;
+    --bad: #c13b32;
+    --bad-bg: #fdecea;
+    --accent: #d9852b;
+    --shadow: 0 8px 24px rgba(40, 30, 15, .08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #fff7e6, transparent), var(--bg);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  header.hero {
+    background: linear-gradient(160deg, #1c4e75, #2b7ea8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; }
+  header.hero p { margin: 0; opacity: .95; font-size: 1rem; }
+  .scorebar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .tabs button, .btn, .choice {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line) !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  .tab[aria-current="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand) !important;
+  }
+  .tab .done { font-weight: 600; font-size: .85em; opacity: .85; margin-left: 4px; }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 8px; font-size: 1.28rem; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .qcard {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px;
+    background: #fff;
+  }
+  .qnum {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .9rem;
+    margin-bottom: 8px;
+  }
+  .qtext { font-weight: 800; font-size: 1.12rem; margin: 0 0 12px; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    text-align: left;
+    background: #f7f4ee;
+    border: 2px solid #eadfcf !important;
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 56px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .choice:active { transform: scale(.99); }
+  .choice[disabled] { cursor: default; }
+  .choice.correct { background: var(--good-bg); border-color: var(--good) !important; color: #0f5132; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad) !important; color: #7a1f1a; }
+  .choice.missed { background: var(--good-bg); border-color: var(--good) !important; }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f3f7fb;
+    color: #243246;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--brand); }
+  .explain.ok { background: var(--good-bg); }
+  .explain.no { background: #fff6f5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    min-height: 50px;
+  }
+  .btn.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand) !important; }
+  .summary {
+    background: linear-gradient(180deg, #fff, #eef6fb);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  .summary h3 { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 18px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>처음탄탄 한국사 06 조선 후기</h1>
+      <p>1장부터 7장까지, 책 내용을 바탕으로 만든 퀴즈야. 보기를 누르면 바로 알려 줄게.</p>
+    </header>
+    <div class="scorebar">
+      <div class="pill" id="chapterScore">이 장 점수 0/0</div>
+      <div class="pill" id="totalScore">전체 점수 0/0</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="장 고르기"></nav>
+    <main class="panel" id="main"></main>
+    <footer>퀴즈는 『생각을 여는 처음탄탄 한국사 06 조선 후기』 본문을 보고 만들었어. 쪽수는 책의 인쇄 쪽수야.</footer>
+  </div>
+<script>
+const CHAPTERS = [
+  {
+    id: 1,
+    tab: "1장",
+    title: "1장. 조선군이 러시아군과 싸웠다고?",
+    lead: "병자호란 뒤 청나라와의 관계, 효종의 북벌론, 나선정벌을 떠올려 보자.",
+    questions: [
+      {
+        q: "1637년 병자호란이 끝난 뒤, 인조 임금의 두 아들 소현 세자와 봉림 대군은 어디로 끌려갔을까요?",
+        choices: ["일본으로 유학을 갔어", "청나라에 인질로 갔어", "제주도로 귀양을 갔어", "한양 궁궐을 지켰어"],
+        answer: 1,
+        explain: "인조의 두 아들은 청나라에 인질로 끌려가, 8년여 동안 선양(심양)에서 지냈어. (책 8쪽)"
+      },
+      {
+        q: "소현 세자와 봉림 대군이 청나라에서 지낸 일을, 함께 갔던 신하들이 기록한 책 이름은 무엇일까요?",
+        choices: ["하멜 표류기", "목민심서", "심양일기", "화성성역의궤"],
+        answer: 2,
+        explain: "그때의 인질 생활을 기록한 책이 『심양일기』야. (책 8쪽)"
+      },
+      {
+        q: "청나라에서 소현 세자가 가까이 지내며 서양의 과학 기술을 접하게 된 사람들은 누구일까요?",
+        choices: ["서양 선교사들", "일본 통신사들", "러시아 상인들", "제주도 어부들"],
+        answer: 0,
+        explain: "소현 세자는 청나라 왕족과 관리들, 서양 선교사들과 친하게 지내며 문물과 과학 기술을 접했어. 선교사는 외국에서 종교를 전하려고 온 사람을 말해. (책 9쪽)"
+      },
+      {
+        q: "조선으로 돌아온 봉림 대군이 나중에 오른 왕위, 그 임금의 이름은 무엇일까요?",
+        choices: ["영조", "정조", "현종", "효종"],
+        answer: 3,
+        explain: "봉림 대군이 바로 조선의 제17대 임금 효종이야. (책 9쪽)"
+      },
+      {
+        q: "효종 임금이 청나라를 정벌하겠다고 한 주장을 무엇이라고 했을까요?",
+        choices: ["탕평책", "북벌론", "금난전권", "나선정벌"],
+        answer: 1,
+        explain: "병자호란의 굴욕을 씻고, 임진왜란 때 조선을 도와준 명나라에 대한 의리를 지키자는 주장을 ‘북벌론’이라고 해. (책 9쪽)"
+      },
+      {
+        q: "청나라가 조선에 군대를 보내 달라고 요청한 까닭은 무엇일까요?",
+        choices: ["일본이 다시 쳐들어와서", "한양을 함께 짓고 싶어서", "러시아의 침입을 막지 못해서", "효종 임금을 만나고 싶어서"],
+        answer: 2,
+        explain: "1650년대에 러시아와 싸운 청나라는 러시아를 몰아내는 데 실패해서, 조선에 군대를 보내 달라고 했어. (책 10쪽)"
+      },
+      {
+        q: "청나라의 요청으로 조선이 보낸 군대가 특히 잘 다룬 무기는 무엇일까요?",
+        choices: ["조총", "활과 화살만", "대포만", "창만"],
+        answer: 0,
+        explain: "조선은 조총을 잘 다루는 군사들을 뽑아 군대를 만들어 보냈어. 조총은 임진왜란 전후로 우리나라에 보급되었어. (책 10쪽)"
+      },
+      {
+        q: "조선 군대가 청나라와 함께 러시아군을 이긴 일을 ‘나선정벌’이라고 한 이유는 무엇일까요?",
+        choices: ["싸움이 나선 모양의 강에서 벌어져서", "당시 러시아를 ‘나선’이라고 불렀어서", "조선 장군의 이름이 나선이어서", "나침반을 보고 길을 찾아서"],
+        answer: 1,
+        explain: "당시 러시아를 ‘나선’이라고 불렀기 때문에 ‘나선정벌’이라는 이름이 붙었어. (책 11쪽)"
+      },
+      {
+        q: "1653년 제주에 표류한 네덜란드 사람 하멜이, 나중에 조선에서의 일을 적어 유럽에 알린 책 이름은 무엇일까요?",
+        choices: ["심양일기", "하멜 표류기", "동국대지도", "대전통편"],
+        answer: 1,
+        explain: "하멜이 쓴 책이 바로 『하멜 표류기』야. 이 책으로 많은 유럽 사람들이 조선을 알게 되었어. (책 12쪽)"
+      }
+    ]
+  },
+  {
+    id: 2,
+    tab: "2장",
+    title: "2장. 상복 입는 기간을 두고 신하들이 다른 이유는?",
+    lead: "효종 임금이 세상을 떠난 뒤, 신하들이 왜 다투었는지 생각해 보자.",
+    questions: [
+      {
+        q: "1659년, 세상을 떠나자 신하들 사이에서 큰 논쟁이 벌어진 임금은 누구일까요?",
+        choices: ["인조", "효종", "영조", "정조"],
+        answer: 1,
+        explain: "효종이 왕위에 오른 지 10년 만에 세상을 떠나자, 신하들 사이에서 논쟁이 벌어졌어. (책 16쪽)"
+      },
+      {
+        q: "책에서 ‘대비’는 주로 어떤 사람을 가리킬까요?",
+        choices: ["새로 뽑힌 어린 관리", "이전 왕의 왕비로, 주로 왕의 어머니", "전쟁터에 나가는 장군", "시장에서 장사하는 상인"],
+        answer: 1,
+        explain: "대비는 이전 왕의 왕비로, 주로 왕의 어머니를 뜻해. 이때는 효종의 새어머니인 대비의 상복이 문제였어. (책 16쪽)"
+      },
+      {
+        q: "뜻을 같이하는 신하들끼리 모여 의견을 내는 모임을, 책에서는 무엇이라고 했을까요?",
+        choices: ["규장각", "시전", "붕당", "왜관"],
+        answer: 2,
+        explain: "뜻을 같이하는 신하들의 모임을 ‘붕당’이라고 해. (책 16쪽)"
+      },
+      {
+        q: "이조 전랑이라는 자리를 두고 신하들이 처음 갈라져 만든 붕당은 무엇일까요?",
+        choices: ["노론과 소론", "서인과 동인", "남인과 북인만", "시전과 난전"],
+        answer: 1,
+        explain: "이조 전랑에 누구를 임명할지를 두고 신하들은 ‘서인’과 ‘동인’으로 붕당을 이뤄 갈라졌어. 동인은 훗날 북인과 남인으로 또 나뉘었어. (책 16쪽)"
+      },
+      {
+        q: "효종이 세상을 떠났을 때, 서인은 대비가 상복을 얼마나 입어야 한다고 했을까요?",
+        choices: ["사흘만 입자", "1년 동안 입자", "3년 동안 입자", "평생 입자"],
+        answer: 1,
+        explain: "서인은 효종이 만아들이 아니기 때문에, 일반 양반의 법도에 따라 1년 동안 상복을 입으면 된다고 했어. (책 17쪽)"
+      },
+      {
+        q: "같은 때 남인은 대비의 상복을 얼마나 입어야 한다고 했을까요?",
+        choices: ["입지 않아도 된다", "한 달만 입자", "1년 동안 입자", "3년 동안 입자"],
+        answer: 3,
+        explain: "남인은 효종이 인조의 정당한 후계자로 왕이 되었으니, 왕을 일반 양반과 같이 취급할 수 없어 3년 동안 입는 것이 옳다고 했어. (책 17쪽)"
+      },
+      {
+        q: "첫 번째 논쟁이 길게 이어진 끝에, 받아들여진 주장은 누구의 주장이었을까요?",
+        choices: ["서인의 주장", "남인의 주장", "백성들의 주장", "청나라의 주장"],
+        answer: 0,
+        explain: "오랜 논쟁 끝에 서인의 주장이 받아들여졌어. (책 17쪽)"
+      },
+      {
+        q: "몇 년 뒤 다시 열린 두 번째 다툼에서, 당시 임금 현종은 누구의 편을 들었을까요?",
+        choices: ["서인", "남인", "어느 편도 들지 않았어", "청나라 사신"],
+        answer: 1,
+        explain: "현종은 이번에는 남인의 편을 들었어. 그래서 서인은 쫓겨나고, 남인이 권력을 잡게 되었어. (책 18쪽)"
+      },
+      {
+        q: "상복 입는 기간을 두고 벌어진 두 차례의 논쟁을 무엇이라고 할까요?",
+        choices: ["나선정벌", "탕평책", "예송 논쟁", "모내기 논쟁"],
+        answer: 2,
+        explain: "상복 입는 기간을 두고 벌어진 두 차례의 논쟁을 ‘예송 논쟁’이라고 해. (책 18쪽)"
+      },
+      {
+        q: "남인을 어떻게 처벌할지를 두고 서인이 둘로 갈라졌을 때, 두 모임의 이름은 무엇일까요?",
+        choices: ["동인과 서인", "노론과 소론", "시전과 난전", "북인과 남인만"],
+        answer: 1,
+        explain: "강하게 처벌하자고 한 쪽은 나이 많은 사람이 많아 ‘노론’, 온건하게 하자고 한 쪽은 젊은 사람이 많아 ‘소론’이라고 했어. (책 19쪽)"
+      }
+    ]
+  },
+  {
+    id: 3,
+    tab: "3장",
+    title: "3장. 독도를 지키기 위해 노력한 사람이 있다던데?",
+    lead: "어부 안용복이 울릉도와 독도를 지키려 한 이야기를 떠올려 보자.",
+    questions: [
+      {
+        q: "안용복은 어디에서 살던 어부였을까요?",
+        choices: ["한양의 궁궐 근처", "경상도 동래(부산)", "청나라 심양", "제주도 한라산"],
+        answer: 1,
+        explain: "안용복은 경상도 동래(부산)에 살던 어부였어. (책 22쪽)"
+      },
+      {
+        q: "안용복이 어려서부터 일본어를 잘하게 된 데에는, 가까운 어떤 곳이 있었기 때문일까요?",
+        choices: ["규장각", "성균관", "왜관", "수원 화성"],
+        answer: 2,
+        explain: "동래 가까운 곳에 왜관이 있어서, 안용복은 어려서부터 일본어를 잘했다고 해. 왜관은 조선에 들어온 일본인이 머물며 교류하던 곳이야. (책 22쪽)"
+      },
+      {
+        q: "안용복이 동료들과 울릉도에 갔다가 보고 화가 난 일은 무엇이었을까요?",
+        choices: ["조선 관리가 세금을 많이 받아서", "일본 어선이 불법으로 정박해 있어서", "섬에 나무가 하나도 없어서", "배가 너무 작아서"],
+        answer: 1,
+        explain: "울릉도에 갔다가 일본 어선이 불법으로 정박해 있는 것을 보고, 일본이 우리 땅을 침범한 것을 따지러 직접 일본으로 건너갔어. (책 23쪽)"
+      },
+      {
+        q: "안용복은 일본으로 몇 차례 건너갔을까요?",
+        choices: ["한 번도 가지 않았어", "딱 한 번", "두 차례", "열 차례"],
+        answer: 2,
+        explain: "안용복은 두 차례 일본으로 건너가, 일본 관리들 앞에서 당당히 울릉도와 독도가 우리 땅임을 확인 받고 돌아왔어. (책 23쪽)"
+      },
+      {
+        q: "조선 조정은 왜 안용복을 감옥에 가두었을까요?",
+        choices: ["물고기를 너무 많이 잡아서", "일본어를 해서", "평범한 백성이 관리라고 거짓말하고 일본과 영토 문제를 이야기해서", "독도에 집을 지어서"],
+        answer: 2,
+        explain: "안용복이 자신을 조선 관리로 소개한 게 문제가 되었어. 조정은 백성이 관리라고 거짓말하고 일본과 영토 문제를 이야기하고 온 셈이라고 본 거야. (책 23~24쪽)"
+      },
+      {
+        q: "울릉도와 독도가 우리 역사에 처음 등장하는 때는 언제일까요?",
+        choices: ["조선 후기", "임진왜란 때", "삼국 시대", "정조 임금 때"],
+        answer: 2,
+        explain: "울릉도와 독도가 우리 역사에 처음 등장하는 건 삼국 시대 때야. (책 24쪽)"
+      },
+      {
+        q: "조선 후기 지도 『동국대지도』에서, 독도의 옛 이름으로 적힌 것은 무엇일까요?",
+        choices: ["제주도", "강화도", "완도", "우산도"],
+        answer: 3,
+        explain: "『동국대지도』에는 동해에 울릉도와 우산도가 그려져 있어. 우산도는 독도의 옛 이름이야. (책 24쪽)"
+      },
+      {
+        q: "신라 지증왕 때 우산국을 정복했다고 전해지는 장군은 누구일까요?",
+        choices: ["이사부", "안용복", "정약용", "하멜"],
+        answer: 0,
+        explain: "지증왕이 신라를 다스릴 때 장군 이사부가 신라군을 이끌고 우산국을 정복했다는 기록이 남아 있어. 이 우산국이 오늘날 울릉도와 독도 일대야. (책 25쪽)"
+      },
+      {
+        q: "책의 보충 글에서, 고려 때 임시 수도가 되어 몽골군에 오래 맞선 섬은 어디일까요?",
+        choices: ["완도", "강화도", "울릉도", "독도"],
+        answer: 1,
+        explain: "강화도는 육지와 사이가 좁고 물살이 거세서, 고려가 임시 수도로 삼아 몽골군을 상대로 오래 저항할 수 있었어. (책 26쪽)"
+      }
+    ]
+  },
+  {
+    id: 4,
+    tab: "4장",
+    title: "4장. 영조가 탕평비를 세운 이유는?",
+    lead: "영조 임금이 붕당의 다툼을 줄이려고 한 일을 떠올려 보자.",
+    questions: [
+      {
+        q: "1724년에 즉위한 조선의 제21대 임금은 누구일까요?",
+        choices: ["효종", "현종", "영조", "정조"],
+        answer: 2,
+        explain: "1724년, 조선의 제21대 왕 영조가 즉위했어. (책 28쪽)"
+      },
+      {
+        q: "영조가 펼친 ‘탕평책’에서 ‘탕평’은 어떤 뜻일까요?",
+        choices: ["어느 쪽으로도 치우치지 않는다", "적을 빨리 물리친다", "세금을 많이 거둔다", "성을 높이 쌓는다"],
+        answer: 0,
+        explain: "‘탕평’은 ‘그 어느 쪽으로도 치우치지 않는다’는 뜻이야. 영조는 붕당끼리의 싸움을 없애겠다고 선언했어. (책 28쪽)"
+      },
+      {
+        q: "영조가 신하들과 탕평책을 논의할 때 상에 올랐다고 전해지는 음식 이름은 무엇일까요?",
+        choices: ["백김치", "탕평채", "인삼 단지", "보리밥"],
+        answer: 1,
+        explain: "여러 가지 재료가 골고루 어우러진 무침 요리에 ‘탕평채’라는 이름이 붙었다고 해. (책 28쪽)"
+      },
+      {
+        q: "영조는 관리를 어떻게 뽑으려 했을까요?",
+        choices: ["자기 붕당 사람만 높은 자리에 앉혔어", "붕당을 따지지 않고 고르게 관직에 임명했어", "청나라가 정해 준 사람만 뽑았어", "어린아이만 관리로 삼았어"],
+        answer: 1,
+        explain: "영조는 붕당을 따지지 않고 고르게 관직에 임명했어. (책 29쪽)"
+      },
+      {
+        q: "영조가 ‘탕평비’라는 커다란 비석을 세운 곳은 어디일까요?",
+        choices: ["수원 화성", "제주도", "성균관", "왜관"],
+        answer: 2,
+        explain: "영조는 성균관에 탕평비를 세웠어. 성균관 학생들이 장차 벼슬길에 올랐을 때, 어느 한 당파에 치우치지 말라는 뜻이 담겨 있어. (책 29~30쪽)"
+      },
+      {
+        q: "영조 임금은 얼마 동안 나라를 다스렸을까요?",
+        choices: ["1년", "10년", "52년", "100년"],
+        answer: 2,
+        explain: "영조는 무려 52년간 재위하며 나라를 다스렸어. (책 29쪽)"
+      },
+      {
+        q: "영조의 탕평책으로 붕당 사이의 다툼은 어떻게 되었을까요?",
+        choices: ["어느 정도 줄어들었지만, 완전히 끝나지는 못했어", "그 자리에서 바로 영원히 사라졌어", "오히려 더 커지기만 했어", "신하들이 모두 고향으로 돌아갔어"],
+        answer: 0,
+        explain: "영조의 노력으로 붕당 간의 대립은 어느 정도 해소되었어. 하지만 영조 역시 붕당 정치를 완전히 끝내지는 못했다고 해. (책 29쪽)"
+      },
+      {
+        q: "책에서는 조선 왕 가운데 가장 오래 살고, 가장 오래 왕위에 머문 사람으로 누구를 들었을까요?",
+        choices: ["인조", "효종", "영조", "사도 세자"],
+        answer: 2,
+        explain: "영조는 역대 조선 왕 중 가장 오래 살고, 가장 오래 왕위에 머문 왕이야. (책 31쪽)"
+      },
+      {
+        q: "책에서 말한 조선 시대 왕들의 평균 수명은 몇 살이었을까요?",
+        choices: ["20세", "46세", "80세", "100세"],
+        answer: 1,
+        explain: "할 일이 많아 쉬거나 잘 시간이 부족했던 조선 왕들의 평균 수명은 46세였다고 해. (책 32쪽)"
+      }
+    ]
+  },
+  {
+    id: 5,
+    tab: "5장",
+    title: "5장. 정조는 왜 수원 화성을 만들었을까?",
+    lead: "정조가 아버지 사도 세자를 생각하고 수원 화성을 쌓은 까닭을 떠올려 보자.",
+    questions: [
+      {
+        q: "사도 세자의 아버지는 누구일까요?",
+        choices: ["효종", "영조", "하멜", "이사부"],
+        answer: 1,
+        explain: "영조에게는 사도 세자라는 아들이 있었어. (책 34쪽)"
+      },
+      {
+        q: "영조가 사도 세자를 가둔 ‘뒤주’는 원래 무엇을 하는 물건일까요?",
+        choices: ["말을 타고 달리는 수레", "곡식을 보관하는 나무 상자", "책을 꽂는 책장", "다리를 놓는 배"],
+        answer: 1,
+        explain: "뒤주는 곡식을 보관하는 나무로 만든 상자야. 뒤주에 갇힌 사도 세자는 며칠 만에 세상을 떠났어. (책 34쪽)"
+      },
+      {
+        q: "영조가 세상을 떠난 뒤 왕이 된 정조는, 사도 세자와 어떤 사이일까요?",
+        choices: ["사도 세자의 아버지", "사도 세자의 아들", "사도 세자의 동생", "사도 세자의 스승"],
+        answer: 1,
+        explain: "정조는 영조의 손자이자 사도 세자의 아들이야. 정조는 비참하게 목숨을 잃은 아버지의 명예를 회복하고 싶어 했어. (책 35쪽)"
+      },
+      {
+        q: "정조는 아버지 사도 세자의 무덤을 어디로 옮기려 했을까요?",
+        choices: ["제주도 한라산", "청나라 베이징", "명당으로 알려진 수원 화산", "울릉도와 독도"],
+        answer: 2,
+        explain: "정조는 사도 세자의 무덤을 명당으로 알려진 수원 화산으로 옮기기로 했어. 명당은 풍수지리에서 좋은 기운이 있는 터를 말해. (책 35~36쪽)"
+      },
+      {
+        q: "수원 화성의 남문으로, 가장 크고 화려한 건물의 이름은 무엇일까요?",
+        choices: ["광화문", "팔달문", "숭례문", "왜관문"],
+        answer: 1,
+        explain: "수원 화성의 남문인 팔달문은 화성에서 가장 크고 화려한 건물이야. (책 36쪽)"
+      },
+      {
+        q: "정조는 수원 화성을 어떤 곳으로 삼아 새로운 조선을 만들려 했을까요?",
+        choices: ["정치, 군사, 경제의 새로운 중심", "오직 놀이공원", "청나라 사신만 머무는 곳", "농사를 금지하는 곳"],
+        answer: 0,
+        explain: "정조는 이곳을 정치, 군사, 경제의 새로운 중심으로 삼아 개혁 정치를 펼치겠다는 계획을 세웠어. (책 36쪽)"
+      },
+      {
+        q: "수원 화성을 쌓을 때, 무거운 물건을 쉽게 들어 올리려고 만든 새로운 기계는 무엇일까요?",
+        choices: ["조총", "배다리", "거중기", "뒤주"],
+        answer: 2,
+        explain: "무거운 물건을 쉽게 들어 올리는 ‘거중기’라는 새로운 기계를 만들어 공사에 활용했어. (책 37쪽)"
+      },
+      {
+        q: "10년은 걸릴 줄 알았던 수원 화성 공사는 실제로 얼마나 걸려 끝났을까요?",
+        choices: ["3년도 되지 않아 완성되었어", "꼭 10년이 걸렸어", "100년이 걸렸어", "아직 완성되지 못했어"],
+        answer: 0,
+        explain: "10년의 공사 기간을 예상했지만, 수원 화성은 3년도 되지 않아 완성되었어. (책 38쪽)"
+      },
+      {
+        q: "수원 화성을 세우는 과정을 하나하나 정리해 둔 책 이름은 무엇일까요?",
+        choices: ["하멜 표류기", "심양일기", "화성성역의궤", "목민심서"],
+        answer: 2,
+        explain: "『화성성역의궤』는 화성 공사에 대한 모든 것을 정리한 책이야. 이 책 덕분에 나중에 성을 옛 모습 그대로 되돌릴 수 있었어. (책 38쪽)"
+      },
+      {
+        q: "정조가 많은 사람과 한강을 빨리 건너려고, 배를 이어 만든 다리의 이름은 무엇일까요?",
+        choices: ["팔달문", "배다리", "탕평비", "왜관"],
+        answer: 1,
+        explain: "배를 연결해 강 위에 다리를 놓은 것을 ‘배다리’라고 해. 정조가 수원으로 행차할 때 한강을 건너는 데 쓰였어. (책 39쪽)"
+      }
+    ]
+  },
+  {
+    id: 6,
+    tab: "6장",
+    title: "6장. 정조는 조선을 어떻게 바꿨을까?",
+    lead: "규장각, 금난전권, 그리고 정약용과 함께한 개혁을 떠올려 보자.",
+    questions: [
+      {
+        q: "정조가 젊고 능력 있는 관리들을 모아 학문을 연구하게 하려고 만든 왕실 도서관은 어디일까요?",
+        choices: ["성균관만", "규장각", "왜관", "다산초당"],
+        answer: 1,
+        explain: "정조는 ‘규장각’이라는 왕실 도서관을 만들었어. 관리들은 왕과 함께 나라의 정책을 연구하고 토론했어. (책 43쪽)"
+      },
+      {
+        q: "규장각의 젊은 관리 가운데, 훗날 이름을 날린 사람으로 책에 나온 이는 누구일까요?",
+        choices: ["안용복", "하멜", "정약용", "이사부"],
+        answer: 2,
+        explain: "정조가 뽑은 젊은 관리 중에는 정약용 등 훗날 이름을 날린 인물들이 있었어. (책 43쪽)"
+      },
+      {
+        q: "정조가 조선의 주요 법전인 『경국대전』과 『속대전』 등을 한데 묶어 정리한 책은 무엇일까요?",
+        choices: ["대전통편", "하멜 표류기", "동국대지도", "심양일기"],
+        answer: 0,
+        explain: "『대전통편』은 정조 시기 조선의 주요 법전을 한데 묶어 정리한 책이야. (책 43쪽)"
+      },
+      {
+        q: "정조 이전에는 서얼이 응시할 수 없었던 과거 시험은 무엇이었을까요?",
+        choices: ["무만 보는 놀이 대회", "문과", "수영 시험", "요리 시험"],
+        answer: 1,
+        explain: "서얼은 본처의 자식이 아니라는 이유로, 문신을 뽑는 과거 시험인 문과에 응시할 수 없었어. 정조는 학문이 뛰어난 서얼이 관직에 나올 수 있도록 했어. (책 44쪽)"
+      },
+      {
+        q: "한양 종로에서 나라의 허가를 받고 장사하며, 난전을 단속할 수 있던 상인을 무엇이라고 했을까요?",
+        choices: ["시전 상인", "암행어사", "선교사", "붕당"],
+        answer: 0,
+        explain: "정조가 즉위하기 전까지만 해도, 한양에서 가장 번화한 종로에서 장사할 수 있는 건 나라에서 허가를 내준 시전 상인뿐이었어. (책 44쪽)"
+      },
+      {
+        q: "시전 상인이 난전(허가 없이 하는 장사)을 단속할 수 있던 권리를 무엇이라고 했을까요?",
+        choices: ["북벌론", "탕평책", "금난전권", "모내기법"],
+        answer: 2,
+        explain: "시전 상인들이 난전을 단속할 수 있는 권한을 ‘금난전권’이라고 해. (책 45쪽)"
+      },
+      {
+        q: "정조가 금난전권을 폐지한 뒤에 나타난 변화로, 책에 나온 내용은 무엇일까요?",
+        choices: ["장사가 모두 금지되었어", "많은 상인이 자유롭게 장사할 수 있어 상업이 더 활기를 띠었어", "모든 시장이 문을 닫았어", "농사를 지을 수 없게 되었어"],
+        answer: 1,
+        explain: "정조는 금난전권을 폐지해 많은 상인이 자유롭게 장사할 수 있게 했어. 그 덕분에 상업은 더욱 활기를 띠게 되었어. (책 45쪽)"
+      },
+      {
+        q: "정약용이 처음 정조 임금의 눈에 띄게 된 때는 언제일까요?",
+        choices: ["성균관 유생이던 때, 정조가 낸 시험에서 뛰어난 답을 해서", "청나라 인질로 있을 때", "울릉도에서 물고기를 잡을 때", "왕이 된 다음에야 처음 만났을 때"],
+        answer: 0,
+        explain: "정약용이 성균관 유생이던 때로 거슬러 올라가. 정조가 직접 문제를 낸 시험에서 뛰어난 답을 해서 눈에 띄었어. (책 46쪽)"
+      },
+      {
+        q: "정조가 세상을 떠난 뒤, 정약용이 오래 유배 생활을 한 곳은 어디일까요?",
+        choices: ["청나라 심양", "전라도 강진", "일본 나가사키", "러시아"],
+        answer: 1,
+        explain: "정조가 세상을 떠나자마자 정약용은 유배를 가게 되었어. 오늘날 전라도 강진에서 오래 유배 생활을 했고, 다산초당에서 책을 썼어. (책 47쪽)"
+      },
+      {
+        q: "유배 중에 정약용이, 지방 관리가 백성을 어떻게 다스려야 하는지 설명하며 쓴 책은 무엇일까요?",
+        choices: ["심양일기", "화성성역의궤", "목민심서", "하멜 표류기"],
+        answer: 2,
+        explain: "정약용은 좌절하지 않고 『목민심서』와, 공평하게 사건 수사를 강조한 『흠흠신서』 등을 이 시기에 썼어. (책 47쪽)"
+      }
+    ]
+  },
+  {
+    id: 7,
+    tab: "7장",
+    title: "7장. 모내기가 널리 퍼져 나갔다고?",
+    lead: "모내기법과 직파법, 그리고 농사와 먹거리의 변화를 떠올려 보자.",
+    questions: [
+      {
+        q: "모내기법을 다른 말로 무엇이라고 할까요?",
+        choices: ["북벌론", "이앙법", "금난전권", "탕평책"],
+        answer: 1,
+        explain: "조선 후기에는 모내기법(이앙법)이 전국으로 보급되었어. (책 50쪽)"
+      },
+      {
+        q: "모내기법은 어떤 농사 방법일까요?",
+        choices: ["볍씨를 못자리에서 키우다 싹이 트면 논에 옮겨 심는 방법", "산속에 나무를 심는 방법", "바다에서 소금을 만드는 방법", "말을 타고 씨를 뿌리는 방법"],
+        answer: 0,
+        explain: "모내기란 볍씨를 별도의 장소에서 키우다가 싹이 트면 논으로 옮겨 심는 방법이야. (책 50쪽)"
+      },
+      {
+        q: "모내기를 하기 전, 5월까지 비어 있는 논에서 키울 수 있었다고 책에 나온 작물은 무엇일까요?",
+        choices: ["바나나", "보리", "사과나무", "대나무"],
+        answer: 1,
+        explain: "모내기를 하는 5월 전까지는 논이 비어 있으니 보리 같은 다른 작물을 키울 수 있었어. (책 50쪽)"
+      },
+      {
+        q: "나라에서 오랫동안 모내기법을 금지한 이유로, 책에 나온 내용은 무엇일까요?",
+        choices: ["모내기가 너무 재미있어서", "가뭄으로 물이 부족하면 벼가 말라 죽을 수 있어서", "벼가 너무 많이 열려서", "소가 싫어해서"],
+        answer: 1,
+        explain: "모내기를 하려면 논에 물을 대고 모를 옮겨 심어야 하는데, 가뭄으로 물이 부족하면 벼가 완전히 말라 죽을 수 있었어. (책 50~51쪽)"
+      },
+      {
+        q: "땅에 직접 씨앗을 뿌려 벼를 재배하는 방법을 무엇이라고 할까요?",
+        choices: ["직파법", "배다리법", "탕평법", "인질법"],
+        answer: 0,
+        explain: "직파법은 땅에 직접 씨앗을 뿌려 벼를 재배하는 농사 방법이야. 잡초를 뽑는 데 노동력이 많이 들고, 가뭄이 들어도 피해가 적었어. (책 51쪽)"
+      },
+      {
+        q: "책에서 말한 모내기법의 장점으로 알맞은 것은 무엇일까요?",
+        choices: ["수확량이 적고 일손이 훨씬 많이 든다", "직파법보다 수확량이 많고 노동력도 덜 든다", "물을 전혀 필요하지 않다", "벼 대신 돌만 심는다"],
+        answer: 1,
+        explain: "모내기법은 직파법보다 수확량이 많고 노동력도 덜 들었어. 다만 가뭄에는 취약했어. (책 51쪽)"
+      },
+      {
+        q: "조정에서는 어떤 농사 방법을 장려했을까요?",
+        choices: ["직파법", "모내기법만", "농사를 짓지 않는 것", "외국에 가서 농사짓는 것"],
+        answer: 0,
+        explain: "이런 이유로 조정에서는 직파법을 장려했어. 그런데도 모내기법은 쌀을 많이 생산할 수 있었기 때문에 전국으로 퍼져 나갔어. (책 52쪽)"
+      },
+      {
+        q: "모내기법이 널리 퍼지면서 나타난 변화로, 책에 나온 것은 무엇일까요?",
+        choices: ["모든 농민이 한꺼번에 부자가 되었어", "한 사람이 농사지을 수 있는 땅이 넓어지고, 생산량이 늘었어", "논이 모두 사라져 버렸어", "쌀을 전혀 거둘 수 없게 되었어"],
+        answer: 1,
+        explain: "농민 한 사람이 농사지을 수 있는 땅이 넓어졌고, 농업 생산량이 늘면서 재산을 모은 농민이 일부 나타나기도 했어. 하지만 대부분의 농민들은 여전히 가난에 시달렸대. (책 52쪽)"
+      },
+      {
+        q: "이 무렵 외국에서 새로 들어온 작물로, 책에 함께 나온 것은 무엇일까요?",
+        choices: ["고구마, 감자, 고추", "바나나, 파인애플, 코코넛", "밀만", "벼만"],
+        answer: 0,
+        explain: "이 무렵 조선에는 고구마, 감자, 고추 같은 새로운 농작물이 외국에서 들어왔어. (책 52쪽)"
+      }
+    ]
+  }
+];
+
+const state = { chapter: 1, answers: {} };
+
+function $(id) { return document.getElementById(id); }
+
+function totalCount() {
+  return CHAPTERS.reduce(function(sum, ch) { return sum + ch.questions.length; }, 0);
+}
+
+function chapterById(id) {
+  for (let i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return CHAPTERS[0];
+}
+
+function key(chId, qi) { return chId + "-" + qi; }
+
+function scoreChapter(ch) {
+  let ok = 0, done = 0;
+  ch.questions.forEach(function(q, i) {
+    const a = state.answers[key(ch.id, i)];
+    if (typeof a === "number") {
+      done += 1;
+      if (a === q.answer) ok += 1;
+    }
+  });
+  return { ok: ok, done: done, total: ch.questions.length };
+}
+
+function scoreAll() {
+  let ok = 0, done = 0;
+  CHAPTERS.forEach(function(ch) {
+    const s = scoreChapter(ch);
+    ok += s.ok; done += s.done;
+  });
+  return { ok: ok, done: done, total: totalCount() };
+}
+
+function updateScores() {
+  const ch = chapterById(state.chapter);
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  $("chapterScore").textContent = "이 장 점수 " + s.ok + "/" + s.total + (s.done < s.total ? " (푼 문제 " + s.done + ")" : "");
+  $("totalScore").textContent = "전체 점수 " + t.ok + "/" + t.total;
+}
+
+function renderTabs() {
+  const nav = $("tabs");
+  nav.innerHTML = "";
+  CHAPTERS.forEach(function(ch) {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    const s = scoreChapter(ch);
+    b.setAttribute("aria-current", ch.id === state.chapter ? "true" : "false");
+    b.textContent = ch.tab;
+    if (s.done === s.total) {
+      const span = document.createElement("span");
+      span.className = "done";
+      span.textContent = " " + s.ok + "/" + s.total;
+      b.appendChild(span);
+    }
+    b.addEventListener("click", function() {
+      state.chapter = ch.id;
+      render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function render() {
+  const ch = chapterById(state.chapter);
+  const main = $("main");
+  main.innerHTML = "";
+  const h2 = document.createElement("h2");
+  h2.textContent = ch.title;
+  const lead = document.createElement("p");
+  lead.className = "lead";
+  lead.textContent = ch.lead;
+  main.appendChild(h2);
+  main.appendChild(lead);
+
+  ch.questions.forEach(function(q, qi) {
+    const card = document.createElement("article");
+    card.className = "qcard";
+    card.id = "q-" + ch.id + "-" + qi;
+    const num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = "문제 " + (qi + 1);
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.textContent = q.q;
+    const box = document.createElement("div");
+    box.className = "choices";
+    const chosen = state.answers[key(ch.id, qi)];
+    const locked = typeof chosen === "number";
+    q.choices.forEach(function(label, ci) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = ["①","②","③","④"][ci] + "  " + label;
+      if (locked) {
+        btn.disabled = true;
+        if (ci === q.answer) btn.classList.add(chosen === ci ? "correct" : "missed");
+        if (ci === chosen && chosen !== q.answer) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function() { pick(ch.id, qi, ci); });
+      }
+      box.appendChild(btn);
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    if (locked) {
+      const good = chosen === q.answer;
+      exp.classList.add("show", good ? "ok" : "no");
+      exp.textContent = (good ? "정답이야! " : "아쉽다. ") + q.explain;
+    }
+    card.appendChild(num);
+    card.appendChild(text);
+    card.appendChild(box);
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  const h3 = document.createElement("h3");
+  if (s.done === s.total) {
+    h3.textContent = s.ok === s.total ? "이 장을 모두 맞혔어! 정말 잘했어." : "이 장을 다 풀었어. " + s.ok + "개 맞혔어.";
+  } else {
+    h3.textContent = "보기를 누르면 바로 정답을 알려 줄게. " + (s.total - s.done) + "문제가 남았어.";
+  }
+  const p = document.createElement("p");
+  p.textContent = "이 장 " + s.ok + "/" + s.total + " · 전체 " + t.ok + "/" + t.total;
+  sum.appendChild(h3);
+  sum.appendChild(p);
+  if (t.done === t.total) {
+    const done = document.createElement("p");
+    done.innerHTML = "<strong>1장부터 7장까지 모두 풀었구나!</strong> 전체 " + t.ok + "개 맞혔어.";
+    sum.appendChild(done);
+  }
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn";
+  retry.textContent = "이 장 다시 풀기";
+  retry.addEventListener("click", function() { resetChapter(ch.id); });
+  const retryAll = document.createElement("button");
+  retryAll.type = "button";
+  retryAll.className = "btn secondary";
+  retryAll.textContent = "모든 장 다시 풀기";
+  retryAll.addEventListener("click", function() { resetAll(); });
+  actions.appendChild(retry);
+  actions.appendChild(retryAll);
+  const next = nextChapter(ch.id);
+  if (next) {
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "btn secondary";
+    nb.textContent = next.tab + "으로";
+    nb.addEventListener("click", function() {
+      state.chapter = next.id;
+      render();
+      window.scrollTo(0, 0);
+    });
+    actions.appendChild(nb);
+  }
+  sum.appendChild(actions);
+  main.appendChild(sum);
+
+  renderTabs();
+  updateScores();
+}
+
+function nextChapter(id) {
+  for (let i = 0; i < CHAPTERS.length - 1; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i + 1];
+  return null;
+}
+
+function pick(chId, qi, ci) {
+  const k = key(chId, qi);
+  if (typeof state.answers[k] === "number") return;
+  state.answers[k] = ci;
+  render();
+  const el = document.getElementById("q-" + chId + "-" + qi);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetChapter(id) {
+  Object.keys(state.answers).forEach(function(k) {
+    if (k.indexOf(id + "-") === 0) delete state.answers[k];
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function resetAll() {
+  state.answers = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
