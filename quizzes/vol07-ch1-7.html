@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음탄탄 한국사 07 · 1~7장 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1f2430;
+    --muted: #5b6170;
+    --line: #e4d8c4;
+    --brand: #1f5f8b;
+    --brand-soft: #e7f2fa;
+    --good: #1b7a4a;
+    --good-bg: #e7f7ee;
+    --bad: #c13b32;
+    --bad-bg: #fdecea;
+    --accent: #d9852b;
+    --shadow: 0 8px 24px rgba(40, 30, 15, .08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #fff7e6, transparent), var(--bg);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  header.hero {
+    background: linear-gradient(160deg, #1c4e75, #2b7ea8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; }
+  header.hero p { margin: 0; opacity: .95; font-size: 1rem; }
+  .scorebar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .tabs button, .btn, .choice {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line) !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  .tab[aria-current="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand) !important;
+  }
+  .tab .done { font-weight: 600; font-size: .85em; opacity: .85; margin-left: 4px; }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 8px; font-size: 1.28rem; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .qcard {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px;
+    background: #fff;
+  }
+  .qnum {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .9rem;
+    margin-bottom: 8px;
+  }
+  .qtext { font-weight: 800; font-size: 1.12rem; margin: 0 0 12px; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    text-align: left;
+    background: #f7f4ee;
+    border: 2px solid #eadfcf !important;
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 56px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .choice:active { transform: scale(.99); }
+  .choice[disabled] { cursor: default; }
+  .choice.correct { background: var(--good-bg); border-color: var(--good) !important; color: #0f5132; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad) !important; color: #7a1f1a; }
+  .choice.missed { background: var(--good-bg); border-color: var(--good) !important; }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f3f7fb;
+    color: #243246;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--brand); }
+  .explain.ok { background: var(--good-bg); }
+  .explain.no { background: #fff6f5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    min-height: 50px;
+  }
+  .btn.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand) !important; }
+  .summary {
+    background: linear-gradient(180deg, #fff, #eef6fb);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  .summary h3 { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 18px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>처음탄탄 한국사 07 개항기</h1>
+      <p>1장부터 7장까지, 책 내용을 바탕으로 만든 퀴즈야. 보기를 누르면 바로 알려 줄게.</p>
+    </header>
+    <div class="scorebar">
+      <div class="pill" id="chapterScore">이 장 점수 0/0</div>
+      <div class="pill" id="totalScore">전체 점수 0/0</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="장 고르기"></nav>
+    <main class="panel" id="main"></main>
+    <footer>퀴즈는 『생각을 여는 처음탄탄 한국사 07 개항기』 1~7장(7권 전반부) 본문을 보고 만들었어. 쪽수는 책의 인쇄 쪽수야.</footer>
+  </div>
+<script>
+const CHAPTERS = [
+  {
+    "id": 1,
+    "tab": "1장",
+    "title": "1장. 경복궁을 다시 지었다고?",
+    "lead": "어린 고종을 대신해 나라를 다스린 흥선대원군, 그리고 경복궁 공사 이야기를 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1863년 철종 임금이 세상을 떠난 뒤, 12살의 나이로 왕위에 오른 사람은 누구일까요?",
+        "choices": [
+          "고종",
+          "순조",
+          "영조",
+          "정조"
+        ],
+        "answer": 0,
+        "explain": "1863년 철종이 세상을 떠나자, 흥선군 이하응의 둘째 아들이 왕이 되었어. 바로 고종이야. 고종은 당시 열두 살이었어. (책 8쪽)"
+      },
+      {
+        "q": "고종이 어려서 왕이 되자, 할머니가 고종을 도와 왕실의 어른으로서 나라를 돌보았어. 이것을 무엇이라고 할까요?",
+        "choices": [
+          "북벌론",
+          "수렴청정",
+          "과거 시험",
+          "친정"
+        ],
+        "answer": 1,
+        "explain": "수렴청정은 조선 시대에 왕이 어린 나이로 즉위했을 때, 왕의 어머니나 할머니 같은 왕실의 여자 어른이 왕을 도와 나라일을 돌보는 것을 말해. (책 8쪽)"
+      },
+      {
+        "q": "세도 가문이 장악해 온 기구로, 흥선대원군이 없앤 것은 무엇일까요?",
+        "choices": [
+          "집현전",
+          "규장각",
+          "비변사",
+          "성균관"
+        ],
+        "answer": 2,
+        "explain": "비변사는 전쟁처럼 군사적으로 중요한 일이 생겼을 때 신하들이 모여 회의하던 임시 기구였는데, 임진왜란 이후 의정부를 대신해 나라의 중요한 일을 정했어. 흥선대원군은 세도 가문이 장악해 온 이 비변사를 없앴어. (책 8~9쪽)"
+      },
+      {
+        "q": "‘삼정’은 무엇을 합쳐서 부르는 말일까요?",
+        "choices": [
+          "왕, 신하, 백성",
+          "농사, 장사, 고기잡이",
+          "궁궐, 성, 다리",
+          "전정, 군정, 환곡"
+        ],
+        "answer": 3,
+        "explain": "삼정은 전정, 군정, 환곡을 합쳐서 부르는 말이야. 삼정은 조선 후기 백성들이 부담했던 가장 대표적인 세금이자 국가 재정의 주요 수입이었어. (책 9쪽)"
+      },
+      {
+        "q": "흥선대원군이 평민만 내던 군포를 양반을 포함해 모든 가구에 똑같이 부과한 제도는 무엇일까요?",
+        "choices": [
+          "호포제",
+          "사창제",
+          "과거제",
+          "대동법"
+        ],
+        "answer": 0,
+        "explain": "호포제는 양반을 포함해 모든 가구마다 군포를 똑같이 부과하는 제도야. 농민의 부담이 줄고 국가 재정에 여유가 생겼지만, 군포를 물게 된 양반들은 크게 반발했어. (책 10쪽)"
+      },
+      {
+        "q": "흥선대원군이 지방관이 운영하던 환곡 대신, 마을 단위로 공동 운영하게 한 제도는 무엇일까요?",
+        "choices": [
+          "당백전",
+          "사창제",
+          "호포제",
+          "원납전"
+        ],
+        "answer": 1,
+        "explain": "흥선대원군은 환곡 대신 마을 단위로 공동 운영하는 사창제를 실시했어. 지방관 대신 각 고을에서 존경 받는 양반을 뽑아 사창을 관리하게 했지. (책 11쪽)"
+      },
+      {
+        "q": "서원의 횡포가 심해지자, 흥선대원군은 전국에 몇 개의 서원만 남기고 나머지는 없앴을까요?",
+        "choices": [
+          "500개",
+          "3개",
+          "47개",
+          "하나도 남기지 않았어"
+        ],
+        "answer": 2,
+        "explain": "서원이 땅과 노비를 거느리고 세금을 내지 않고, 백성에게 돈과 물품을 마구 거두자 흥선대원군은 전국에 47개의 서원만 남기고 나머지는 없앴어. (책 11쪽)"
+      },
+      {
+        "q": "경복궁을 다시 짓기 위해 흥선대원군이 발행한, 상평통보의 100배 가치를 가진 돈은 무엇일까요?",
+        "choices": [
+          "원납전",
+          "은화",
+          "엽전",
+          "당백전"
+        ],
+        "answer": 3,
+        "explain": "공사비를 마련하려고 흥선대원군은 당백전이라는 고액 화폐를 발행했어. 당백전은 상평통보의 100배 가치를 가진 돈이었어. (책 12쪽)"
+      },
+      {
+        "q": "당백전이 유통된 뒤, 백성들의 생활은 어떻게 되었을까요?",
+        "choices": [
+          "물가가 엄청나게 올라 생활이 어려워졌어",
+          "물가가 내려 모두 부자가 되었어",
+          "아무 변화도 없었어",
+          "돈을 쓸 필요가 없어졌어"
+        ],
+        "answer": 0,
+        "explain": "당백전처럼 높은 가치를 가진 돈이 시장에 많아지자 돈의 가치는 떨어지고 물가가 올랐어. 당백전이 유통된 기간은 반년 정도였지만 물가가 엄청나게 올라 백성들의 생활은 어려워졌고, 많은 백성이 흥선대원군을 원망하게 되었어. (책 12~13쪽)"
+      },
+      {
+        "q": "경복궁 공사를 풍자하며, 당시 고된 노동과 무거운 세금으로 고통받던 백성의 고달픔을 담은 민요는 무엇일까요?",
+        "choices": [
+          "아리랑",
+          "경복궁 타령",
+          "강강술래",
+          "쾌지나칭칭나네"
+        ],
+        "answer": 1,
+        "explain": "민요 〈경복궁 타령〉은 흥선대원군이 경복궁을 다시 지을 때 불리기 시작했다고 해. 노랫말에는 당시 고된 노동과 무거운 세금으로 공공 일터에 있던 백성의 고달픔과 흥선대원군을 향한 풍자가 담겨 있어. (책 14쪽)"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "tab": "2장",
+    "title": "2장. 척화비에는 뭐라고 적혀 있었을까?",
+    "lead": "서양 세력이 조선에 다가온 일, 병인양요와 신미양요, 그리고 척화비를 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1860년, 영국과 프랑스 연합군이 점령한 청나라의 수도는 어디일까요?",
+        "choices": [
+          "베이징",
+          "도쿄",
+          "평양",
+          "한양"
+        ],
+        "answer": 0,
+        "explain": "1860년 영국과 프랑스 연합군이 청나라의 수도 베이징을 점령했어. 이 소식을 들은 조선 사람들은 깜짝 놀랐어. (책 16쪽)"
+      },
+      {
+        "q": "영국과 프랑스, 미국 등 서양 강대국이 조선에 요구한 것은 무엇일까요?",
+        "choices": [
+          "경복궁 공사",
+          "통상 수교",
+          "서원 정리",
+          "과거 시험"
+        ],
+        "answer": 1,
+        "explain": "서양 강대국은 여러 나라에 통상 수교를 요구했어. 통상 수교는 나라와 나라 사이에 외교 관계를 맺고 서로 교역하는 것을 뜻해. (책 16쪽)"
+      },
+      {
+        "q": "1866년 조선에서 프랑스 신부 9명을 포함한 수많은 천주교도를 처형한 일을 무엇이라고 할까요?",
+        "choices": [
+          "갑신정변",
+          "임오군란",
+          "병인박해",
+          "예송 논쟁"
+        ],
+        "answer": 2,
+        "explain": "1866년 조선에서 프랑스 신부를 포함한 수많은 천주교도를 처형한 일을 ‘병인박해’라고 해. 프랑스는 이 사건을 트집 잡아 군함을 이끌고 쳐들어왔어. (책 17쪽)"
+      },
+      {
+        "q": "프랑스가 병인박해를 구실로 강화도를 공격한 사건을 무엇이라고 할까요?",
+        "choices": [
+          "신미양요",
+          "청일 전쟁",
+          "운요호 사건",
+          "병인양요"
+        ],
+        "answer": 3,
+        "explain": "프랑스는 병인박해를 구실로 군함을 이끌고 강화도를 공격했어. 이 사건을 ‘병인양요’라고 해. (책 17쪽)"
+      },
+      {
+        "q": "병인양요 때, 강화도 정족산성에서 프랑스군을 물리친 조선군을 이끈 장군은 누구일까요?",
+        "choices": [
+          "양헌수",
+          "어재연",
+          "전봉준",
+          "이사부"
+        ],
+        "answer": 0,
+        "explain": "프랑스군은 정족산성에 도착했을 때, 양헌수가 이끈 조선군의 매서운 공격을 받고 패배했어. (책 18쪽)"
+      },
+      {
+        "q": "병인양요 때 프랑스군이 물러나면서 불을 지르고 귀중한 국가유산과 책을 빼앗아 간 강화도의 장소는 어디일까요?",
+        "choices": [
+          "광혜원",
+          "외규장각",
+          "우정총국",
+          "성균관"
+        ],
+        "answer": 1,
+        "explain": "프랑스군은 물러나면서 강화도 외규장각에 불을 지르고, 그 안에 보관된 귀중한 국가유산과 책을 빼앗아 갔어. (책 18쪽)"
+      },
+      {
+        "q": "평양의 대동강을 따라 올라온 미국 상선이 교역을 요구하다가, 평안도 관찰사 박규수 등이 불을 붙여 불태운 사건은 무엇일까요?",
+        "choices": [
+          "사창제",
+          "운요호 사건",
+          "제너럴셔먼호 사건",
+          "예송 논쟁"
+        ],
+        "answer": 2,
+        "explain": "미국의 무역선 제너럴셔먼호가 교역을 요구하며 대동강을 따라 평양까지 올라왔어. 제너럴셔먼호 선원들이 물건을 훔치고 백성에게 행패를 부리자, 평안도 관찰사 박규수가 배를 불태우고 이들을 물리쳤지. (책 18쪽)"
+      },
+      {
+        "q": "1871년, 제너럴셔먼호 사건을 핑계로 강화도를 공격해 일어난 사건은 무엇일까요?",
+        "choices": [
+          "병인양요",
+          "임오군란",
+          "갑신정변",
+          "신미양요"
+        ],
+        "answer": 3,
+        "explain": "병인양요로부터 5년 뒤인 1871년, 이번에는 미국의 함대가 강화도를 공격했어. 이 사건을 ‘신미양요’라고 해. (책 18쪽)"
+      },
+      {
+        "q": "신미양요 때 강화도 광성보에서 목숨을 걸고 싸운 조선군의 장군은 누구일까요?",
+        "choices": [
+          "어재연",
+          "김홍집",
+          "최익현",
+          "박규수"
+        ],
+        "answer": 0,
+        "explain": "어재연 장군이 이끈 조선군은 광성보에서 목숨을 걸고 싸웠어. 최신식 무기 앞에서 어재연 장군을 포함한 많은 조선군이 목숨을 잃었지만, 조선은 끝까지 미국과의 통상 수교를 거부했어. (책 19쪽)"
+      },
+      {
+        "q": "서양 오랑캐가 쳐들어오는데 싸우지 않고 화해하는 것은 나라를 파는 일이라는 글이 새겨진 비석은 무엇일까요?",
+        "choices": [
+          "탕평비",
+          "척화비",
+          "만석보 비석",
+          "독립문"
+        ],
+        "answer": 1,
+        "explain": "흥선대원군은 서양과 통상 수교를 거부하겠다는 자신감을 새긴 비석을 여러 곳에 세웠어. 바로 철호와 순범이가 마을 앞에서 보았던 척화비야. (책 20쪽)"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "tab": "3장",
+    "title": "3장. 일본 군함이 강화도에 나타난 이유는?",
+    "lead": "운요호 사건과 강화도 조약, 그리고 조선이 문을 연 일을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1875년 9월, 강화도 앞바다에 나타나 조선 군대와 충돌한 일본 군함의 이름은 무엇일까요?",
+        "choices": [
+          "운요호",
+          "제너럴셔먼호",
+          "거북선",
+          "판옥선"
+        ],
+        "answer": 0,
+        "explain": "1875년 9월, 강화도 앞바다에 낯선 군함 한 척이 나타났어. 이 배는 운요호라는 일본 배였어. (책 24쪽)"
+      },
+      {
+        "q": "운요호가 포를 쏘아 강화도 남쪽의 어디를 공격했을까요?",
+        "choices": [
+          "부산포",
+          "영종진(영종도)",
+          "제물포",
+          "광성보"
+        ],
+        "answer": 1,
+        "explain": "운요호는 강화도 초지진을 향해 포탄을 발사했어. 그리고 강화도 남쪽 영종진(영종도)에 상륙해 조선 군인을 죽이고 일부 백성을 포로로 잡았어. (책 24쪽)"
+      },
+      {
+        "q": "운요호 사건이 일어난 뒤, 흥선대원군이 물러나고 직접 나라를 다스리기 시작한 임금은 누구일까요?",
+        "choices": [
+          "철종",
+          "순조",
+          "고종",
+          "헌종"
+        ],
+        "answer": 2,
+        "explain": "운요호 사건이 일어날 즈음, 흥선대원군이 물러나고 고종이 직접 나라를 다스리고 있었어. 고종은 대원군이 밀어붙인 통상 수교 거부 정책을 포기했어. (책 25쪽)"
+      },
+      {
+        "q": "1876년 2월, 조선과 일본이 강화도에서 맺은 조약의 이름은 무엇일까요?",
+        "choices": [
+          "조미 수호 통상 조약",
+          "난징 조약",
+          "톈진 조약",
+          "조일 수호 조규(강화도 조약)"
+        ],
+        "answer": 3,
+        "explain": "1876년 2월, 조선은 일본과 ‘조일 수호 조규’라는 조약을 맺었어. 이 조약은 강화도에서 맺었다고 해서 흔히 강화도 조약이라고 불러. (책 25쪽)"
+      },
+      {
+        "q": "강화도 조약은 조선이 외국과 맺은 어떤 조약일까요?",
+        "choices": [
+          "최초의 근대적 조약이지만, 조선에 불리한 조약",
+          "조선에 가장 이로운 조약",
+          "조선이 마지막으로 맺은 조약",
+          "청나라가 대신 맺어 준 조약"
+        ],
+        "answer": 0,
+        "explain": "강화도 조약은 조선이 외국과 맺은 최초의 근대적 조약이야. 하지만 강화도 조약은 조선에 몹시 불리한 조약이기도 했어. (책 26쪽)"
+      },
+      {
+        "q": "강화도 조약 제1관의 ‘조선은 자주국’이라는 문구에 담긴 일본의 속셈은 무엇이었을까요?",
+        "choices": [
+          "조선을 더 부자로 만들려는 것",
+          "조선과 청나라의 관계를 끊어 버리려는 것",
+          "조선에 쌀을 보내 주려는 것",
+          "조선의 왕을 칭찬하려는 것"
+        ],
+        "answer": 1,
+        "explain": "얼핏 보면 일본이 조선을 자주 국가로 대우해 주는 것 같지만, 여기에는 조선과 청나라의 관계를 끊어 버리려는 일본의 속셈이 깔려 있었어. (책 26쪽)"
+      },
+      {
+        "q": "강화도 조약 제5관은 무엇을 허락한 조항일까요?",
+        "choices": [
+          "조선이 청나라에 세금을 내는 것을 허락했어",
+          "조선의 왕이 일본으로 가는 것을 허락했어",
+          "부산을 포함한 조선의 세 항구를 개항하고 일본인이 장사하는 것을 허락했어",
+          "모든 서원을 없애는 것을 허락했어"
+        ],
+        "answer": 2,
+        "explain": "제5관은 부산을 포함한 조선의 세 항구를 개항하고, 일본인이 장사하는 것을 허락한다는 내용이야. (책 27쪽)"
+      },
+      {
+        "q": "강화도 조약 제7관은 일본인에게 무엇을 허락했을까요?",
+        "choices": [
+          "서원을 없애는 것",
+          "경복궁을 짓는 것",
+          "조선의 왕이 되는 것",
+          "조선의 해안을 마음대로 측량하는 것"
+        ],
+        "answer": 3,
+        "explain": "제7관은 일본인이 조선의 해안을 마음대로 측량할 수 있도록 허락했어. 일본인이 측량을 핑계로 마음대로 조선에 배를 타고 와도 막을 수 없게 된 거야. (책 26~27쪽)"
+      },
+      {
+        "q": "일본인이 조선에서 범죄를 저질러도 조선이 처벌할 수 없다는 뜻의 말은 무엇일까요?",
+        "choices": [
+          "치외법권",
+          "수렴청정",
+          "위정척사",
+          "통상 수교"
+        ],
+        "answer": 0,
+        "explain": "제10관은 조선 항구에서 일본인이 조선인과 관련된 죄를 지으면 일본 관리가 판결하도록 한 것이었어. 일본인이 조선에서 범죄를 저질러도 조선이 처벌할 수 없다는 뜻이고, 이것을 ‘치외 법권’이라고 해. (책 26~27쪽)"
+      },
+      {
+        "q": "책의 보충 글에서, 1853년 미국 함대가 와서 개항을 요구하자 일본이 미국과 맺은 조약은 무엇일까요?",
+        "choices": [
+          "강화도 조약",
+          "미일 화친 조약",
+          "난징 조약",
+          "전주 화약"
+        ],
+        "answer": 1,
+        "explain": "1853년 미국이 함대를 이끌고 와서 다짜고짜 개항하라고 요구했어. 미국은 요구를 들어주지 않으면 공격하겠다며 일본을 위협했고, 겁을 먹은 일본은 미국과 ‘미일 화친 조약’을 맺었어. (책 29쪽)"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "tab": "4장",
+    "title": "4장. 세계 여러 나라에 사절단을 보냈다고?",
+    "lead": "개항 뒤 여러 나라에 간 사절단과 개화파의 등장을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "강화도 조약 이후, 고종이 앞서 서양 문물을 받아들인 일본에 보낸 사절단은 무엇일까요?",
+        "choices": [
+          "수신사",
+          "보빙사",
+          "영선사",
+          "통신사"
+        ],
+        "answer": 0,
+        "explain": "고종은 조선보다 앞서 서양 문물을 받아들인 일본에 수신사라는 사절단을 파견했어. (책 32쪽)"
+      },
+      {
+        "q": "수신사로 일본에 간 인물로, 책에 이름이 나온 사람은 누구일까요?",
+        "choices": [
+          "최익현",
+          "김홍집",
+          "전봉준",
+          "어재연"
+        ],
+        "answer": 1,
+        "explain": "일본어 통역관 현상이 모시는 어르신이 바로 수신사 일행 중 한 명인 김홍집이었어. (책 32쪽)"
+      },
+      {
+        "q": "청나라의 무기 제조 기술과 군사 제도를 배우러 간 사절단은 무엇일까요?",
+        "choices": [
+          "수신사",
+          "보빙사",
+          "영선사",
+          "만인소"
+        ],
+        "answer": 2,
+        "explain": "고종은 수신사 말고도 다양한 사절단을 여러 나라에 보냈어. 청나라에는 영선사를 보내 청나라의 무기 제조 기술과 군사 제도를 배우게 했어. (책 33쪽)"
+      },
+      {
+        "q": "조미 수호 통상 조약을 맺은 뒤, 조선이 미국에 보낸 사절단은 무엇일까요?",
+        "choices": [
+          "수신사",
+          "조사 시찰단",
+          "영선사",
+          "보빙사"
+        ],
+        "answer": 3,
+        "explain": "미국에는 보빙사를 보내 미국을 둘러보고 오게 했어. 보빙사는 조미 수호 통상 조약을 맺은 뒤 조선이 미국에 보낸 사절단이야. (책 33쪽)"
+      },
+      {
+        "q": "조정에서 군사력을 키우기 위해 만든 신식 군대의 이름은 무엇일까요?",
+        "choices": [
+          "별기군",
+          "의병",
+          "훈련도감",
+          "동학 농민군"
+        ],
+        "answer": 0,
+        "explain": "조정에서는 군사력을 키우기 위해 신식 군대인 별기군을 만들었어. 별기군은 신식 군복을 입고 일본인 교관의 훈련을 받았어. (책 33~34쪽)"
+      },
+      {
+        "q": "신문과 잡지를 만드는 관아 박문국에서 발행한, 우리나라 최초의 근대 신문은 무엇일까요?",
+        "choices": [
+          "조선책략",
+          "한성순보",
+          "해국도지",
+          "독립신문"
+        ],
+        "answer": 1,
+        "explain": "신문, 잡지를 만드는 관아에서는 우리나라 최초의 근대 신문인 《한성순보》를 발행했어. (책 34쪽)"
+      },
+      {
+        "q": "조선이 발전하려면 나라의 문을 열고 앞선 제도와 과학 기술을 배워야 한다고 생각한 사람들을 무엇이라고 부를까요?",
+        "choices": [
+          "위정척사파",
+          "세도 가문",
+          "개화파",
+          "동학교도"
+        ],
+        "answer": 2,
+        "explain": "개화파는 서양의 문물을 받아들여 조선을 근대화해야 한다고 생각한 사람들이야. (책 34쪽)"
+      },
+      {
+        "q": "개화파의 스승 중 대표적인 인물로, 김옥균·박영효·홍영식 등 젊은 인재들이 집을 드나들며 개화 사상을 배운 사람은 누구일까요?",
+        "choices": [
+          "조병갑",
+          "최익현",
+          "이만손",
+          "박규수"
+        ],
+        "answer": 3,
+        "explain": "개화파의 스승 중 대표적인 인물인 박규수는 조선이 발전하려면 나라의 문을 열고 앞선 제도와 과학 기술을 배워야 한다고 생각했어. 김옥균, 박영효, 홍영식 등 젊은 인재들은 박규수의 집을 드나들며 개화 사상을 배워 나갔단다. (책 34~35쪽)"
+      },
+      {
+        "q": "1881년 고종이 몰래 일본에 보낸, 일본의 발전된 모습을 살펴보고 온 사절단은 무엇일까요?",
+        "choices": [
+          "조사 시찰단",
+          "보빙사",
+          "영선사",
+          "갑신정변"
+        ],
+        "answer": 0,
+        "explain": "1881년 고종은 어윤중을 비롯한 12명을 동래부(부산) 암행어사로 임명했어. 이들은 일본으로 가는 배에 몰래 몸을 실어 일본 곳곳을 살펴보고 돌아왔지. 흔히 ‘신사 유람단’이라 불렸고, 오늘날에는 ‘조사 시찰단’이라 부르지. 유생들의 반대를 피하려고 몰래 보냈어. (책 36쪽)"
+      },
+      {
+        "q": "별기군은 어떤 군대이며, 누구의 훈련을 받았을까요?",
+        "choices": [
+          "구식 군대이며, 청나라 교관의 훈련을 받았어",
+          "신식 군대이며, 일본인 교관의 훈련을 받았어",
+          "농민들이 모인 군대이며, 훈련을 받지 않았어",
+          "의병이며, 미국인 교관의 훈련을 받았어"
+        ],
+        "answer": 1,
+        "explain": "조정에서는 군사력을 키우기 위해 신식 군대인 별기군을 만들었어. 별기군은 신식 군복을 입고 일본인 교관의 훈련을 받았어. (책 33~34쪽)"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "tab": "5장",
+    "title": "5장. 만 명이 넘는 유생이 뜻을 모아 상소를 올린 이유는?",
+    "lead": "개화를 반대한 유생들의 상소, 그리고 임오군란을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "강화도 조약이 맺어질 당시, 조약을 결사반대하는 상소를 올리며 도끼를 들고 광화문 앞에 엎드린 인물은 누구일까요?",
+        "choices": [
+          "최익현",
+          "김옥균",
+          "박규수",
+          "김홍집"
+        ],
+        "answer": 0,
+        "explain": "강화도 조약이 맺어질 당시, 유학자 최익현은 조약을 결사반대하는 상소를 올렸어. 최익현은 상소문을 올리면서 도끼를 들고 광화문 앞에 엎드렸어. (책 38쪽)"
+      },
+      {
+        "q": "최익현의 상소는 받아들여졌을까요?",
+        "choices": [
+          "받아들여져서 조약이 취소되었어",
+          "받아들여지지 않았고, 최익현은 흑산도로 유배를 갔어",
+          "최익현이 임금이 되었어",
+          "일본이 사과했어"
+        ],
+        "answer": 1,
+        "explain": "최익현의 상소는 받아들여지지 않았어. 그는 흑산도로 유배를 갔어. (책 38쪽)"
+      },
+      {
+        "q": "유학, 즉 성리학을 바른 것으로 지키고, 사악한 서양의 문물은 물리쳐야 한다는 생각을 무엇이라고 할까요?",
+        "choices": [
+          "탕평",
+          "개화",
+          "위정척사",
+          "실학"
+        ],
+        "answer": 2,
+        "explain": "많은 양반과 유생들은 유학, 즉 성리학을 바른 것으로 지키고 사악한 서양의 문물은 물리쳐야 한다고 보았어. 이 생각이 바로 ‘위정척사’야. (책 39쪽)"
+      },
+      {
+        "q": "1881년, 영남 지방에서 만 명이 넘는 유생들이 일제히 개화에 반대하는 상소를 올렸어. 이것을 무엇이라고 할까요?",
+        "choices": [
+          "원납전",
+          "사발통문",
+          "척화비",
+          "만인소"
+        ],
+        "answer": 3,
+        "explain": "1881년 영남 지방에서 만 명이 넘는 유생들이 일제히 개화에 반대하는 상소를 올렸어. 이것을 만 명의 사람이 올린 상소라는 의미로 ‘만인소’라고 해. (책 39쪽)"
+      },
+      {
+        "q": "러시아로부터 조선을 지키려면 청나라와 일본, 미국과 손을 잡아야 한다는 주장이 담긴 책으로, 유생들이 반발한 책은 무엇일까요?",
+        "choices": [
+          "조선책략",
+          "한성순보",
+          "경복궁 타령",
+          "목민심서"
+        ],
+        "answer": 0,
+        "explain": "유생들이 무리 지어 상소를 올린 이유는 청나라 관리가 쓴 《조선책략》이라는 책 때문이었어. 이 책에는 남쪽으로 내려오는 러시아로부터 조선을 지키려면 청나라와 일본, 미국과 손을 잡아야 한다는 주장이 담겨 있었어. (책 39쪽)"
+      },
+      {
+        "q": "1882년, 구식 군인들이 일으킨 폭동을 무엇이라고 할까요?",
+        "choices": [
+          "갑신정변",
+          "임오군란",
+          "병인양요",
+          "동학 농민 운동"
+        ],
+        "answer": 1,
+        "explain": "개화파와 위정척사파의 갈등은 구식 군인들이 1882년에 일으킨 폭동으로 폭발했어. 이를 ‘임오군란’이라고 해. (책 40쪽)"
+      },
+      {
+        "q": "구식 군인들이 임오군란을 일으킨 까닭으로 알맞은 것은 무엇일까요?",
+        "choices": [
+          "서원이 너무 많아서",
+          "경복궁을 너무 빨리 지어서",
+          "신식 군대 별기군과 달리 푸대접을 받고, 밀린 월급으로 모래와 겨가 섞인 쌀을 받아서",
+          "일본어를 배워야 해서"
+        ],
+        "answer": 2,
+        "explain": "구식 군인들은 신식 군대인 별기군과 달리 푸대접을 받았어. 1년 넘게 월급을 받지 못했고, 밀린 월급으로 나온 쌀에는 모래와 겨가 섞여 있었어. 분노한 구식 군인들은 무기를 들고 일어났지. (책 40쪽)"
+      },
+      {
+        "q": "임오군란이 일어나자 고종이 상황을 수습해 달라고 부탁한 사람은 누구일까요?",
+        "choices": [
+          "알렌",
+          "김옥균",
+          "최익현",
+          "흥선대원군"
+        ],
+        "answer": 3,
+        "explain": "상황이 심각해지자 고종은 흥선대원군에게 도움을 청했어. 흥선대원군은 다시 권력을 잡게 되었지. (책 41쪽)"
+      },
+      {
+        "q": "임오군란 뒤, 청나라는 흥선대원군을 어떻게 했을까요?",
+        "choices": [
+          "청나라로 끌고 갔어",
+          "일본으로 보냈어",
+          "조선의 왕으로 삼았어",
+          "미국에 유학을 보냈어"
+        ],
+        "answer": 0,
+        "explain": "청나라는 임오군란을 진압했어. 그리고 흥선대원군이 권력을 다시 잡을까 걱정되어 구식 군인들을 부추겼다며 청나라로 끌고 갔단다. (책 41쪽)"
+      },
+      {
+        "q": "임오군란 이후, 한양에는 어떤 나라의 군대가 함께 머물게 되었을까요?",
+        "choices": [
+          "미국과 프랑스",
+          "청나라와 일본",
+          "러시아만",
+          "영국만"
+        ],
+        "answer": 1,
+        "explain": "일본도 가만히 있지 않았어. 임오군란으로 일본인 교관이 죽임을 당하고 일본 공사관이 불탄 것을 배상하라고 요구하며 공사관을 지키겠다는 핑계로 한양에 군대를 두었어. 이로써 한양에는 청나라 군대와 일본 군대가 함께 머물게 되었지. (책 41~42쪽)"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "tab": "6장",
+    "title": "6장. 한밤중에 우정총국에서 무슨 일이 일어났을까?",
+    "lead": "온건 개화파와 급진 개화파, 우정총국에서 일어난 갑신정변을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "지금까지처럼 청나라에 의지해 개화 정책을 펼쳐야 한다고 생각한 사람들을 무엇이라고 부를까요?",
+        "choices": [
+          "온건 개화파",
+          "급진 개화파",
+          "위정척사파",
+          "동학 농민군"
+        ],
+        "answer": 0,
+        "explain": "수신사와 영선사였던 김홍집과 김윤식 같은 사람들은 지금처럼 청나라에 의지해 개화 정책을 펼쳐야 한다고 생각했어. 이런 생각을 하는 사람들을 ‘온건 개화파’라고 불러. (책 46쪽)"
+      },
+      {
+        "q": "청나라의 간섭에서 하루빨리 벗어나 일본처럼 근대적 개혁에 나서야 한다고 주장한 김옥균 등은 무엇이라고 불렸을까요?",
+        "choices": [
+          "온건 개화파",
+          "급진 개화파",
+          "세도 가문",
+          "구식 군인"
+        ],
+        "answer": 1,
+        "explain": "김옥균, 박영효 등 젊은 관리들은 청나라의 간섭에서 하루빨리 벗어나 일본처럼 근대적 개혁에 나서야 한다고 주장했어. 이들을 ‘급진 개화파’라고 하지. (책 46쪽)"
+      },
+      {
+        "q": "우리나라 최초의 우편 업무를 담당했던 관청은 어디일까요?",
+        "choices": [
+          "박문국",
+          "광혜원",
+          "우정총국",
+          "비변사"
+        ],
+        "answer": 2,
+        "explain": "우정총국은 우리나라 최초의 우편 업무를 담당했던 관청이야. (책 47쪽)"
+      },
+      {
+        "q": "1884년, 우정총국 개국을 축하하는 잔치가 열리던 날 밤에 갑자기 생긴 일은 무엇일까요?",
+        "choices": [
+          "잔치가 취소되었어",
+          "눈이 내렸어",
+          "지진이 났어",
+          "초가집에 불이 났어"
+        ],
+        "answer": 3,
+        "explain": "모임 당일, 잔치에 참석한 사람들은 아무것도 모른 채 잔치를 즐기고 있었어. 그런데 얼마 되지 않아 미리 계획된 대로 주변의 초가집에서 불이 났지. ‘불이야!’ 하는 소리야. (책 48쪽)"
+      },
+      {
+        "q": "우정총국 근처 불 소동 속에서 크게 다친, 민씨 세력의 친척은 누구일까요?",
+        "choices": [
+          "민영익",
+          "김옥균",
+          "서재필",
+          "알렌"
+        ],
+        "answer": 0,
+        "explain": "밖에 기다리던 급진 개화파가 휘두른 칼날에 온건 개화파이자 왕비 민씨의 친척인 민영익이 크게 다쳤어. 이 사건이 ‘갑신정변’이야. (책 48쪽)"
+      },
+      {
+        "q": "급진 개화파가 우정총국 개국 축하연을 이용해 일으킨 정변을 무엇이라고 할까요?",
+        "choices": [
+          "임오군란",
+          "갑신정변",
+          "병인양요",
+          "신미양요"
+        ],
+        "answer": 1,
+        "explain": "급진 개화파가 우정총국에서 일으킨 이 사건이 갑신정변이야. (책 48쪽)"
+      },
+      {
+        "q": "급진 개화파가 발표한 개혁안에 들어간 내용으로 알맞은 것은 무엇일까요?",
+        "choices": [
+          "당백전 다시 만들기",
+          "서원 다시 짓기",
+          "신분제 폐지",
+          "척화비 세우기"
+        ],
+        "answer": 2,
+        "explain": "급진 개화파는 개혁안을 발표했는데, 개혁안에는 신분제 폐지, 환곡 폐지, 흥선 대원군의 귀국과 청나라와의 사대 관계를 끊을 것 등이 담겨 있었어. (책 48~49쪽)"
+      },
+      {
+        "q": "갑신정변은 얼마 만에 실패로 끝났을까요?",
+        "choices": [
+          "실패하지 않았어",
+          "3년 만에",
+          "10년 만에",
+          "사흘(3일) 만에"
+        ],
+        "answer": 3,
+        "explain": "고종의 요청으로 청나라 군대가 한양으로 들어왔고, 일본은 급진 개화파와의 약속을 지키지 않았어. 결국 갑신정변은 사흘 만에 실패로 끝났어. (책 49쪽)"
+      },
+      {
+        "q": "갑신정변이 실패한 뒤, 김옥균·박영효·서광범·서재필 등 급진 개화파는 어디로 갔을까요?",
+        "choices": [
+          "일본과 미국으로 망명했어",
+          "청나라의 관리가 되었어",
+          "조선의 왕이 되었어",
+          "고부 관아를 점령했어"
+        ],
+        "answer": 0,
+        "explain": "갑신정변을 이끌었던 김옥균과 박영효, 서광범, 서재필 등 급진 개화파는 일본과 미국으로 망명했어. 이후 청나라의 간섭은 더욱 심해졌단다. (책 49쪽)"
+      },
+      {
+        "q": "크게 다친 민영익을 치료한 미국인 의사로, 우리나라 최초의 서양식 국립 병원 광혜원을 세우는 데 도움을 준 사람은 누구일까요?",
+        "choices": [
+          "페리",
+          "알렌",
+          "유길준",
+          "김홍집"
+        ],
+        "answer": 1,
+        "explain": "민영익을 살린 미국인 의사는 호리스 뉴턴 알렌이야. 알렌은 끝까지 남아 민영익을 치료했고, 고종은 조선에 서양식 병원을 지을 수 있도록 해 주었어. 그렇게 우리나라 최초의 서양식 국립 병원인 광혜원이 세워졌단다. (책 50쪽)"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "tab": "7장",
+    "title": "7장. 동학 농민군이 바랐던 세상은?",
+    "lead": "고부에서 일어난 동학 농민 운동, 전주 화약과 갑오개혁을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1894년, 농민들이 들고일어난 전라도의 고을은 어디일까요?",
+        "choices": [
+          "고부",
+          "강화",
+          "수원",
+          "동래"
+        ],
+        "answer": 0,
+        "explain": "1894년, 전라도 고부 지역의 농민들이 들고일어났어. (책 52쪽)"
+      },
+      {
+        "q": "고부 지역에서 온갖 핑계로 세금을 거두고, 만석보 물세까지 받아 백성을 괴롭힌 군수는 누구일까요?",
+        "choices": [
+          "전봉준",
+          "조병갑",
+          "최익현",
+          "김홍집"
+        ],
+        "answer": 1,
+        "explain": "이 지역을 다스리던 군수 조병갑이 온갖 핑계로 세금을 거두고 백성들을 괴롭혔어. 심지어 조병갑은 저수지 물을 사용하는 대가로 농민에게 돈을 받고, 자기 아버지의 덕을 칭송하는 비석을 세웠지. (책 52쪽)"
+      },
+      {
+        "q": "고부 지역의 동학 지도자로, 농민들을 이끌고 봉기한 사람은 누구일까요?",
+        "choices": [
+          "박규수",
+          "최제우",
+          "전봉준",
+          "김옥균"
+        ],
+        "answer": 2,
+        "explain": "이때 농민들을 이끈 사람은 고부 지역의 동학 지도자 전봉준이었어. (책 52쪽)"
+      },
+      {
+        "q": "봉기를 일으키기 전, 사람들이 사발 주위에 이름을 적고 돌려 쓴 문서는 무엇일까요?",
+        "choices": [
+          "한성순보",
+          "만인소",
+          "척화비",
+          "사발통문"
+        ],
+        "answer": 3,
+        "explain": "전봉준은 자신과 뜻을 함께할 사람들을 모았어. 그리고 봉기를 일으키기 전 사람들과 함께 사발통문을 만들었어. (책 52쪽)"
+      },
+      {
+        "q": "농민군이 고부 관아를 점령한 뒤, 창고에 쌓인 곡식을 어떻게 했을까요?",
+        "choices": [
+          "사람들에게 나누어 주었어",
+          "바다에 버렸어",
+          "일본에 팔았어",
+          "불태웠어"
+        ],
+        "answer": 0,
+        "explain": "전봉준이 이끄는 농민군은 고부 관아를 점령하고 창고에 쌓인 곡식을 사람들에게 나누어 주었어. (책 53쪽)"
+      },
+      {
+        "q": "농민군이 관군과 맞서 승리하고, 전라도 지역의 중심지인 어디를 점령했을까요?",
+        "choices": [
+          "한양",
+          "전주성",
+          "평양",
+          "강화도"
+        ],
+        "answer": 1,
+        "explain": "농민군은 고부군의 황토현에서 관군과 맞서 승리를 거두었어. 그리고 전라도 지역의 중심지인 전주성을 점령하는 데 성공했지. (책 54쪽)"
+      },
+      {
+        "q": "전주성이 점령당하자, 조선 조정이 군대를 보내 달라고 요청한 나라는 어디일까요?",
+        "choices": [
+          "러시아",
+          "미국",
+          "청나라",
+          "프랑스"
+        ],
+        "answer": 2,
+        "explain": "전주성이 점령당하자 조정은 급히 청나라에 군대를 요청했어. 청나라는 조선으로 군대를 파견했지. 그런데 뜻밖의 일이 생겼어. 일본도 조선에 군대를 보낸 거야. (책 54쪽)"
+      },
+      {
+        "q": "조선 조정과 농민군이 전주에서 맺은 약속은 무엇일까요?",
+        "choices": [
+          "톈진 조약",
+          "강화도 조약",
+          "난징 조약",
+          "전주 화약"
+        ],
+        "answer": 3,
+        "explain": "뜻이 맞은 조정과 농민군은 전주에서 화약을 맺었어. 그 후 농민군은 조정에 잘못된 정치를 바로잡는다는 뜻으로 ‘폐정 개혁안’을 제시했지. (책 55쪽)"
+      },
+      {
+        "q": "동학 농민군의 2차 봉기 때, 농민군이 충청남도 공주의 어디에서 관군과 일본군에 크게 패했을까요?",
+        "choices": [
+          "광성보",
+          "우금치",
+          "정족산성",
+          "황토현"
+        ],
+        "answer": 1,
+        "explain": "농민군은 충청남도 공주의 우금치에서 조선 조정이 보낸 군대와 일본군을 맞닥뜨렸어. 농민군은 필사적으로 맞서 싸웠지만, 결국 공주 우금치에서 벌어진 전투에서 크게 패하고 말았어. (책 57쪽)"
+      },
+      {
+        "q": "동학 농민 운동이 끝난 뒤, 김홍집을 중심으로 추진한 개혁은 무엇일까요?",
+        "choices": [
+          "갑오개혁",
+          "갑신정변",
+          "임오군란",
+          "호포제"
+        ],
+        "answer": 0,
+        "explain": "동학 농민 운동이 끝난 뒤, 김홍집을 중심으로 갑오개혁이 추진되었어. 갑오개혁으로 신분 제도가 공식적으로 폐지되고 노비가 해방되었으며, 과부의 재혼이 허용되고 과거 제도가 없어졌어. 공문서에 한글을 사용하고 세금을 화폐로 내게 하는 등, 동학 농민군의 요구가 일부 반영되었단다. (책 58~59쪽)"
+      }
+    ]
+  }
+];
+
+const state = { chapter: 1, answers: {} };
+
+function $(id) { return document.getElementById(id); }
+
+function totalCount() {
+  return CHAPTERS.reduce(function(sum, ch) { return sum + ch.questions.length; }, 0);
+}
+
+function chapterById(id) {
+  for (let i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return CHAPTERS[0];
+}
+
+function key(chId, qi) { return chId + "-" + qi; }
+
+function scoreChapter(ch) {
+  let ok = 0, done = 0;
+  ch.questions.forEach(function(q, i) {
+    const a = state.answers[key(ch.id, i)];
+    if (typeof a === "number") {
+      done += 1;
+      if (a === q.answer) ok += 1;
+    }
+  });
+  return { ok: ok, done: done, total: ch.questions.length };
+}
+
+function scoreAll() {
+  let ok = 0, done = 0;
+  CHAPTERS.forEach(function(ch) {
+    const s = scoreChapter(ch);
+    ok += s.ok; done += s.done;
+  });
+  return { ok: ok, done: done, total: totalCount() };
+}
+
+function updateScores() {
+  const ch = chapterById(state.chapter);
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  $("chapterScore").textContent = "이 장 점수 " + s.ok + "/" + s.total + (s.done < s.total ? " (푼 문제 " + s.done + ")" : "");
+  $("totalScore").textContent = "전체 점수 " + t.ok + "/" + t.total;
+}
+
+function renderTabs() {
+  const nav = $("tabs");
+  nav.innerHTML = "";
+  CHAPTERS.forEach(function(ch) {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    const s = scoreChapter(ch);
+    b.setAttribute("aria-current", ch.id === state.chapter ? "true" : "false");
+    b.textContent = ch.tab;
+    if (s.done === s.total) {
+      const span = document.createElement("span");
+      span.className = "done";
+      span.textContent = " " + s.ok + "/" + s.total;
+      b.appendChild(span);
+    }
+    b.addEventListener("click", function() {
+      state.chapter = ch.id;
+      render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function render() {
+  const ch = chapterById(state.chapter);
+  const main = $("main");
+  main.innerHTML = "";
+  const h2 = document.createElement("h2");
+  h2.textContent = ch.title;
+  const lead = document.createElement("p");
+  lead.className = "lead";
+  lead.textContent = ch.lead;
+  main.appendChild(h2);
+  main.appendChild(lead);
+
+  ch.questions.forEach(function(q, qi) {
+    const card = document.createElement("article");
+    card.className = "qcard";
+    card.id = "q-" + ch.id + "-" + qi;
+    const num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = "문제 " + (qi + 1);
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.textContent = q.q;
+    const box = document.createElement("div");
+    box.className = "choices";
+    const chosen = state.answers[key(ch.id, qi)];
+    const locked = typeof chosen === "number";
+    q.choices.forEach(function(label, ci) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = ["①","②","③","④"][ci] + "  " + label;
+      if (locked) {
+        btn.disabled = true;
+        if (ci === q.answer) btn.classList.add(chosen === ci ? "correct" : "missed");
+        if (ci === chosen && chosen !== q.answer) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function() { pick(ch.id, qi, ci); });
+      }
+      box.appendChild(btn);
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    if (locked) {
+      const good = chosen === q.answer;
+      exp.classList.add("show", good ? "ok" : "no");
+      exp.textContent = (good ? "정답이야! " : "아쉽다. ") + q.explain;
+    }
+    card.appendChild(num);
+    card.appendChild(text);
+    card.appendChild(box);
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  const h3 = document.createElement("h3");
+  if (s.done === s.total) {
+    h3.textContent = s.ok === s.total ? "이 장을 모두 맞혔어! 정말 잘했어." : "이 장을 다 풀었어. " + s.ok + "개 맞혔어.";
+  } else {
+    h3.textContent = "보기를 누르면 바로 정답을 알려 줄게. " + (s.total - s.done) + "문제가 남았어.";
+  }
+  const p = document.createElement("p");
+  p.textContent = "이 장 " + s.ok + "/" + s.total + " · 전체 " + t.ok + "/" + t.total;
+  sum.appendChild(h3);
+  sum.appendChild(p);
+  if (t.done === t.total) {
+    const done = document.createElement("p");
+    done.innerHTML = "<strong>1장부터 7장까지 모두 풀었구나!</strong> 전체 " + t.ok + "개 맞혔어.";
+    sum.appendChild(done);
+  }
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn";
+  retry.textContent = "이 장 다시 풀기";
+  retry.addEventListener("click", function() { resetChapter(ch.id); });
+  const retryAll = document.createElement("button");
+  retryAll.type = "button";
+  retryAll.className = "btn secondary";
+  retryAll.textContent = "모든 장 다시 풀기";
+  retryAll.addEventListener("click", function() { resetAll(); });
+  actions.appendChild(retry);
+  actions.appendChild(retryAll);
+  const next = nextChapter(ch.id);
+  if (next) {
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "btn secondary";
+    nb.textContent = next.tab + "으로";
+    nb.addEventListener("click", function() {
+      state.chapter = next.id;
+      render();
+      window.scrollTo(0, 0);
+    });
+    actions.appendChild(nb);
+  }
+  sum.appendChild(actions);
+  main.appendChild(sum);
+
+  renderTabs();
+  updateScores();
+}
+
+function nextChapter(id) {
+  for (let i = 0; i < CHAPTERS.length - 1; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i + 1];
+  return null;
+}
+
+function pick(chId, qi, ci) {
+  const k = key(chId, qi);
+  if (typeof state.answers[k] === "number") return;
+  state.answers[k] = ci;
+  render();
+  const el = document.getElementById("q-" + chId + "-" + qi);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetChapter(id) {
+  Object.keys(state.answers).forEach(function(k) {
+    if (k.indexOf(id + "-") === 0) delete state.answers[k];
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function resetAll() {
+  state.answers = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
