@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음탄탄 한국사 09 · 8~14장 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1f2430;
+    --muted: #5b6170;
+    --line: #e4d8c4;
+    --brand: #1f5f8b;
+    --brand-soft: #e7f2fa;
+    --good: #1b7a4a;
+    --good-bg: #e7f7ee;
+    --bad: #c13b32;
+    --bad-bg: #fdecea;
+    --accent: #d9852b;
+    --shadow: 0 8px 24px rgba(40, 30, 15, .08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #fff7e6, transparent), var(--bg);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  header.hero {
+    background: linear-gradient(160deg, #1c4e75, #2b7ea8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; }
+  header.hero p { margin: 0; opacity: .95; font-size: 1rem; }
+  .scorebar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .tabs button, .btn, .choice {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line) !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  .tab[aria-current="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand) !important;
+  }
+  .tab .done { font-weight: 600; font-size: .85em; opacity: .85; margin-left: 4px; }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 8px; font-size: 1.28rem; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .qcard {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px;
+    background: #fff;
+  }
+  .qnum {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .9rem;
+    margin-bottom: 8px;
+  }
+  .qtext { font-weight: 800; font-size: 1.12rem; margin: 0 0 12px; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    text-align: left;
+    background: #f7f4ee;
+    border: 2px solid #eadfcf !important;
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 56px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .choice:active { transform: scale(.99); }
+  .choice[disabled] { cursor: default; }
+  .choice.correct { background: var(--good-bg); border-color: var(--good) !important; color: #0f5132; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad) !important; color: #7a1f1a; }
+  .choice.missed { background: var(--good-bg); border-color: var(--good) !important; }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f3f7fb;
+    color: #243246;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--brand); }
+  .explain.ok { background: var(--good-bg); }
+  .explain.no { background: #fff6f5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    min-height: 50px;
+  }
+  .btn.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand) !important; }
+  .summary {
+    background: linear-gradient(180deg, #fff, #eef6fb);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  .summary h3 { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 18px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>처음탄탄 한국사 09 현대</h1>
+      <p>8장부터 14장까지, 책 내용을 바탕으로 만든 퀴즈야. 보기를 누르면 바로 알려 줄게.</p>
+    </header>
+    <div class="scorebar">
+      <div class="pill" id="chapterScore">이 장 점수 0/0</div>
+      <div class="pill" id="totalScore">전체 점수 0/0</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="장 고르기"></nav>
+    <main class="panel" id="main"></main>
+    <footer>퀴즈는 『생각을 여는 처음탄탄 한국사 09 현대』 8~14장 본문을 보고 만들었어. 쪽수는 책의 인쇄 쪽수야.</footer>
+  </div>
+<script>
+const CHAPTERS = [
+  {
+    "id": 8,
+    "tab": "8장",
+    "title": "8장. 시민들이 군대에 맞서 항쟁을 펼친 이유는?",
+    "lead": "신군부의 등장과 5·18 민주화 운동을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1979년 12월 12일, 전두환과 노태우를 중심으로 권력을 장악한 군인 세력을 무엇이라고 할까요?",
+        "choices": [
+          "자유당",
+          "신군부",
+          "반민 특위",
+          "시민군"
+        ],
+        "answer": 1,
+        "explain": "1979년 12월 12일, 전두환과 노태우를 중심으로 한 군인 세력이 쿠데타를 일으켜 권력을 장악했어. 이들을 '신군부'라고 해. (책 66쪽)"
+      },
+      {
+        "q": "1980년 5월 18일, 휴교령에 항의한 학생들이 계엄군에게 폭행당한 곳은 어디일까요?",
+        "choices": [
+          "서울대학교",
+          "고려대학교",
+          "전남대학교",
+          "연세대학교"
+        ],
+        "answer": 2,
+        "explain": "1980년 5월 18일, 전라남도 광주의 전남대학교에서 휴교령에 항의한 학생들을 계엄군들이 곤봉으로 마구 때렸어. (책 67쪽)"
+      },
+      {
+        "q": "계엄군의 총격에 맞서 광주 시민들이 경찰서와 파출소에서 총을 구해 무장한 뒤 무엇이라고 불렸을까요?",
+        "choices": [
+          "신군부",
+          "학도의용병",
+          "유엔군",
+          "시민군"
+        ],
+        "answer": 3,
+        "explain": "광주 시민들은 경찰서와 파출소에서 총을 구해 무장하고 시민군이 되어 항쟁을 펼쳤어. (책 68쪽)"
+      },
+      {
+        "q": "5월 27일 새벽, 탱크와 헬기까지 동원한 계엄군이 둘러싼 곳은 어디일까요?",
+        "choices": [
+          "전남도청",
+          "서울역",
+          "광화문",
+          "부산역"
+        ],
+        "answer": 0,
+        "explain": "5월 27일 새벽, 탱크와 헬기까지 동원한 계엄군이 전남도청을 둘러쌌어. (책 69쪽)"
+      },
+      {
+        "q": "당시 정부 발표에 따르면 5·18 민주화 운동으로 목숨을 잃은 사람은 몇 명일까요?",
+        "choices": [
+          "48명",
+          "200여 명",
+          "2,500명",
+          "2만 5,000여 명"
+        ],
+        "answer": 1,
+        "explain": "당시 정부 발표에 따르면 이 일로 200여 명이 목숨을 잃었고, 다친 사람도 900여 명이었어. (책 70쪽)"
+      },
+      {
+        "q": "1988년에 만들어져 5·18의 진실을 밝히기 시작한 기구는 무엇일까요?",
+        "choices": [
+          "반민 특위",
+          "조선 건국 준비 위원회",
+          "5·18 광주 민주화 운동 진상 조사 특별 위원회",
+          "유엔 한국 임시 위원단"
+        ],
+        "answer": 2,
+        "explain": "1988년에야 '5·18 광주 민주화 운동 진상 조사 특별 위원회'가 만들어졌고, 국회 청문회가 열리며 진실이 밝혀졌어. (책 70쪽)"
+      },
+      {
+        "q": "'푸른 눈의 목격자'로 불리며 광주의 진실을 영상으로 담아 알린 독일인 기자는 누구일까요?",
+        "choices": [
+          "군터 뎀니히",
+          "맥아더",
+          "김재규",
+          "위르겐 힌츠페터"
+        ],
+        "answer": 3,
+        "explain": "'푸른 눈의 목격자'로 불리는 독일인 위르겐 힌츠페터는 광주에서 목격한 것들을 영상으로 담아 독일에서 널리 알렸어. (책 71쪽)"
+      },
+      {
+        "q": "1997년, 무자비한 진압의 책임자로 재판을 받고 구속된 사람들은 누구일까요?",
+        "choices": [
+          "전두환과 노태우",
+          "박정희와 김재규",
+          "이승만과 이기붕",
+          "김영삼과 김대중"
+        ],
+        "answer": 0,
+        "explain": "1997년, 무자비한 진압의 책임자인 전두환과 노태우는 재판을 받고 구속되었어. (책 71쪽)"
+      },
+      {
+        "q": "5월 18일이 국가 기념일로 지정된 해는 언제일까요?",
+        "choices": [
+          "1980년",
+          "1997년",
+          "1988년",
+          "2011년"
+        ],
+        "answer": 1,
+        "explain": "1997년에 5월 18일이 국가 기념일로 지정되었어. (책 71쪽)"
+      },
+      {
+        "q": "5·18 민주화 운동에 관한 사진과 영상 기록 등이 유네스코 세계 기록 유산으로 등재된 해는 언제일까요?",
+        "choices": [
+          "1997년",
+          "1988년",
+          "2011년",
+          "2000년"
+        ],
+        "answer": 2,
+        "explain": "2011년에는 5·18 민주화 운동에 관한 사진, 영상 기록 등이 유네스코 세계 기록 유산으로 등재되었어. (책 71쪽)"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "tab": "9장",
+    "title": "9장. 프로 야구는 언제 시작되었을까?",
+    "lead": "전두환 정부의 통치와 사람들의 관심을 돌리려 한 정책을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "전두환이 헌법을 바꿔 정한 대통령의 임기와 횟수는 어떻게 되었을까요?",
+        "choices": [
+          "임기 4년, 두 번까지",
+          "임기 6년, 제한 없음",
+          "임기 7년, 딱 한 번만",
+          "임기 5년, 세 번까지"
+        ],
+        "answer": 2,
+        "explain": "전두환은 여론을 의식해 헌법을 바꿔 앞으로 대통령은 딱 한 번만 할 수 있도록 했고, 임기는 7년으로 정했어. (책 74쪽)"
+      },
+      {
+        "q": "1981년 2월, 전두환은 누구의 선거로 대통령이 되었을까요?",
+        "choices": [
+          "국민 전체의 직접 투표",
+          "지방 의회 의원",
+          "유엔 대표",
+          "통일 주체 국민 회의 대의원"
+        ],
+        "answer": 3,
+        "explain": "1981년 2월, 전두환은 통일 주체 국민 회의 대의원들의 선거로 대통령이 되었어. (책 74쪽)"
+      },
+      {
+        "q": "전두환 정권이 불량배들을 잡아 교화하겠다며 만든 곳은 어디일까요?",
+        "choices": [
+          "삼청 교육대",
+          "평화시장",
+          "개성 공단",
+          "민주화 운동 기념관"
+        ],
+        "answer": 0,
+        "explain": "전두환 정권은 불량배들을 잡아 바르게 교화하겠다며 '삼청 교육대'를 만들었어. (책 74쪽)"
+      },
+      {
+        "q": "저녁 9시가 되면 전두환 대통령 관련 뉴스가 먼저 시작되어 사람들이 붙인 이름은 무엇일까요?",
+        "choices": [
+          "아침이슬",
+          "땡전 뉴스",
+          "금 모으기",
+          "촛불 뉴스"
+        ],
+        "answer": 1,
+        "explain": "저녁 9시가 '땡' 하면 전두환 대통령과 관련된 뉴스가 시작되었고, 사람들은 이를 '땡전 뉴스'라고 불렀어. (책 75쪽)"
+      },
+      {
+        "q": "전두환 정권이 국민들을 옭아맸던 통제를 풀며 없앤 것은 무엇일까요?",
+        "choices": [
+          "대통령 간선제",
+          "군사 훈련",
+          "통금 시간",
+          "헌법"
+        ],
+        "answer": 2,
+        "explain": "전두환 정권은 통금 시간을 없애고, 정부에서 축제를 열기도 했어. (책 76쪽)"
+      },
+      {
+        "q": "우리나라에서 처음으로 프로 야구 경기가 열린 때는 언제일까요?",
+        "choices": [
+          "1981년 2월",
+          "1987년 6월",
+          "1995년",
+          "1982년 3월"
+        ],
+        "answer": 3,
+        "explain": "1982년 3월에는 처음으로 프로 야구 경기가 열렸어. (책 76쪽)"
+      },
+      {
+        "q": "통금 해제, 프로 야구 같은 정책은 어떤 평가를 받고 있을까요?",
+        "choices": [
+          "독재를 더 강화하기 위해 국민의 관심을 다른 곳으로 돌리려 했다는 평가",
+          "민주주의를 완성했다는 평가",
+          "경제 위기를 끝냈다는 평가",
+          "통일을 이루었다는 평가"
+        ],
+        "answer": 0,
+        "explain": "이런 정책들은 전두환 정권이 독재를 더 강화하기 위해 국민들의 관심을 다른 곳으로 돌릴 속셈으로 시행한 것이라는 평가를 받고 있어. (책 77쪽)"
+      },
+      {
+        "q": "고등학생들이 군사 훈련을 받던 과목의 이름은 무엇일까요?",
+        "choices": [
+          "도덕",
+          "교련",
+          "체육",
+          "반공"
+        ],
+        "answer": 1,
+        "explain": "고등학생들은 교련이라는 과목을 통해 군사 훈련을 받았어. (책 78쪽)"
+      },
+      {
+        "q": "1968년, 북한에서 무장 공비를 남한에 침투시킨 사건 이후 박정희 정부는 무엇을 더욱 강화했을까요?",
+        "choices": [
+          "지방 자치",
+          "프로 야구",
+          "반공 교육",
+          "금 모으기 운동"
+        ],
+        "answer": 2,
+        "explain": "1968년 북한에서 무장 공비를 남한에 침투시킨 사건이 일어난 이후 박정희 정부는 반공 교육을 더욱 강화했어. (책 78쪽)"
+      },
+      {
+        "q": "학생들이 받던 군사 훈련인 교련 과목은 언제부터 점차 폐지되었을까요?",
+        "choices": [
+          "1968년",
+          "1982년",
+          "2000년",
+          "1989년"
+        ],
+        "answer": 3,
+        "explain": "교련 과목은 1989년부터 점차 폐지되었어. (책 78쪽)"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "tab": "10장",
+    "title": "10장. 6월 민주 항쟁으로 민주주의가 꽃피었다고?",
+    "lead": "박종철 사건과 6월 민주 항쟁, 6·29 민주화 선언을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1987년 1월, 경찰에 끌려가 폭행과 고문으로 목숨을 잃은 서울대학교 학생은 누구일까요?",
+        "choices": [
+          "이한열",
+          "김주열",
+          "전태일",
+          "박종철"
+        ],
+        "answer": 3,
+        "explain": "1987년 1월, 민주화 운동을 하던 서울대학교 학생 박종철이 경찰에 끌려가 폭행과 고문으로 목숨을 잃었어. (책 80쪽)"
+      },
+      {
+        "q": "경찰이 박종철의 죽음을 덮으려고 한 엉터리 변명은 무엇이었을까요?",
+        "choices": [
+          "책상을 '탁!' 하고 쳤을 뿐인데 '억!' 하고 쓰러졌다는 말",
+          "교통사고를 당했다는 말",
+          "스스로 떠났다는 말",
+          "병이 있었다는 말"
+        ],
+        "answer": 0,
+        "explain": "경찰은 책상을 '탁!' 하고 쳤을 뿐인데 박종철이 '억!' 하고 쓰러졌다는 엉터리 변명으로 진실을 덮으려고 했어. (책 80쪽)"
+      },
+      {
+        "q": "전두환 정부가 직선제 요구를 거부하고 헌법을 그대로 두겠다고 한 발표를 무엇이라고 할까요?",
+        "choices": [
+          "개헌",
+          "호헌",
+          "계엄",
+          "정전"
+        ],
+        "answer": 1,
+        "explain": "전두환 정부는 직선제 요구를 거부하고 헌법을 그대로 두겠다(호헌)는 발표를 했어. (책 81쪽)"
+      },
+      {
+        "q": "전두환 정부가 박종철 사건의 진실을 숨기고 조작하려 했다는 사실을 세상에 알린 사람들은 누구일까요?",
+        "choices": [
+          "자유당 의원들",
+          "신군부 군인들",
+          "천주교 정의 구현 전국 사제단의 신부들",
+          "유엔 위원단"
+        ],
+        "answer": 2,
+        "explain": "천주교 정의 구현 전국 사제단의 신부들이 전두환 정부가 진실을 숨기고 사건을 조작하려 했다는 사실을 세상에 알렸어. (책 81쪽)"
+      },
+      {
+        "q": "6월 10일 집회를 하루 앞둔 6월 9일, 경찰이 쏜 최루탄에 머리를 맞고 쓰러진 연세대학교 학생은 누구일까요?",
+        "choices": [
+          "박종철",
+          "전한승",
+          "김주열",
+          "이한열"
+        ],
+        "answer": 3,
+        "explain": "6월 9일, 연세대학교 학생 이한열이 학교 정문 앞에서 경찰이 쏜 최루탄에 머리를 맞고 쓰러졌어. (책 81쪽)"
+      },
+      {
+        "q": "대학생들이 전국에서 집회를 열기로 한 날은 언제일까요?",
+        "choices": [
+          "1987년 6월 10일",
+          "1987년 1월",
+          "1987년 6월 29일",
+          "1980년 5월 18일"
+        ],
+        "answer": 0,
+        "explain": "대학생들은 1987년 6월 10일에 전국에서 집회를 열기로 했어. (책 81쪽)"
+      },
+      {
+        "q": "6월 민주 항쟁 때 점심 시간과 퇴근 시간에 맞춰 시위를 벌인 사람들은 누구일까요?",
+        "choices": [
+          "군인들",
+          "넥타이를 맨 회사원들",
+          "경찰들",
+          "외국 기자들"
+        ],
+        "answer": 1,
+        "explain": "넥타이를 맨 회사원들은 점심 시간과 퇴근 시간에 맞춰 시위를 벌였어. (책 82쪽)"
+      },
+      {
+        "q": "1987년 6월, 한 달가량 이어진 민주화 운동을 무엇이라고 부를까요?",
+        "choices": [
+          "4·19 혁명",
+          "5·18 민주화 운동",
+          "6월 민주 항쟁",
+          "부마 민주 항쟁"
+        ],
+        "answer": 2,
+        "explain": "1987년 6월, 한 달가량 이어진 민주화 운동을 '6월 민주 항쟁'이라고 불러. (책 83쪽)"
+      },
+      {
+        "q": "대통령 직선제 실시 등이 담긴 '6·29 민주화 선언'을 발표한 사람은 누구일까요?",
+        "choices": [
+          "전두환",
+          "김영삼",
+          "김대중",
+          "노태우"
+        ],
+        "answer": 3,
+        "explain": "당시 대통령 후보였던 노태우가 '6·29 민주화 선언'을 발표했어. (책 83쪽)"
+      },
+      {
+        "q": "박종철이 물고문을 당하고 목숨을 잃은 옛 남영동 대공분실은 오늘날 무엇이 되었을까요?",
+        "choices": [
+          "민주화 운동 기념관",
+          "프로 야구장",
+          "통일 전망대",
+          "제주 4·3 평화공원"
+        ],
+        "answer": 0,
+        "explain": "옛 남영동 대공분실은 이제 민주화 운동 기념관으로 다시 태어났어. (책 84쪽)"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "tab": "11장",
+    "title": "11장. 지방 자치 시대가 열렸다고?",
+    "lead": "대통령 직선제와 지방 자치제가 자리 잡은 과정을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1987년 직선제로 대통령에 당선된 제13대 대통령은 누구일까요?",
+        "choices": [
+          "노태우",
+          "김영삼",
+          "김대중",
+          "전두환"
+        ],
+        "answer": 0,
+        "explain": "직선제로 대통령에 당선된 사람은 노태우였어. 제13대 대통령이지. (책 86쪽)"
+      },
+      {
+        "q": "1992년 제14대 대통령으로 당선된 사람은 누구일까요?",
+        "choices": [
+          "노태우",
+          "김영삼",
+          "김대중",
+          "노무현"
+        ],
+        "answer": 1,
+        "explain": "1992년, 김영삼이 제14대 대통령으로 당선되었어. (책 86쪽)"
+      },
+      {
+        "q": "김영삼 대통령이 일본 식민 지배의 잔재를 청산하기 위해 철거한 건물은 무엇일까요?",
+        "choices": [
+          "경복궁",
+          "남영동 대공분실",
+          "조선 총독부 건물",
+          "서울역"
+        ],
+        "answer": 2,
+        "explain": "김영삼 대통령은 경복궁 앞을 오랫동안 가로막았던 조선 총독부 건물을 철거했어. (책 86쪽)"
+      },
+      {
+        "q": "김영삼 대통령이 '국민학교'라는 명칭을 무엇으로 바꾸었을까요?",
+        "choices": [
+          "중학교",
+          "고등학교",
+          "유치원",
+          "초등학교"
+        ],
+        "answer": 3,
+        "explain": "일제가 사용했던 '국민학교'란 명칭을 '초등학교'로 바꾸었어. (책 86쪽)"
+      },
+      {
+        "q": "통장을 만들 때 자신의 이름으로만 만들 수 있도록 한 제도는 무엇일까요?",
+        "choices": [
+          "금융 실명제",
+          "지방 자치제",
+          "대통령 직선제",
+          "복장 자율화"
+        ],
+        "answer": 0,
+        "explain": "김영삼 정부는 '금융 실명제'를 실시했어. 통장을 만들 때 자신의 이름으로만 만들 수 있도록 한 거야. (책 87쪽)"
+      },
+      {
+        "q": "시장이나 도지사 같은 지역 단체장을 그 지역 사람들이 투표로 직접 뽑아 지역의 일을 처리하는 제도는 무엇일까요?",
+        "choices": [
+          "간선제",
+          "지방 자치제",
+          "신탁 통치",
+          "계엄"
+        ],
+        "answer": 1,
+        "explain": "지방 자치제는 시장이나 도지사 같은 각 지역의 단체장을 그 지역에 사는 사람들이 투표로 직접 뽑아 해당 지역의 일을 처리하는 걸 말해. (책 87쪽)"
+      },
+      {
+        "q": "지방 자치제가 처음 실시되어 첫 지방 의회 의원 선거가 치러진 해는 언제일까요?",
+        "choices": [
+          "1948년",
+          "1961년",
+          "1952년",
+          "1995년"
+        ],
+        "answer": 2,
+        "explain": "지방 자치제는 1952년에 처음 실시되어 첫 지방 의회 의원 선거가 치러졌어. (책 88쪽)"
+      },
+      {
+        "q": "제대로 된 지방 자치제가 실시된 해는 언제일까요?",
+        "choices": [
+          "1952년",
+          "1961년",
+          "1987년",
+          "1995년"
+        ],
+        "answer": 3,
+        "explain": "1995년이 되어서야 비로소 제대로 된 지방 자치제가 실시되었어. (책 88쪽)"
+      },
+      {
+        "q": "지방 자치제를 다른 말로 무엇이라고 부를까요?",
+        "choices": [
+          "풀뿌리 민주주의",
+          "체육관 선거",
+          "냉전",
+          "호헌"
+        ],
+        "answer": 0,
+        "explain": "지방 자치제는 '풀뿌리 민주주의'라고도 불려. (책 88쪽)"
+      },
+      {
+        "q": "헌법 제1조 제1항의 내용은 무엇일까요?",
+        "choices": [
+          "모든 권력은 대통령에게 있다",
+          "대한민국은 민주 공화국이다",
+          "대한민국은 군주국이다",
+          "대통령은 한 번만 한다"
+        ],
+        "answer": 1,
+        "explain": "헌법 제1조 제1항에는 '대한민국은 민주 공화국이다'라고 적혀 있어. (책 89쪽)"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "tab": "12장",
+    "title": "12장. IMF 금융 위기는 우리 사회를 어떻게 바꾸었을까?",
+    "lead": "IMF 금융 위기와 이를 이겨 내려던 사람들의 노력을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "대한민국이 빠른 시간에 경제 성장을 이룬 것을 무엇이라고 불렀을까요?",
+        "choices": [
+          "새마을 운동",
+          "한강의 기적",
+          "금 모으기 운동",
+          "경제 개발 5개년 계획"
+        ],
+        "answer": 1,
+        "explain": "대한민국은 '한강의 기적'으로 불릴 정도로 빠른 시간에 경제 성장을 이루었어. (책 92쪽)"
+      },
+      {
+        "q": "한 나라에서 외국의 상품을 수입할 때 매기는 세금을 무엇이라고 할까요?",
+        "choices": [
+          "원조",
+          "환율",
+          "관세",
+          "이율"
+        ],
+        "answer": 2,
+        "explain": "한 나라에서 외국의 상품을 수입할 때 매기는 세금을 관세라고 해. (책 92쪽)"
+      },
+      {
+        "q": "김영삼 정부가 가입한 국제 기구로 책에 나온 것은 무엇일까요?",
+        "choices": [
+          "유엔만",
+          "국제 통화 기금만",
+          "북대서양 조약 기구",
+          "세계 무역 기구(WTO)와 경제 개발 협력 기구(OECD)"
+        ],
+        "answer": 3,
+        "explain": "김영삼 정부는 세계 무역 기구(WTO)에도 가입하고, 경제 개발 협력 기구(OECD)에도 가입했어. (책 93쪽)"
+      },
+      {
+        "q": "화폐 가치가 떨어지면서 우리나라를 비롯한 아시아 여러 나라에 영향을 준 나라는 어디일까요?",
+        "choices": [
+          "타이(태국)",
+          "일본",
+          "미국",
+          "독일"
+        ],
+        "answer": 0,
+        "explain": "타이(태국)의 화폐 가치가 떨어지면서 우리나라를 비롯한 아시아 여러 나라에 영향을 미쳤어. (책 93쪽)"
+      },
+      {
+        "q": "1997년, 정부가 국제 통화 기금(IMF)에서 빌린 돈은 대략 얼마일까요?",
+        "choices": [
+          "약 100억 달러",
+          "약 200억 달러",
+          "약 5억 달러",
+          "약 1,000억 달러"
+        ],
+        "answer": 1,
+        "explain": "1997년, 정부는 국제 통화 기금(IMF)에서 약 200억 달러의 돈을 빌렸어. (책 94쪽)"
+      },
+      {
+        "q": "회사 사정에 따라 노동자를 내보낼 수 있게 한 것을 무엇이라고 했을까요?",
+        "choices": [
+          "금융 실명제",
+          "정경 유착",
+          "구조 조정이라는 이름의 정리 해고",
+          "새마을 운동"
+        ],
+        "answer": 2,
+        "explain": "회사 사정에 따라 구조 조정이라는 이름으로 노동자를 정리 해고할 수 있게 했어. 이로 인해 많은 실업자가 생겨났지. (책 94쪽)"
+      },
+      {
+        "q": "경제 위기를 극복하기 위해 시민들이 장롱 속 금을 나라에 팔거나 기부한 운동은 무엇일까요?",
+        "choices": [
+          "새마을 운동",
+          "반공 운동",
+          "촛불 집회",
+          "금 모으기 운동"
+        ],
+        "answer": 3,
+        "explain": "시민들은 장롱 속에 보관해 둔 금을 나라에 팔거나 기부하는 '금 모으기 운동'에 나섰어. (책 94~95쪽)"
+      },
+      {
+        "q": "나라에서는 금 모으기 운동으로 모인 금을 어디에 사용했을까요?",
+        "choices": [
+          "외국에 진 빚을 갚는 데",
+          "올림픽을 여는 데",
+          "공장을 새로 짓는 데",
+          "군대를 늘리는 데"
+        ],
+        "answer": 0,
+        "explain": "나라에서는 이렇게 모인 금을 외국에 진 빚을 갚는 데 사용했어. (책 95쪽)"
+      },
+      {
+        "q": "정부와 기업, 시민의 노력 덕분에 우리나라는 어떻게 되었을까요?",
+        "choices": [
+          "끝내 빚을 갚지 못했어.",
+          "빠른 시간 안에 IMF에 빌린 돈을 모두 갚았어.",
+          "경제 성장을 포기했어.",
+          "시장을 다시 닫았어."
+        ],
+        "answer": 1,
+        "explain": "정부와 기업, 시민의 노력 덕분에 우리나라는 빠른 시간 안에 IMF에 빌린 돈을 모두 갚을 수 있었어. (책 95쪽)"
+      },
+      {
+        "q": "1998년에 발표되어, 경제 위기로 직장을 잃은 아버지의 모습이 담긴 노래는 무엇일까요?",
+        "choices": [
+          "〈아침이슬〉",
+          "〈왜 불러〉",
+          "〈오락실〉",
+          "〈아리랑〉"
+        ],
+        "answer": 2,
+        "explain": "1998년, 〈오락실〉이라는 노래가 발표되었어. 경제 위기로 회사에서 해고당한 아버지가 시간을 보내려고 오락실에 온 이야기야. (책 96쪽)"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "tab": "13장",
+    "title": "13장. 평화 통일을 위해 어떤 노력이 필요할까?",
+    "lead": "분단의 아픔과 남북한이 평화와 통일을 위해 기울인 노력을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "정전 협정 협상 결과 한반도를 둘로 가른 선은 무엇일까요?",
+        "choices": [
+          "38도선",
+          "적도",
+          "휴전선",
+          "날짜 변경선"
+        ],
+        "answer": 2,
+        "explain": "정전 협정을 위한 협상 결과 한반도를 둘로 가르는 휴전선이 쳐졌어. (책 100쪽)"
+      },
+      {
+        "q": "남한에서 백두산에 가려면 어디를 거쳐야 할까요?",
+        "choices": [
+          "일본",
+          "미국",
+          "러시아",
+          "중국"
+        ],
+        "answer": 3,
+        "explain": "남한과 북한은 휴전선으로 가로막혀 있어 남한에서 백두산에 가려면 중국을 거쳐야 해. (책 100쪽)"
+      },
+      {
+        "q": "경기도 파주시 장단역에 멈춘 녹슨 기관차는 무엇의 상징처럼 남게 되었을까요?",
+        "choices": [
+          "분단",
+          "경제 성장",
+          "올림픽",
+          "민주화"
+        ],
+        "answer": 0,
+        "explain": "장단역의 녹슨 기관차는 6·25 전쟁 때 폭탄을 맞고 그 자리에 멈춰 섰고, 이제는 분단의 상징처럼 남게 되었어. (책 100쪽)"
+      },
+      {
+        "q": "1991년 남북한이 함께 한 일로 책에 나온 것은 무엇일까요?",
+        "choices": [
+          "6·15 남북 공동 선언 발표",
+          "유엔 동시 가입과 '남북 기본 합의서' 작성",
+          "개성 공단 건설",
+          "시드니 올림픽 공동 입장"
+        ],
+        "answer": 1,
+        "explain": "1991년 남북한은 유엔에 동시 가입하고 '남북 기본 합의서'를 작성했어. 이 합의서는 남북한 최초의 공식 합의서야. (책 102쪽)"
+      },
+      {
+        "q": "김대중 정부가 북한과의 관계를 개선하려고 펼친 정책은 무엇일까요?",
+        "choices": [
+          "반공주의",
+          "새마을 운동",
+          "햇볕 정책",
+          "금융 실명제"
+        ],
+        "answer": 2,
+        "explain": "김대중 정부는 '햇볕 정책'을 펼쳐 북한과의 관계를 개선하려 했어. (책 102쪽)"
+      },
+      {
+        "q": "2000년, 김대중 대통령과 김정일 국방위원장이 회담 끝에 발표한 것은 무엇일까요?",
+        "choices": [
+          "남북 기본 합의서",
+          "6·29 민주화 선언",
+          "정전 협정",
+          "6·15 남북 공동 선언"
+        ],
+        "answer": 3,
+        "explain": "2000년에 김대중 대통령과 김정일 국방위원장이 회담 끝에 '6·15 남북 공동 선언'을 발표했어. (책 102쪽)"
+      },
+      {
+        "q": "제27회 시드니 올림픽 때 남북한 선수단은 무엇을 들고 함께 입장했을까요?",
+        "choices": [
+          "한반도기",
+          "태극기만",
+          "인공기만",
+          "유엔기"
+        ],
+        "answer": 0,
+        "explain": "제27회 시드니 올림픽 때에는 남북한 선수단이 한반도기를 들고 함께 입장했어. (책 103쪽)"
+      },
+      {
+        "q": "노무현 정부 때 남한 기업들이 공장을 지은 북한의 도시는 어디일까요?",
+        "choices": [
+          "평양",
+          "개성",
+          "원산",
+          "신의주"
+        ],
+        "answer": 1,
+        "explain": "북한 개성에 남한 기업들이 공장을 짓고, 끊어진 남북 간의 철도도 이었어. (책 103쪽)"
+      },
+      {
+        "q": "2018년, 남북 정상은 어디에서 세 차례 만남을 가졌을까요?",
+        "choices": [
+          "서울과 부산",
+          "시드니",
+          "판문점과 평양",
+          "모스크바"
+        ],
+        "answer": 2,
+        "explain": "2018년, 남북 정상은 판문점과 평양에서 세 차례 만남을 가졌어. (책 104쪽)"
+      },
+      {
+        "q": "비무장 지대(DMZ)는 군사 분계선을 중심으로 남북 각각 몇 킬로미터씩일까요?",
+        "choices": [
+          "1킬로미터",
+          "4킬로미터",
+          "10킬로미터",
+          "2킬로미터"
+        ],
+        "answer": 3,
+        "explain": "비무장 지대는 군사 분계선을 중심으로 남북 각각 2킬로미터씩, 총 4킬로미터 너비의 구간이야. (책 105쪽)"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "tab": "14장",
+    "title": "14장. 모두가 행복한 세상을 만들려면?",
+    "lead": "기후 위기와 다문화 시대, 더 나은 세상을 위한 시민의 자세를 떠올려 보자.",
+    "questions": [
+      {
+        "q": "2019년에 전 세계로 퍼져 수많은 사람이 목숨을 잃은 전염병은 무엇일까요?",
+        "choices": [
+          "독감만",
+          "콜레라",
+          "천연두",
+          "코로나19"
+        ],
+        "answer": 3,
+        "explain": "2019년에는 '코로나19'라는 전염병이 덮쳤어. 코로나19는 빠르게 전 세계로 퍼졌고, 수많은 사람이 감염되어 목숨을 잃었어. (책 108쪽)"
+      },
+      {
+        "q": "코로나19 감염을 막기 위해 각국 정부가 시행한 정책은 무엇일까요?",
+        "choices": [
+          "사회적 거리 두기",
+          "통금",
+          "교련",
+          "삼청 교육"
+        ],
+        "answer": 0,
+        "explain": "코로나19가 세계를 강타하면서 각국 정부는 감염을 막기 위해 사회적 거리 두기 정책을 시행했어. (책 108쪽)"
+      },
+      {
+        "q": "더 많은 에너지를 얻기 위해 지금도 엄청나게 사용되며 탄소 배출량을 늘리는 것은 무엇일까요?",
+        "choices": [
+          "햇빛",
+          "화석 연료",
+          "바람",
+          "빗물"
+        ],
+        "answer": 1,
+        "explain": "사람들은 더 많은 에너지를 얻기 위해 엄청난 양의 화석 연료를 사용하고 있어. 그 결과 탄소 배출량이 급격히 늘었어. (책 109쪽)"
+      },
+      {
+        "q": "다문화 시대를 살아가기 위해 중요한 자세는 무엇일까요?",
+        "choices": [
+          "다른 문화를 무시하는 자세",
+          "경쟁에서만 이기려는 자세",
+          "서로의 문화를 존중하면서 함께 살아가려는 자세",
+          "끝없이 개발하는 자세"
+        ],
+        "answer": 2,
+        "explain": "다문화 시대를 살아가기 위해서는 서로의 문화를 존중하면서 함께 살아가려는 자세가 중요해. (책 110쪽)"
+      },
+      {
+        "q": "2000년대 초반부터 광장에 모여 촛불을 들고 의사를 표현하는, 대표적인 평화 시위는 무엇일까요?",
+        "choices": [
+          "금 모으기 운동",
+          "새마을 운동",
+          "체육관 선거",
+          "촛불 집회"
+        ],
+        "answer": 3,
+        "explain": "2000년대 초반부터 광장에 모여 촛불을 들고 여러 정치적인 문제에 대해 의사를 표현하는 촛불 집회가 대표적인 평화 시위로 자리 잡았어. (책 110~111쪽)"
+      },
+      {
+        "q": "촛불 집회에 시민들은 어떻게 참여했을까요?",
+        "choices": [
+          "인터넷을 통해 소통하며 자발적으로 참여했어.",
+          "정부가 강제로 모았어.",
+          "군대가 동원했어.",
+          "외국 군대가 참여했어."
+        ],
+        "answer": 0,
+        "explain": "시민들은 인터넷을 통해 활발히 소통하며 자발적으로 집회에 참여했어. (책 111쪽)"
+      },
+      {
+        "q": "유럽 거리의 네모난 금속 판으로, 나치의 탄압으로 희생된 유대인을 기억하게 하는 것은 무엇일까요?",
+        "choices": [
+          "촛불",
+          "슈톨퍼슈타인(걸림돌)",
+          "평화의 소녀상",
+          "위령탑"
+        ],
+        "answer": 1,
+        "explain": "네모난 금속 판인 '슈톨퍼슈타인(걸림돌)'에는 제2차 세계 대전 당시 나치의 탄압으로 희생된 유대인의 이름 등이 적혀 있어. (책 112쪽)"
+      },
+      {
+        "q": "슈톨퍼슈타인을 만든 독일의 예술가는 누구일까요?",
+        "choices": [
+          "위르겐 힌츠페터",
+          "히틀러",
+          "군터 뎀니히",
+          "나운규"
+        ],
+        "answer": 2,
+        "explain": "슈톨퍼슈타인은 독일의 예술가 군터 뎀니히가 만든 거야. (책 112쪽)"
+      },
+      {
+        "q": "제2차 세계 대전 당시 나치 독일이 유대인들을 강제로 가두고 학살한 곳은 어디일까요?",
+        "choices": [
+          "남영동 대공분실",
+          "삼청 교육대",
+          "서울역 창고",
+          "아우슈비츠 수용소"
+        ],
+        "answer": 3,
+        "explain": "아우슈비츠 수용소는 제2차 세계 대전 당시 나치 독일이 유대인들을 강제로 가두고 학살한 곳이야. (책 112쪽)"
+      },
+      {
+        "q": "독일에서 시작된 슈톨퍼슈타인은 현재 몇 개국이 넘는 나라에 설치되어 있을까요?",
+        "choices": [
+          "20개국",
+          "5개국",
+          "16개국",
+          "100개국"
+        ],
+        "answer": 0,
+        "explain": "독일에서 시작된 슈톨퍼슈타인은 유럽 전역으로 퍼져 현재 20개국이 넘는 나라에 설치되어 있어. (책 113쪽)"
+      }
+    ]
+  }
+];
+
+const state = { chapter: 8, answers: {} };
+
+function $(id) { return document.getElementById(id); }
+
+function totalCount() {
+  return CHAPTERS.reduce(function(sum, ch) { return sum + ch.questions.length; }, 0);
+}
+
+function chapterById(id) {
+  for (let i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return CHAPTERS[0];
+}
+
+function key(chId, qi) { return chId + "-" + qi; }
+
+function scoreChapter(ch) {
+  let ok = 0, done = 0;
+  ch.questions.forEach(function(q, i) {
+    const a = state.answers[key(ch.id, i)];
+    if (typeof a === "number") {
+      done += 1;
+      if (a === q.answer) ok += 1;
+    }
+  });
+  return { ok: ok, done: done, total: ch.questions.length };
+}
+
+function scoreAll() {
+  let ok = 0, done = 0;
+  CHAPTERS.forEach(function(ch) {
+    const s = scoreChapter(ch);
+    ok += s.ok; done += s.done;
+  });
+  return { ok: ok, done: done, total: totalCount() };
+}
+
+function updateScores() {
+  const ch = chapterById(state.chapter);
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  $("chapterScore").textContent = "이 장 점수 " + s.ok + "/" + s.total + (s.done < s.total ? " (푼 문제 " + s.done + ")" : "");
+  $("totalScore").textContent = "전체 점수 " + t.ok + "/" + t.total;
+}
+
+function renderTabs() {
+  const nav = $("tabs");
+  nav.innerHTML = "";
+  CHAPTERS.forEach(function(ch) {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    const s = scoreChapter(ch);
+    b.setAttribute("aria-current", ch.id === state.chapter ? "true" : "false");
+    b.textContent = ch.tab;
+    if (s.done === s.total) {
+      const span = document.createElement("span");
+      span.className = "done";
+      span.textContent = " " + s.ok + "/" + s.total;
+      b.appendChild(span);
+    }
+    b.addEventListener("click", function() {
+      state.chapter = ch.id;
+      render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function render() {
+  const ch = chapterById(state.chapter);
+  const main = $("main");
+  main.innerHTML = "";
+  const h2 = document.createElement("h2");
+  h2.textContent = ch.title;
+  const lead = document.createElement("p");
+  lead.className = "lead";
+  lead.textContent = ch.lead;
+  main.appendChild(h2);
+  main.appendChild(lead);
+
+  ch.questions.forEach(function(q, qi) {
+    const card = document.createElement("article");
+    card.className = "qcard";
+    card.id = "q-" + ch.id + "-" + qi;
+    const num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = "문제 " + (qi + 1);
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.textContent = q.q;
+    const box = document.createElement("div");
+    box.className = "choices";
+    const chosen = state.answers[key(ch.id, qi)];
+    const locked = typeof chosen === "number";
+    q.choices.forEach(function(label, ci) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = ["①","②","③","④"][ci] + "  " + label;
+      if (locked) {
+        btn.disabled = true;
+        if (ci === q.answer) btn.classList.add(chosen === ci ? "correct" : "missed");
+        if (ci === chosen && chosen !== q.answer) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function() { pick(ch.id, qi, ci); });
+      }
+      box.appendChild(btn);
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    if (locked) {
+      const good = chosen === q.answer;
+      exp.classList.add("show", good ? "ok" : "no");
+      exp.textContent = (good ? "정답이야! " : "아쉽다. ") + q.explain;
+    }
+    card.appendChild(num);
+    card.appendChild(text);
+    card.appendChild(box);
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  const h3 = document.createElement("h3");
+  if (s.done === s.total) {
+    h3.textContent = s.ok === s.total ? "이 장을 모두 맞혔어! 정말 잘했어." : "이 장을 다 풀었어. " + s.ok + "개 맞혔어.";
+  } else {
+    h3.textContent = "보기를 누르면 바로 정답을 알려 줄게. " + (s.total - s.done) + "문제가 남았어.";
+  }
+  const p = document.createElement("p");
+  p.textContent = "이 장 " + s.ok + "/" + s.total + " · 전체 " + t.ok + "/" + t.total;
+  sum.appendChild(h3);
+  sum.appendChild(p);
+  if (t.done === t.total) {
+    const done = document.createElement("p");
+    done.innerHTML = "<strong>8장부터 14장까지 모두 풀었구나!</strong> 전체 " + t.ok + "개 맞혔어.";
+    sum.appendChild(done);
+  }
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn";
+  retry.textContent = "이 장 다시 풀기";
+  retry.addEventListener("click", function() { resetChapter(ch.id); });
+  const retryAll = document.createElement("button");
+  retryAll.type = "button";
+  retryAll.className = "btn secondary";
+  retryAll.textContent = "모든 장 다시 풀기";
+  retryAll.addEventListener("click", function() { resetAll(); });
+  actions.appendChild(retry);
+  actions.appendChild(retryAll);
+  const next = nextChapter(ch.id);
+  if (next) {
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "btn secondary";
+    nb.textContent = next.tab + "으로";
+    nb.addEventListener("click", function() {
+      state.chapter = next.id;
+      render();
+      window.scrollTo(0, 0);
+    });
+    actions.appendChild(nb);
+  }
+  sum.appendChild(actions);
+  main.appendChild(sum);
+
+  renderTabs();
+  updateScores();
+}
+
+function nextChapter(id) {
+  for (let i = 0; i < CHAPTERS.length - 1; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i + 1];
+  return null;
+}
+
+function pick(chId, qi, ci) {
+  const k = key(chId, qi);
+  if (typeof state.answers[k] === "number") return;
+  state.answers[k] = ci;
+  render();
+  const el = document.getElementById("q-" + chId + "-" + qi);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetChapter(id) {
+  Object.keys(state.answers).forEach(function(k) {
+    if (k.indexOf(id + "-") === 0) delete state.answers[k];
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function resetAll() {
+  state.answers = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
