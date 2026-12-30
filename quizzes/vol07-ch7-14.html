@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음탄탄 한국사 07 · 7~14장 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1f2430;
+    --muted: #5b6170;
+    --line: #e4d8c4;
+    --brand: #1f5f8b;
+    --brand-soft: #e7f2fa;
+    --good: #1b7a4a;
+    --good-bg: #e7f7ee;
+    --bad: #c13b32;
+    --bad-bg: #fdecea;
+    --accent: #d9852b;
+    --shadow: 0 8px 24px rgba(40, 30, 15, .08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #fff7e6, transparent), var(--bg);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  header.hero {
+    background: linear-gradient(160deg, #1c4e75, #2b7ea8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; }
+  header.hero p { margin: 0; opacity: .95; font-size: 1rem; }
+  .scorebar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .tabs button, .btn, .choice {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line) !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  .tab[aria-current="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand) !important;
+  }
+  .tab .done { font-weight: 600; font-size: .85em; opacity: .85; margin-left: 4px; }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 8px; font-size: 1.28rem; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .qcard {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px;
+    background: #fff;
+  }
+  .qnum {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .9rem;
+    margin-bottom: 8px;
+  }
+  .qtext { font-weight: 800; font-size: 1.12rem; margin: 0 0 12px; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    text-align: left;
+    background: #f7f4ee;
+    border: 2px solid #eadfcf !important;
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 56px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .choice:active { transform: scale(.99); }
+  .choice[disabled] { cursor: default; }
+  .choice.correct { background: var(--good-bg); border-color: var(--good) !important; color: #0f5132; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad) !important; color: #7a1f1a; }
+  .choice.missed { background: var(--good-bg); border-color: var(--good) !important; }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f3f7fb;
+    color: #243246;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--brand); }
+  .explain.ok { background: var(--good-bg); }
+  .explain.no { background: #fff6f5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    min-height: 50px;
+  }
+  .btn.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand) !important; }
+  .summary {
+    background: linear-gradient(180deg, #fff, #eef6fb);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  .summary h3 { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 18px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>처음탄탄 한국사 07 개항기</h1>
+      <p>7장부터 14장까지, 책 내용을 바탕으로 만든 퀴즈야. 보기를 누르면 바로 알려 줄게.</p>
+    </header>
+    <div class="scorebar">
+      <div class="pill" id="chapterScore">이 장 점수 0/0</div>
+      <div class="pill" id="totalScore">전체 점수 0/0</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="장 고르기"></nav>
+    <main class="panel" id="main"></main>
+    <footer>퀴즈는 『생각을 여는 처음탄탄 한국사 07 개항기』 7~14장(7권 후반부) 본문을 보고 만들었어. 쪽수는 책의 인쇄 쪽수야.</footer>
+  </div>
+<script>
+const CHAPTERS = [
+  {
+    "id": 7,
+    "tab": "7장",
+    "title": "7장. 동학 농민군이 바랐던 세상은?",
+    "lead": "고부에서 일어난 동학 농민 운동, 전주 화약과 갑오개혁을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "고부의 동학교도들이 쓴 사발통문에는 참여자의 이름이 어떻게 적혀 있을까요?",
+        "choices": [
+          "종이 한가운데 크게 적혀 있어",
+          "원 주변에 적혀 있어",
+          "날짜 순서대로 적혀 있어",
+          "이름이 아니라 그림으로 표시되어 있어"
+        ],
+        "answer": 1,
+        "explain": "사발통문은 고부의 동학교도들이 쓴 것으로, 참여자의 이름이 원 주변에 적혀 있어. 이름을 이렇게 쓴 것은 누가 이 일을 앞서 이끌었는지 모르게 하려는 거였어. (책 53쪽)"
+      },
+      {
+        "q": "농민들이 관아로 오고 있다는 소식에 겁이 나서 도망친 고부 군수는 누구일까요?",
+        "choices": [
+          "김홍집",
+          "전봉준",
+          "조병갑",
+          "최제우"
+        ],
+        "answer": 2,
+        "explain": "농민들이 관아로 오고 있다는 소식에 조병갑은 겁이 나서 도망쳤어. (책 53쪽)"
+      },
+      {
+        "q": "조정에서 사건을 조사하러 보낸 관리는 어떻게 했을까요?",
+        "choices": [
+          "사건을 제대로 파악하지 않고 모든 잘못을 농민들 탓으로 돌렸어",
+          "조병갑을 벌주고 농민들의 편을 들었어",
+          "창고의 곡식을 농민들에게 나누어 주었어",
+          "일본군을 불러 농민들을 몰아냈어"
+        ],
+        "answer": 0,
+        "explain": "조정에서 보낸 관리는 사건을 제대로 파악하기는커녕 모든 잘못을 농민들 탓으로 돌리고, 이 일에 앞장선 사람을 찾아내 벌주려고 했어. (책 53쪽)"
+      },
+      {
+        "q": "농민군이 관군과 맞붙어 승리를 거둔 고부군의 장소는 어디일까요?",
+        "choices": [
+          "우금치",
+          "전주성",
+          "풍남문",
+          "황토현"
+        ],
+        "answer": 3,
+        "explain": "농민군은 고부군의 황토현에서 관군과 맞붙어 승리를 거두고 빠르게 세력을 넓혀 나갔어. 그리고 전주성을 점령했지. (책 54쪽)"
+      },
+      {
+        "q": "갑신정변이 끝난 뒤 청나라와 일본이 톈진에서 맺은 조약에는 어떤 내용이 담겨 있었을까요?",
+        "choices": [
+          "두 나라가 조선을 함께 다스린다는 내용",
+          "두 나라 군대가 조선에서 물러나는 대신 훗날 조선에 군대를 보낼 때 서로 알린다는 내용",
+          "조선이 일본에 외교권을 맡긴다는 내용",
+          "조선이 청나라에 군대를 요청한다는 내용"
+        ],
+        "answer": 1,
+        "explain": "청나라와 일본은 갑신정변이 끝나고 청나라 톈진에서 조약을 맺었어. 이 조약에는 두 나라 군대가 조선에서 물러나는 대신 훗날 조선에 군대를 보낼 때 서로 알린다는 내용이 담겨 있었어. (책 54~55쪽)"
+      },
+      {
+        "q": "전주 화약 뒤 농민군이 조정에 제시한 ‘폐정 개혁안’에 담긴 요구가 아닌 것은 무엇일까요?",
+        "choices": [
+          "탐관오리를 벌할 것",
+          "불합리한 세금 제도를 손볼 것",
+          "노비제를 폐지할 것",
+          "일본과 조약을 맺을 것"
+        ],
+        "answer": 3,
+        "explain": "폐정 개혁안에는 탐관오리를 벌하고 불합리한 세금 제도를 손볼 것, 노비제 폐지 등의 요구가 담겨 있었어. (책 55쪽)"
+      },
+      {
+        "q": "폐정 개혁안 12개조 가운데 12번째 조항의 내용은 무엇일까요?",
+        "choices": [
+          "젊은 과부의 재혼을 허락한다",
+          "농민이 진 빚은 모두 무효로 한다",
+          "토지는 골고루 나누어 경작한다",
+          "노비 문서를 불태워 없앤다"
+        ],
+        "answer": 2,
+        "explain": "폐정 개혁안 12개조의 12번째 조항은 ‘토지는 골고루 나누어 경작한다’야. (책 56쪽)"
+      },
+      {
+        "q": "일이 해결되었다며 조선 조정이 군대를 철수시켜 달라고 요청했을 때, 일본은 어떻게 했을까요?",
+        "choices": [
+          "곧바로 군대를 철수했어",
+          "청나라와 함께 군대를 철수했어",
+          "요청을 거부하고 경복궁으로 쳐들어왔어",
+          "농민군과 화약을 맺었어"
+        ],
+        "answer": 2,
+        "explain": "조선 조정은 일이 해결되었으니 청나라와 일본에게 군대를 철수시키라고 요청했어. 하지만 일본은 이를 거부하고 경복궁으로 쳐들어왔어. (책 56쪽)"
+      },
+      {
+        "q": "동학 농민군의 2차 봉기는 무엇을 위해 일어났을까요?",
+        "choices": [
+          "일본으로부터 나라를 지키기 위해",
+          "나라를 바로잡기 위해",
+          "청나라 군대를 불러들이기 위해",
+          "고부 군수를 벌하기 위해"
+        ],
+        "answer": 0,
+        "explain": "1차 봉기 때는 나라를 바로잡기 위해 일어섰지만, 2차 봉기 때는 일본으로부터 나라를 지키기 위해 일어섰어. 이때는 전국의 동학교도와 농민들도 함께했지. (책 57쪽)"
+      },
+      {
+        "q": "갑오개혁 때 세금을 어떻게 내도록 바꾸었을까요?",
+        "choices": [
+          "곡식으로만 내도록 했어",
+          "물건으로만 내도록 했어",
+          "세금을 아예 없앴어",
+          "화폐로만 내도록 했어"
+        ],
+        "answer": 3,
+        "explain": "갑오개혁으로 세금을 물건이 아닌 화폐로만 내도록 해서 관리들이 횡포를 부릴 수 없게 했어. (책 59쪽)"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "tab": "8장",
+    "title": "8장. 왕이 외국 공사관으로 옮겨 간 이유는?",
+    "lead": "을미사변과 단발령, 그리고 고종이 러시아 공사관으로 옮겨 간 아관파천을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1895년 10월, 일본군과 일본 무사들이 경복궁에 침입해 명성 황후를 시해한 사건을 무엇이라고 할까요?",
+        "choices": [
+          "을미사변",
+          "아관파천",
+          "갑신정변",
+          "임오군란"
+        ],
+        "answer": 0,
+        "explain": "1895년 10월 일본군과 일본 무사들이 경복궁에 침입해 명성 황후를 시해했어. 이 사건을 을미사변이라고 해. (책 64쪽)"
+      },
+      {
+        "q": "청일 전쟁에서 이긴 일본이 청나라로부터 얻은 곳은 어디일까요?",
+        "choices": [
+          "만주와 연해주",
+          "랴오둥반도와 타이완",
+          "독도와 울릉도",
+          "하얼빈과 뤼순"
+        ],
+        "answer": 1,
+        "explain": "청일 전쟁에서 승리한 일본은 청나라로부터 랴오둥반도와 타이완을 얻는 등 많은 이익을 얻었어. (책 64쪽)"
+      },
+      {
+        "q": "일본이 차지한 랴오둥반도를 청나라에 돌려주라고 나선 세 나라는 어디일까요?",
+        "choices": [
+          "미국, 영국, 독일",
+          "러시아, 청나라, 미국",
+          "러시아, 독일, 프랑스",
+          "프랑스, 영국, 미국"
+        ],
+        "answer": 2,
+        "explain": "러시아, 독일, 프랑스가 일본에게 랴오둥반도를 청나라에 돌려주라고 나섰어. 이를 삼국 간섭이라고 해. (책 66쪽)"
+      },
+      {
+        "q": "을미사변 뒤 김홍집을 중심으로 한 정부가 추진한 을미개혁의 내용이 아닌 것은 무엇일까요?",
+        "choices": [
+          "양력 사용",
+          "종두법 시행",
+          "소학교 설립",
+          "노비제 폐지"
+        ],
+        "answer": 3,
+        "explain": "을미개혁에서는 양력을 사용하고, 종두법을 시행하고, 소학교를 세웠으며, 단발령을 내렸어. 노비제 폐지는 갑오개혁의 내용이야. (책 66쪽)"
+      },
+      {
+        "q": "1896년 2월, 고종이 세자와 함께 러시아 공사관으로 옮겨 간 일을 무엇이라고 할까요?",
+        "choices": [
+          "아관파천",
+          "을미사변",
+          "헤이그 특사",
+          "갑오개혁"
+        ],
+        "answer": 0,
+        "explain": "1896년 2월 고종은 세자와 함께 러시아 공사관으로 옮겨 갔어. 이 일을 아관파천이라고 해. (책 67쪽)"
+      },
+      {
+        "q": "사람들이 단발령에 반대한 까닭은 무엇일까요?",
+        "choices": [
+          "머리카락을 자르면 세금을 더 내야 했기 때문이야",
+          "머리카락은 부모에게서 물려받은 것이라 소중히 여겨야 한다는 유교 가르침 때문이야",
+          "머리카락을 자르면 일본 사람이 되기 때문이야",
+          "상투를 자르면 군대에 가야 했기 때문이야"
+        ],
+        "answer": 1,
+        "explain": "사람들은 머리카락은 부모에게서 물려받은 것이니 소중히 여겨야 한다는 유교의 가르침에 따라 단발령에 반대했어. (책 67쪽)"
+      },
+      {
+        "q": "고종은 러시아 공사관에 얼마나 머물렀을까요?",
+        "choices": [
+          "한 달 정도",
+          "반년 정도",
+          "1년 정도",
+          "3년 정도"
+        ],
+        "answer": 2,
+        "explain": "고종은 러시아 공사관에 1년 정도 머물렀어. 그 뒤 경운궁(지금의 덕수궁)으로 옮겼지. (책 68쪽)"
+      },
+      {
+        "q": "아관파천 뒤 조선은 여러 외국 세력에게 어떤 권리를 빼앗겼을까요?",
+        "choices": [
+          "외교권과 사법권",
+          "교육권과 군사권",
+          "세금 징수권",
+          "채굴권, 철도 부설권, 산림 벌채권 같은 이권"
+        ],
+        "answer": 3,
+        "explain": "아관파천 뒤 일본의 간섭은 줄어들었지만 러시아의 영향력이 커졌어. 이 틈을 타 여러 외국 세력이 채굴권, 철도 부설권, 산림 벌채권 같은 조선의 중요한 경제적 권리를 가져갔어. (책 69쪽)"
+      },
+      {
+        "q": "을미의병 때 가장 먼저 의병을 일으킨 사람은 누구일까요?",
+        "choices": [
+          "유인석",
+          "최익현",
+          "이인영",
+          "전봉준"
+        ],
+        "answer": 0,
+        "explain": "을미의병 때 유인석이 가장 먼저 의병을 일으켰어. 유인석의 의병은 한때 충주성 일대를 차지할 정도로 세력을 떨쳤지. (책 70쪽)"
+      },
+      {
+        "q": "단발령에 반대해 “내 목은 자를 수 있지만 상투는 자를 수 없다.”라고 말한 사람은 누구일까요?",
+        "choices": [
+          "민영환",
+          "최익현",
+          "장지연",
+          "서재필"
+        ],
+        "answer": 1,
+        "explain": "최익현은 단발령에 반대해 “내 목은 자를 수 있지만 상투는 자를 수 없다.”라고 말했어. 그보다 앞서 최익현은 강화도 조약 때 개항을 반대하는 도끼 상소를 올렸다가 흑산도로 유배되어 3년을 보냈지. (책 71쪽)"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "tab": "9장",
+    "title": "9장. 독립문을 만들었다고?",
+    "lead": "서재필의 독립신문, 독립 협회와 만민 공동회, 그리고 독립문을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1895년 12월에 귀국해 독립신문을 만든 사람은 누구일까요?",
+        "choices": [
+          "서재필",
+          "안창호",
+          "양기탁",
+          "호머 헐버트"
+        ],
+        "answer": 0,
+        "explain": "서재필은 1895년 12월에 귀국했고, 1896년 4월 7일 독립신문을 만들었어. (책 74쪽)"
+      },
+      {
+        "q": "독립신문이 한자가 아닌 한글로 기사를 쓴 까닭은 무엇일까요?",
+        "choices": [
+          "일본 사람들이 읽게 하려고",
+          "한자를 모르는 사람도 읽을 수 있게 하려고",
+          "종이를 아끼려고",
+          "외국에 팔려고"
+        ],
+        "answer": 1,
+        "explain": "독립신문은 한자를 모르는 사람도 읽을 수 있도록 한글로 기사를 썼어. (책 74쪽)"
+      },
+      {
+        "q": "독립신문은 처음에 일주일에 몇 번 발행되었을까요?",
+        "choices": [
+          "매일",
+          "일주일에 한 번",
+          "일주일에 세 번",
+          "한 달에 한 번"
+        ],
+        "answer": 2,
+        "explain": "독립신문은 처음에 일주일에 세 번 발행되었고, 모두 4면이었어. 3면은 한글로, 1면은 영문으로 썼지. (책 75쪽)"
+      },
+      {
+        "q": "서재필과 뜻을 같이하는 사람들이 만든 단체는 무엇일까요?",
+        "choices": [
+          "신민회",
+          "집강소",
+          "13도 창의군",
+          "독립 협회"
+        ],
+        "answer": 3,
+        "explain": "서재필과 뜻을 같이하는 사람들은 독립 협회를 만들었어. 독립 협회는 영은문이 있던 자리에 독립문을 세웠지. (책 75쪽)"
+      },
+      {
+        "q": "1898년 3월 10일 종로에서 열린 만민 공동회에는 대략 몇 명이나 모였을까요?",
+        "choices": [
+          "약 1만 명",
+          "약 100명",
+          "약 1,000명",
+          "약 17만 명"
+        ],
+        "answer": 0,
+        "explain": "1898년 3월 10일 종로에서 열린 만민 공동회에는 약 1만 명이 모였어. 당시 서울 인구가 약 17만 명이었으니 아주 많은 사람이 모인 거야. (책 75쪽)"
+      },
+      {
+        "q": "만민 공동회는 러시아가 무엇을 얻으려 하자 반대했을까요?",
+        "choices": [
+          "독도의 어업권",
+          "절영도의 석탄 창고",
+          "경운궁의 땅",
+          "한양의 전차 운영권"
+        ],
+        "answer": 1,
+        "explain": "만민 공동회는 러시아가 절영도에 석탄 창고를 건설하려 하자 반대 의견을 모아 고종에게 전달했어. 고종은 러시아가 석탄 창고를 세우지 못하게 하고, 절영도에 있던 일본의 석탄 창고도 되돌려 받았어. (책 76쪽)"
+      },
+      {
+        "q": "독립 협회는 어떻게 되었을까요?",
+        "choices": [
+          "대한 제국의 정부가 되었어",
+          "일본과 조약을 맺었어",
+          "고종이 해산시켰어",
+          "만주로 옮겨 갔어"
+        ],
+        "answer": 2,
+        "explain": "몇몇 관리들이 독립 협회가 공화정을 세우려 한다고 거짓으로 고종에게 알렸어. 그 말을 믿은 고종은 독립 협회를 해산시켰어. (책 76쪽)"
+      },
+      {
+        "q": "독립문은 어느 나라의 개선문을 본떠 만들었을까요?",
+        "choices": [
+          "미국",
+          "영국",
+          "독일",
+          "프랑스"
+        ],
+        "answer": 3,
+        "explain": "독립문은 프랑스의 개선문을 본떠 만들었어. 독립문에는 한글과 한자로 ‘독립문’이라고 쓰여 있고 태극기도 그려져 있어. (책 78쪽)"
+      },
+      {
+        "q": "독립 협회가 모화관을 수리해 강연회와 토론회를 연 곳은 어디일까요?",
+        "choices": [
+          "독립관",
+          "육영 공원",
+          "환구단",
+          "석조전"
+        ],
+        "answer": 0,
+        "explain": "독립 협회는 모화관을 수리해 독립관으로 삼고, 일요일마다 강연회와 토론회를 열었어. (책 78쪽)"
+      },
+      {
+        "q": "오늘날 독립문이 있는 곳은 어디일까요?",
+        "choices": [
+          "덕수궁",
+          "서대문 독립 공원",
+          "양화진",
+          "경복궁"
+        ],
+        "answer": 1,
+        "explain": "독립문은 오늘날 서대문 독립 공원에 있어. (책 78쪽)"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "tab": "10장",
+    "title": "10장. 고종이 황제의 나라를 선포한 이유는?",
+    "lead": "대한 제국의 선포와 광무개혁, 독도와 간도를 지키려 한 노력을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "고종은 러시아 공사관에서 나온 뒤 어디로 옮겼을까요?",
+        "choices": [
+          "경복궁",
+          "경운궁",
+          "독립관",
+          "러시아로 떠났어"
+        ],
+        "answer": 1,
+        "explain": "고종은 러시아 공사관에서 1년 만에 나와 경운궁으로 옮겼어. (책 80쪽)"
+      },
+      {
+        "q": "고종이 황제로 즉위하기에 앞서 지었으며, 그곳에서 하늘에 제사를 지낸 제단은 어디일까요?",
+        "choices": [
+          "환구단",
+          "독립문",
+          "건청궁",
+          "모화관"
+        ],
+        "answer": 0,
+        "explain": "고종은 환구단을 짓고 하늘에 제사를 지냈어. 그리고 1897년 10월에 황제로 즉위했지. (책 80~81쪽)"
+      },
+      {
+        "q": "고종이 황제로 즉위한 뒤 나라 이름을 무엇으로 바꾸었을까요?",
+        "choices": [
+          "조선",
+          "대한국",
+          "대한 제국",
+          "대한민국"
+        ],
+        "answer": 2,
+        "explain": "고종은 황제로 즉위한 뒤 나라 이름을 대한 제국으로 바꾸었어. (책 80쪽)"
+      },
+      {
+        "q": "대한 제국이 만든 ‘대한국 국제’에는 어떤 내용이 담겨 있을까요?",
+        "choices": [
+          "황제가 모든 권력을 가진다는 내용",
+          "백성이 나라를 다스린다는 내용",
+          "일본이 외교권을 가진다는 내용",
+          "청나라의 명령을 따른다는 내용"
+        ],
+        "answer": 0,
+        "explain": "대한국 국제에는 황제가 모든 권력을 가진다는 내용이 담겨 있어. (책 81쪽)"
+      },
+      {
+        "q": "대한 제국이 자주 독립과 근대화를 위해 추진한 개혁을 무엇이라고 할까요?",
+        "choices": [
+          "갑오개혁",
+          "을미개혁",
+          "광무개혁",
+          "갑신정변"
+        ],
+        "answer": 2,
+        "explain": "대한 제국은 자주 독립과 근대화를 이루고 부유하고 강한 나라를 만들기 위해 광무개혁을 추진했어. (책 81쪽)"
+      },
+      {
+        "q": "광무개혁 때 토지를 조사하고 땅의 주인에게 발급한 문서는 무엇일까요?",
+        "choices": [
+          "사발통문",
+          "지계",
+          "폐정 개혁안",
+          "독립신문"
+        ],
+        "answer": 1,
+        "explain": "광무개혁 때 토지를 조사하고, 땅의 주인에게 지계를 발급했어. (책 82쪽)"
+      },
+      {
+        "q": "대한 제국 시기에 경운궁에 지은 서양식 건물은 무엇일까요?",
+        "choices": [
+          "석조전",
+          "독립관",
+          "모화관",
+          "환구단"
+        ],
+        "answer": 0,
+        "explain": "대한 제국 시기에 경운궁에 서양식 건물인 석조전을 지었어. 경운궁은 나중에 덕수궁이라고 불리게 되었지. (책 82쪽)"
+      },
+      {
+        "q": "광무개혁은 왜 끝맺지 못했을까요?",
+        "choices": [
+          "고종이 개혁을 그만두었기 때문이야",
+          "농민들이 반대했기 때문이야",
+          "청나라가 막았기 때문이야",
+          "러일 전쟁이 터진 후 일본의 간섭이 심해졌기 때문이야"
+        ],
+        "answer": 3,
+        "explain": "광무개혁은 짧은 기간 동안 추진되었고, 러일 전쟁이 터진 후 일본의 간섭이 심해지면서 끝맺지 못했어. (책 84쪽)"
+      },
+      {
+        "q": "1900년 대한 제국이 독도를 울릉도의 관할로 정한 것은 무엇일까요?",
+        "choices": [
+          "칙령 제41호",
+          "대한국 국제",
+          "간도 협약",
+          "을사늑약"
+        ],
+        "answer": 0,
+        "explain": "1900년 대한 제국은 칙령 제41호를 내려 독도를 울릉도의 관할로 정했어. (책 85쪽)"
+      },
+      {
+        "q": "1909년 일본이 청나라와 맺어 간도를 청나라 땅으로 정한 조약은 무엇일까요?",
+        "choices": [
+          "포츠머스 조약",
+          "간도 협약",
+          "톈진 조약",
+          "조미 조약"
+        ],
+        "answer": 1,
+        "explain": "1909년 일본은 청나라와 간도 협약을 맺어 간도를 청나라 땅으로 정했어. (책 85쪽)"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "tab": "11장",
+    "title": "11장. 고종 황제의 반대에도 조약이 체결되었다고?",
+    "lead": "러일 전쟁과 을사늑약, 이에 맞선 사람들과 안중근 의사를 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1904년 일본이 러시아를 공격하면서 일어난 전쟁은 무엇일까요?",
+        "choices": [
+          "청일 전쟁",
+          "러일 전쟁",
+          "6·25 전쟁",
+          "병인양요"
+        ],
+        "answer": 1,
+        "explain": "1904년 일본이 러시아를 공격하면서 러일 전쟁이 일어났어. (책 88쪽)"
+      },
+      {
+        "q": "러일 전쟁이 끝난 뒤 일본과 러시아가 미국 포츠머스에서 맺은 조약은 무엇일까요?",
+        "choices": [
+          "포츠머스 조약",
+          "간도 협약",
+          "을사늑약",
+          "톈진 조약"
+        ],
+        "answer": 0,
+        "explain": "러일 전쟁에서 일본이 이겼고, 일본과 러시아는 미국 포츠머스에서 포츠머스 조약을 맺었어. 러시아는 일본이 대한 제국에 대해 가지는 권리를 인정했지. (책 88쪽)"
+      },
+      {
+        "q": "을사늑약에 찬성한 대신 가운데 대표적인 두 사람은 누구일까요?",
+        "choices": [
+          "이준과 이상설",
+          "민영환과 장지연",
+          "이완용과 박제순",
+          "안창호와 양기탁"
+        ],
+        "answer": 2,
+        "explain": "이토 히로부미는 대신 여덟 명을 불러 회의를 열었고, 이완용과 박제순을 포함한 다섯 명이 찬성해 을사늑약이 맺어졌어. (책 89쪽)"
+      },
+      {
+        "q": "을사늑약 조약문에 찍혀 있지 않은 것은 무엇일까요?",
+        "choices": [
+          "고종의 서명과 도장",
+          "외부 대신 박제순의 도장",
+          "조약 내용이 적힌 글씨",
+          "조약문의 종이"
+        ],
+        "answer": 0,
+        "explain": "을사늑약 조약문에는 조약의 정식 명칭이 없고, 고종의 서명과 도장도 찍혀 있지 않아. 맨 뒷장에는 외부 대신 박제순의 도장이 찍혀 있지. (책 90쪽)"
+      },
+      {
+        "q": "을사늑약 뒤 일본이 설치한 기관과, 그 기관의 통감으로 임명된 사람은 누구일까요?",
+        "choices": [
+          "통감부, 이토 히로부미",
+          "독립 협회, 서재필",
+          "집강소, 전봉준",
+          "조선 총독부, 이완용"
+        ],
+        "answer": 0,
+        "explain": "을사늑약 뒤 일본은 통감부를 설치하고 이토 히로부미를 통감으로 임명했어. (책 90쪽)"
+      },
+      {
+        "q": "<황성신문>이 을사늑약의 부당성을 알리려고 쓴 논설의 제목은 무엇일까요?",
+        "choices": [
+          "<독립신문>",
+          "<시일야방성대곡>",
+          "<대한매일신보>",
+          "<폐정 개혁안>"
+        ],
+        "answer": 1,
+        "explain": "<황성신문>은 ‘이날에 목 놓아 통곡한다’라는 의미가 담긴 <시일야방성대곡>이라는 논설을 쓰고 을사늑약의 부당성을 사람들에게 알렸어. (책 91쪽)"
+      },
+      {
+        "q": "을사늑약에 반대해 스스로 목숨을 끊은 대신은 누구일까요?",
+        "choices": [
+          "박제순",
+          "이완용",
+          "최익현",
+          "민영환"
+        ],
+        "answer": 3,
+        "explain": "민영환은 을사늑약에 반대해 스스로 목숨을 끊었어. (책 91쪽)"
+      },
+      {
+        "q": "을사늑약에 찬성한 다섯 대신을 사람들이 무엇이라고 불렀을까요?",
+        "choices": [
+          "을사오적",
+          "헤이그 특사",
+          "13도 창의군",
+          "신민회"
+        ],
+        "answer": 0,
+        "explain": "사람들은 을사늑약에 찬성한 다섯 대신을 을사오적이라고 불렀고, 이들을 처단하려는 사람도 있었어. (책 91쪽)"
+      },
+      {
+        "q": "1909년 10월 26일 안중근 의사가 하얼빈역에서 총을 쏜 대상은 누구일까요?",
+        "choices": [
+          "이완용",
+          "이토 히로부미",
+          "박제순",
+          "조병갑"
+        ],
+        "answer": 1,
+        "explain": "1909년 10월 26일 안중근 의사는 하얼빈역에서 이토 히로부미를 향해 총을 쏘았어. (책 92쪽)"
+      },
+      {
+        "q": "안중근 의사는 어디에서 순국했을까요?",
+        "choices": [
+          "하얼빈역",
+          "흑산도",
+          "뤼순 감옥",
+          "헤이그"
+        ],
+        "answer": 2,
+        "explain": "안중근 의사는 일본 법원에서 사형을 선고받고 뤼순 감옥에서 순국했어. (책 93쪽)"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "tab": "12장",
+    "title": "12장. 고종이 헤이그에 특사를 보낸 이유는?",
+    "lead": "을사늑약의 부당함을 알리려고 헤이그에 간 세 특사와 호머 헐버트를 떠올려 보자.",
+    "questions": [
+      {
+        "q": "고종이 을사늑약의 부당함을 알리려고 가장 먼저 도움을 요청한 나라는 어디일까요?",
+        "choices": [
+          "미국",
+          "러시아",
+          "독일",
+          "프랑스"
+        ],
+        "answer": 0,
+        "explain": "고종은 가장 먼저 미국에 도움을 요청했어. 조미 조약에 두 나라가 서로 돕는다는 내용이 있었기 때문이야. (책 96쪽)"
+      },
+      {
+        "q": "고종이 을사늑약은 무효라는 편지를 써서 처음 맡긴 미국인 선교사는 누구일까요?",
+        "choices": [
+          "어니스트 베델",
+          "호머 헐버트",
+          "알렌",
+          "이위종"
+        ],
+        "answer": 1,
+        "explain": "고종은 나랏일을 돕던 미국인 선교사이자 육영 공원 교사였던 호머 헐버트에게 을사늑약이 무효라는 편지를 맡겼어. 헐버트는 이 편지를 미국 정부에 전달하지 못했고, 그 뒤 고종은 알렌을 통해 다시 도움을 요청하려 했어. (책 96~97쪽)"
+      },
+      {
+        "q": "고종이 특사를 보낸 네덜란드 헤이그에서 열린 회의는 무엇일까요?",
+        "choices": [
+          "제2차 만국 평화 회의",
+          "만민 공동회",
+          "포츠머스 회의",
+          "독립 협회 토론회"
+        ],
+        "answer": 0,
+        "explain": "고종은 네덜란드 헤이그에서 열린 제2차 만국 평화 회의에 특사를 보냈어. (책 97쪽)"
+      },
+      {
+        "q": "헤이그에 파견된 세 특사는 누구일까요?",
+        "choices": [
+          "안창호, 양기탁, 이승훈",
+          "이완용, 박제순, 민영환",
+          "이준, 이상설, 이위종",
+          "서재필, 장지연, 최익현"
+        ],
+        "answer": 2,
+        "explain": "헤이그에 파견된 특사는 이준, 이상설, 이위종이야. (책 97쪽)"
+      },
+      {
+        "q": "세 특사는 헤이그 회의장에 들어갈 수 있었을까요?",
+        "choices": [
+          "들어가서 연설했어",
+          "들어가지 못했어",
+          "일본 대표와 함께 들어갔어",
+          "회의가 끝난 뒤에 들어갔어"
+        ],
+        "answer": 1,
+        "explain": "세 특사는 헤이그에 도착했지만 회의장에 들어가지 못했어. 일본이 외교권을 가져갔으니 특사를 보낼 수 없다는 이유였어. (책 98~99쪽)"
+      },
+      {
+        "q": "세 특사는 회의장에 들어가지 못하자 어떻게 을사늑약의 부당함을 알렸을까요?",
+        "choices": [
+          "각국 신문 기자단이 모인 곳에서 연설했어",
+          "헤이그 거리에 전단을 붙였어",
+          "미국 대통령을 직접 만났어",
+          "신문사를 세웠어"
+        ],
+        "answer": 0,
+        "explain": "세 특사는 각국 신문 기자단이 모인 곳에서 연설하며 을사늑약의 부당성과 대한 제국의 상황을 알렸어. (책 99쪽)"
+      },
+      {
+        "q": "헤이그에서 억울함과 분함을 이기지 못하고 세상을 떠난 특사는 누구일까요?",
+        "choices": [
+          "이상설",
+          "이위종",
+          "호머 헐버트",
+          "이준"
+        ],
+        "answer": 3,
+        "explain": "이준은 억울함과 분함을 이기지 못하고 헤이그에서 세상을 떠났어. (책 100쪽)"
+      },
+      {
+        "q": "이상설과 이위종은 헤이그 회의 뒤 어떻게 했을까요?",
+        "choices": [
+          "곧바로 귀국했어",
+          "일본에 사과했어",
+          "귀국하지 않고 해외에서 독립운동을 했어",
+          "러시아 군대에 들어갔어"
+        ],
+        "answer": 2,
+        "explain": "이상설과 이위종은 귀국하지 않고 해외에서 독립운동을 했어. (책 100쪽)"
+      },
+      {
+        "q": "호머 헐버트는 한글 연구에 힘쓰며 한글에 무엇을 도입했을까요?",
+        "choices": [
+          "띄어쓰기, 마침표, 쉼표",
+          "한자",
+          "영어 알파벳",
+          "세로쓰기"
+        ],
+        "answer": 0,
+        "explain": "호머 헐버트는 한글을 연구하며 띄어쓰기와 마침표, 쉼표를 도입했어. (책 101쪽)"
+      },
+      {
+        "q": "호머 헐버트의 무덤은 어디에 있을까요?",
+        "choices": [
+          "헤이그",
+          "서울 양화진 외국인 선교사 묘원",
+          "뤼순",
+          "흑산도"
+        ],
+        "answer": 1,
+        "explain": "호머 헐버트는 미국이 아닌 우리나라에 묻히기를 바랐어. 그래서 서울 양화진 외국인 선교사 묘원에 묻혔어. (책 102쪽)"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "tab": "13장",
+    "title": "13장. 의병이 일어난 이유는?",
+    "lead": "고종의 강제 퇴위와 군대 해산, 그리고 정미의병과 남한 대토벌 작전을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "헤이그 특사 사건을 알게 된 이토 히로부미는 고종에게 어떻게 했을까요?",
+        "choices": [
+          "고종을 황제 자리에서 물러나게 했어",
+          "고종에게 사과했어",
+          "고종을 헤이그로 보냈어",
+          "고종에게 군대를 늘리게 했어"
+        ],
+        "answer": 0,
+        "explain": "헤이그 특사 사건을 알게 된 이토 히로부미는 고종을 찾아가 거칠게 따졌어. 그리고 고종을 강제로 내쫓고 순종을 새 황제로 앉혔지. (책 104쪽)"
+      },
+      {
+        "q": "고종이 강제로 물러난 뒤 새 황제가 된 사람은 누구일까요?",
+        "choices": [
+          "박승환",
+          "순종",
+          "명성 황후",
+          "이완용"
+        ],
+        "answer": 1,
+        "explain": "고종이 강제로 황제 자리에서 물러난 뒤 순종이 새 황제가 되었어. (책 104쪽)"
+      },
+      {
+        "q": "1907년 8월, 군인들을 동대문 훈련원으로 모이게 한 진짜 까닭은 무엇일까요?",
+        "choices": [
+          "훈련을 하기 위해서",
+          "일본군과 싸우기 위해서",
+          "군대를 해산하기 위해서",
+          "황제를 지키기 위해서"
+        ],
+        "answer": 2,
+        "explain": "1907년 8월 군인들에게 동대문 훈련원으로 모이라고 했는데, 군대를 해산한다는 사실은 숨겼어. (책 105쪽)"
+      },
+      {
+        "q": "군대 해산에 반대해 스스로 목숨을 끊은 육군 참령은 누구일까요?",
+        "choices": [
+          "박승환",
+          "이인영",
+          "민영환",
+          "유인석"
+        ],
+        "answer": 0,
+        "explain": "육군 참령 박승환은 군대 해산에 반대해 스스로 목숨을 끊었어. (책 105쪽)"
+      },
+      {
+        "q": "훈련받은 군인까지 참여해 더 조직적으로 싸운 의병을 무엇이라고 할까요?",
+        "choices": [
+          "을미의병",
+          "정미의병",
+          "동학 농민군",
+          "독립군"
+        ],
+        "answer": 1,
+        "explain": "군대 해산 뒤 일어난 의병을 정미의병이라고 해. 훈련받은 군인까지 참여해 더 조직적으로 싸웠어. (책 106쪽)"
+      },
+      {
+        "q": "‘13도 창의군’의 총대장은 누구였을까요?",
+        "choices": [
+          "최익현",
+          "박승환",
+          "전봉준",
+          "이인영"
+        ],
+        "answer": 3,
+        "explain": "전국의 의병들은 경기도 양주에서 의병장 이인영을 총대장으로 하는 ‘13도 창의군’을 만들고, 일본을 한양에서 몰아내려는 서울 진공 작전을 계획했어. (책 106쪽)"
+      },
+      {
+        "q": "13도 창의군의 서울 진공 작전은 어떻게 되었을까요?",
+        "choices": [
+          "서울을 되찾았어",
+          "실패로 끝났어",
+          "일본과 조약을 맺었어",
+          "헤이그까지 갔어"
+        ],
+        "answer": 1,
+        "explain": "13도 창의군의 서울 진공 작전은 실패로 끝났어. 1909년 이인영은 붙잡혀 처형되었지. (책 107쪽)"
+      },
+      {
+        "q": "국내에서 활동하기 어려워진 의병들은 어디로 옮겨 갔을까요?",
+        "choices": [
+          "압록강과 두만강을 넘어 간도와 연해주로",
+          "일본으로",
+          "미국으로",
+          "제주도로"
+        ],
+        "answer": 0,
+        "explain": "국내에서 활동하기 어려워진 의병들은 압록강과 두만강을 넘어 간도와 연해주로 옮겨 갔고, 훗날 독립군이 되었어. (책 107쪽)"
+      },
+      {
+        "q": "1909년 9월과 10월, 일본이 호남 지방의 의병을 없애려고 벌인 작전은 무엇일까요?",
+        "choices": [
+          "서울 진공 작전",
+          "남한 대토벌 작전",
+          "삼국 간섭",
+          "군대 해산"
+        ],
+        "answer": 1,
+        "explain": "1909년 9월과 10월 두 달 동안 일본은 호남 지방의 의병을 없애려고 남한 대토벌 작전을 벌였어. (책 108쪽)"
+      },
+      {
+        "q": "남한 대토벌 작전으로 목숨을 잃은 의병은 대략 몇 명일까요?",
+        "choices": [
+          "약 1,000명",
+          "약 2,000명",
+          "약 1만 8,000명",
+          "약 10만 명"
+        ],
+        "answer": 2,
+        "explain": "남한 대토벌 작전으로 의병 약 1만 8,000명이 목숨을 잃었고, 2,000명이 넘는 사람이 포로가 되었어. (책 108쪽)"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "tab": "14장",
+    "title": "14장. 나라를 위해 모금 운동을 했다고?",
+    "lead": "국채 보상 운동과 애국 계몽 운동, 신민회의 활동을 떠올려 보자.",
+    "questions": [
+      {
+        "q": "1907년 2월, 모금 운동이 시작된 곳은 어디일까요?",
+        "choices": [
+          "한양",
+          "평양",
+          "대구",
+          "부산"
+        ],
+        "answer": 2,
+        "explain": "1907년 2월 대구에서 모금 운동이 시작되었어. (책 110쪽)"
+      },
+      {
+        "q": "“2,000만 동포가 한 달 20전씩 모으면 3개월 안에 빚을 갚을 수 있다.”라고 말한 대구의 사업가는 누구일까요?",
+        "choices": [
+          "양기탁",
+          "서상돈",
+          "안창호",
+          "이승훈"
+        ],
+        "answer": 1,
+        "explain": "대구의 사업가 서상돈은 2,000만 동포가 한 달 20전씩 모으면 3개월 안에 빚을 갚을 수 있다고 했어. (책 110쪽)"
+      },
+      {
+        "q": "일본에 진 나라의 빚을 갚으려고 돈을 모은 운동을 무엇이라고 할까요?",
+        "choices": [
+          "만민 공동회",
+          "광무개혁",
+          "정미의병",
+          "국채 보상 운동"
+        ],
+        "answer": 3,
+        "explain": "일본에 진 나라의 빚을 갚으려고 돈을 모은 운동을 국채 보상 운동이라고 해. (책 111쪽)"
+      },
+      {
+        "q": "국채 보상 운동 때 남자들은 주로 어떻게 돈을 모았을까요?",
+        "choices": [
+          "금반지를 팔아서",
+          "술과 담배를 끊어서",
+          "땅을 팔아서",
+          "세금을 더 내서"
+        ],
+        "answer": 1,
+        "explain": "남자들은 술과 담배를 끊어 돈을 모았어. 여자들은 살림 씀씀이를 줄이거나 금반지 같은 귀중품을 팔아 돈을 모았지. (책 111쪽)"
+      },
+      {
+        "q": "국채 보상 운동에 참여한 해외 사람들은 누구였을까요?",
+        "choices": [
+          "청나라 황제",
+          "일본에 유학 간 학생들과 미국에 있는 사람들",
+          "러시아 공사",
+          "헤이그 회의 대표들"
+        ],
+        "answer": 1,
+        "explain": "일본에 유학 간 학생들과 미국에 있는 사람들도 국채 보상 운동에 참여했어. (책 111쪽)"
+      },
+      {
+        "q": "일본은 국채 보상 운동을 막으려고 모금을 관리하던 누구에게 누명을 씌워 잡아들였을까요?",
+        "choices": [
+          "서상돈",
+          "어니스트 베델",
+          "양기탁",
+          "안창호"
+        ],
+        "answer": 2,
+        "explain": "일본은 <대한매일신보>를 탄압하고, 모금을 관리하던 양기탁에게 누명을 씌워 잡아들였어. 국채 보상 운동은 큰 타격을 받았지. (책 112쪽)"
+      },
+      {
+        "q": "을사늑약 이후 국채 보상 운동이나 계몽 단체·학교·회사를 세우는 활동처럼, 의병 항쟁 외에 국권을 지키려 한 모든 활동을 무엇이라고 할까요?",
+        "choices": [
+          "갑오개혁",
+          "동학 농민 운동",
+          "애국 계몽 운동",
+          "을미개혁"
+        ],
+        "answer": 2,
+        "explain": "을사늑약 이후 의병처럼 무기를 들고 싸운 사람들도 있었지만, 국채 보상 운동을 하거나 계몽 단체와 학교, 회사를 세운 사람들도 있었어. 의병 항쟁 외의 이런 모든 활동을 ‘애국 계몽 운동’이라고 해. (책 112쪽)"
+      },
+      {
+        "q": "신민회를 이끈 중심 인물이 아닌 사람은 누구일까요?",
+        "choices": [
+          "안창호",
+          "양기탁",
+          "이승훈",
+          "서재필"
+        ],
+        "answer": 3,
+        "explain": "신민회는 안창호, 양기탁, 이승훈을 중심으로 실력을 기르는 운동을 벌였어. (책 113쪽)"
+      },
+      {
+        "q": "신민회가 세운 학교는 어디일까요?",
+        "choices": [
+          "육영 공원",
+          "평양 대성 학교와 정주 오산 학교",
+          "소학교",
+          "상공 학교"
+        ],
+        "answer": 1,
+        "explain": "신민회는 실력 있는 인재를 기르기 위해 평양에 대성 학교, 정주에 오산 학교를 세웠어. (책 113쪽)"
+      },
+      {
+        "q": "신민회는 언제, 왜 해산되었을까요?",
+        "choices": [
+          "1911년, 일본이 조선 총독 암살 계획을 핑계로 많은 사람을 잡아들이면서",
+          "1905년, 을사늑약 때문에",
+          "1894년, 동학 농민 운동 때문에",
+          "1907년, 군대 해산 때문에"
+        ],
+        "answer": 0,
+        "explain": "1911년 일본은 조선 총독 암살 계획을 핑계로 많은 사람을 잡아들였고, 신민회 회원들은 모진 고문과 협박을 받았어. 결국 신민회는 해산되었어. (책 113쪽)"
+      }
+    ]
+  }
+];
+const state = { chapter: 7, answers: {} };
+
+function $(id) { return document.getElementById(id); }
+
+function totalCount() {
+  return CHAPTERS.reduce(function(sum, ch) { return sum + ch.questions.length; }, 0);
+}
+
+function chapterById(id) {
+  for (let i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return CHAPTERS[0];
+}
+
+function key(chId, qi) { return chId + "-" + qi; }
+
+function scoreChapter(ch) {
+  let ok = 0, done = 0;
+  ch.questions.forEach(function(q, i) {
+    const a = state.answers[key(ch.id, i)];
+    if (typeof a === "number") {
+      done += 1;
+      if (a === q.answer) ok += 1;
+    }
+  });
+  return { ok: ok, done: done, total: ch.questions.length };
+}
+
+function scoreAll() {
+  let ok = 0, done = 0;
+  CHAPTERS.forEach(function(ch) {
+    const s = scoreChapter(ch);
+    ok += s.ok; done += s.done;
+  });
+  return { ok: ok, done: done, total: totalCount() };
+}
+
+function updateScores() {
+  const ch = chapterById(state.chapter);
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  $("chapterScore").textContent = "이 장 점수 " + s.ok + "/" + s.total + (s.done < s.total ? " (푼 문제 " + s.done + ")" : "");
+  $("totalScore").textContent = "전체 점수 " + t.ok + "/" + t.total;
+}
+
+function renderTabs() {
+  const nav = $("tabs");
+  nav.innerHTML = "";
+  CHAPTERS.forEach(function(ch) {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    const s = scoreChapter(ch);
+    b.setAttribute("aria-current", ch.id === state.chapter ? "true" : "false");
+    b.textContent = ch.tab;
+    if (s.done === s.total) {
+      const span = document.createElement("span");
+      span.className = "done";
+      span.textContent = " " + s.ok + "/" + s.total;
+      b.appendChild(span);
+    }
+    b.addEventListener("click", function() {
+      state.chapter = ch.id;
+      render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function render() {
+  const ch = chapterById(state.chapter);
+  const main = $("main");
+  main.innerHTML = "";
+  const h2 = document.createElement("h2");
+  h2.textContent = ch.title;
+  const lead = document.createElement("p");
+  lead.className = "lead";
+  lead.textContent = ch.lead;
+  main.appendChild(h2);
+  main.appendChild(lead);
+
+  ch.questions.forEach(function(q, qi) {
+    const card = document.createElement("article");
+    card.className = "qcard";
+    card.id = "q-" + ch.id + "-" + qi;
+    const num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = "문제 " + (qi + 1);
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.textContent = q.q;
+    const box = document.createElement("div");
+    box.className = "choices";
+    const chosen = state.answers[key(ch.id, qi)];
+    const locked = typeof chosen === "number";
+    q.choices.forEach(function(label, ci) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = ["①","②","③","④"][ci] + "  " + label;
+      if (locked) {
+        btn.disabled = true;
+        if (ci === q.answer) btn.classList.add(chosen === ci ? "correct" : "missed");
+        if (ci === chosen && chosen !== q.answer) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function() { pick(ch.id, qi, ci); });
+      }
+      box.appendChild(btn);
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    if (locked) {
+      const good = chosen === q.answer;
+      exp.classList.add("show", good ? "ok" : "no");
+      exp.textContent = (good ? "정답이야! " : "아쉽다. ") + q.explain;
+    }
+    card.appendChild(num);
+    card.appendChild(text);
+    card.appendChild(box);
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  const h3 = document.createElement("h3");
+  if (s.done === s.total) {
+    h3.textContent = s.ok === s.total ? "이 장을 모두 맞혔어! 정말 잘했어." : "이 장을 다 풀었어. " + s.ok + "개 맞혔어.";
+  } else {
+    h3.textContent = "보기를 누르면 바로 정답을 알려 줄게. " + (s.total - s.done) + "문제가 남았어.";
+  }
+  const p = document.createElement("p");
+  p.textContent = "이 장 " + s.ok + "/" + s.total + " · 전체 " + t.ok + "/" + t.total;
+  sum.appendChild(h3);
+  sum.appendChild(p);
+  if (t.done === t.total) {
+    const done = document.createElement("p");
+    done.innerHTML = "<strong>7장부터 14장까지 모두 풀었구나!</strong> 전체 " + t.ok + "개 맞혔어.";
+    sum.appendChild(done);
+  }
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn";
+  retry.textContent = "이 장 다시 풀기";
+  retry.addEventListener("click", function() { resetChapter(ch.id); });
+  const retryAll = document.createElement("button");
+  retryAll.type = "button";
+  retryAll.className = "btn secondary";
+  retryAll.textContent = "모든 장 다시 풀기";
+  retryAll.addEventListener("click", function() { resetAll(); });
+  actions.appendChild(retry);
+  actions.appendChild(retryAll);
+  const next = nextChapter(ch.id);
+  if (next) {
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "btn secondary";
+    nb.textContent = next.tab + "으로";
+    nb.addEventListener("click", function() {
+      state.chapter = next.id;
+      render();
+      window.scrollTo(0, 0);
+    });
+    actions.appendChild(nb);
+  }
+  sum.appendChild(actions);
+  main.appendChild(sum);
+
+  renderTabs();
+  updateScores();
+}
+
+function nextChapter(id) {
+  for (let i = 0; i < CHAPTERS.length - 1; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i + 1];
+  return null;
+}
+
+function pick(chId, qi, ci) {
+  const k = key(chId, qi);
+  if (typeof state.answers[k] === "number") return;
+  state.answers[k] = ci;
+  render();
+  const el = document.getElementById("q-" + chId + "-" + qi);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetChapter(id) {
+  Object.keys(state.answers).forEach(function(k) {
+    if (k.indexOf(id + "-") === 0) delete state.answers[k];
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function resetAll() {
+  state.answers = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
