@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음탄탄 한국사 08 · 8~14장 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1f2430;
+    --muted: #5b6170;
+    --line: #e4d8c4;
+    --brand: #1f5f8b;
+    --brand-soft: #e7f2fa;
+    --good: #1b7a4a;
+    --good-bg: #e7f7ee;
+    --bad: #c13b32;
+    --bad-bg: #fdecea;
+    --accent: #d9852b;
+    --shadow: 0 8px 24px rgba(40, 30, 15, .08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #fff7e6, transparent), var(--bg);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
+  header.hero {
+    background: linear-gradient(160deg, #1c4e75, #2b7ea8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.02em; }
+  header.hero p { margin: 0; opacity: .95; font-size: 1rem; }
+  .scorebar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 14px 0 10px;
+  }
+  .pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .tabs button, .btn, .choice {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--line) !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    min-height: 48px;
+  }
+  .tab[aria-current="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand) !important;
+  }
+  .tab .done { font-weight: 600; font-size: .85em; opacity: .85; margin-left: 4px; }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 8px; font-size: 1.28rem; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .qcard {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0 0 16px;
+    background: #fff;
+  }
+  .qnum {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .9rem;
+    margin-bottom: 8px;
+  }
+  .qtext { font-weight: 800; font-size: 1.12rem; margin: 0 0 12px; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    text-align: left;
+    background: #f7f4ee;
+    border: 2px solid #eadfcf !important;
+    border-radius: 14px;
+    padding: 12px 14px;
+    min-height: 56px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .choice:active { transform: scale(.99); }
+  .choice[disabled] { cursor: default; }
+  .choice.correct { background: var(--good-bg); border-color: var(--good) !important; color: #0f5132; }
+  .choice.wrong { background: var(--bad-bg); border-color: var(--bad) !important; color: #7a1f1a; }
+  .choice.missed { background: var(--good-bg); border-color: var(--good) !important; }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f3f7fb;
+    color: #243246;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--brand); }
+  .explain.ok { background: var(--good-bg); }
+  .explain.no { background: #fff6f5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 800;
+    min-height: 50px;
+  }
+  .btn.secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand) !important; }
+  .summary {
+    background: linear-gradient(180deg, #fff, #eef6fb);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  .summary h3 { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 18px; color: var(--muted); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>처음탄탄 한국사 08 일제 강점기</h1>
+      <p>8장부터 14장까지, 책 내용을 바탕으로 만든 퀴즈야. 보기를 누르면 바로 알려 줄게.</p>
+    </header>
+    <div class="scorebar">
+      <div class="pill" id="chapterScore">이 장 점수 0/0</div>
+      <div class="pill" id="totalScore">전체 점수 0/0</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="장 고르기"></nav>
+    <main class="panel" id="main"></main>
+    <footer>퀴즈는 『생각을 여는 처음탄탄 한국사 08 일제 강점기』 8~14장 본문을 보고 만들었어. 쪽수는 책의 인쇄 쪽수야.</footer>
+  </div>
+<script>
+const CHAPTERS = [
+    {
+      "id": 8,
+      "tab": "8장",
+      "title": "8장. 일제 강점기 사람들은 어떻게 살았을까?",
+      "lead": "일제 강점기에 도시와 사람들의 생활, 옷차림이 어떻게 달라졌는지 떠올려 보자.",
+      "questions": [
+        {
+          "q": "8장의 첫 장면에서 철희네 할아버지는 어린 시절을 떠올리며 무엇을 찾아보려 했을까요?",
+          "choices": [
+            "일본에서 산 새집",
+            "독립군의 무기를 숨긴 곳",
+            "처음 가 보는 외국 도시",
+            "고향의 옛 모습"
+          ],
+          "answer": 3,
+          "explain": "철희네 할아버지는 어린 시절을 떠올리며 고향의 모습을 찾아보려 했어. 하지만 너무 변해 버려서 옛 모습은 하나도 찾을 수 없었지. (책 51쪽)"
+        },
+        {
+          "q": "새롭게 철도가 깔린 대전과 신의주 같은 곳을 중심으로 만들어진 것은 무엇일까요?",
+          "choices": [
+            "새로운 왕궁",
+            "새로운 도시",
+            "새로운 섬",
+            "새로운 바다 요새"
+          ],
+          "answer": 1,
+          "explain": "대전과 신의주 등 새롭게 철도가 깔린 곳을 중심으로 도시가 만들어졌어. (책 53쪽)"
+        },
+        {
+          "q": "경부선 철도와 호남선 철도가 만나는 교통의 중심지였고, 옛 이름이 '한밭'인 도시는 어디일까요?",
+          "choices": [
+            "인천",
+            "목포",
+            "대전",
+            "원산"
+          ],
+          "answer": 2,
+          "explain": "대전은 경부선 철도와 호남선 철도가 만나는 교통의 중심지였어. '한밭'은 대전의 옛 이름이야. (책 53쪽)"
+        },
+        {
+          "q": "일제 강점기에 경성에서 남산 아래를 중심으로 일본인 마을이 만들어진 지역은 어디일까요?",
+          "choices": [
+            "명동 지역",
+            "청계천 북쪽 북촌",
+            "평양의 중심 지역",
+            "부산 항구 주변"
+          ],
+          "answer": 0,
+          "explain": "경성에서는 남산 아래 명동 지역을 중심으로 일본인 마을이 만들어졌어. 그곳에는 수도, 전기, 큰 도로가 다른 곳보다 앞서 설치되었어. (책 53쪽)"
+        },
+        {
+          "q": "청계천 북쪽인 북촌에 주로 살았던 사람들은 누구일까요?",
+          "choices": [
+            "미국인",
+            "인도인",
+            "한국인",
+            "영국인"
+          ],
+          "answer": 2,
+          "explain": "청계천을 경계로 남쪽 남촌에는 일본인들이, 북쪽인 북촌에는 한국인들이 주로 살았어. (책 54쪽)"
+        },
+        {
+          "q": "일제 강점기에 은행이나 상점, 백화점 등은 주로 어디에 있었을까요?",
+          "choices": [
+            "일본인이 사는 지역",
+            "한국인만 사는 북촌",
+            "깊은 산속 마을",
+            "만주의 독립군 기지"
+          ],
+          "answer": 0,
+          "explain": "은행이나 상점, 백화점 등은 일본인이 사는 지역에 주로 있었고, 이 지역이 경성의 중심지로 바뀌었어. (책 54쪽)"
+        },
+        {
+          "q": "서양 주택의 공간 구조와 겉모양을 따라서 지은 집을 무엇이라고 불렀을까요?",
+          "choices": [
+            "토막집",
+            "문화 주택",
+            "초가집",
+            "움집"
+          ],
+          "answer": 1,
+          "explain": "문화 주택이란 서양 주택의 공간 구조와 겉모양을 따라서 지은 집을 말해. 하지만 도시의 변두리나 지방에 사는 대부분의 사람들은 여전히 초가집에서 살았어. (책 55쪽)"
+        },
+        {
+          "q": "일제 강점기에 신식 복장을 한 젊은 남성을 무엇이라고 불렀을까요?",
+          "choices": [
+            "모던걸",
+            "변사",
+            "헌병",
+            "모던보이"
+          ],
+          "answer": 3,
+          "explain": "일제 강점기에 신식 복장을 한 여성을 '모던걸'이라 했고, 신식 복장을 한 젊은 남성은 '모던보이'라고 불렀어. (책 56쪽)"
+        },
+        {
+          "q": "일본이 침략 전쟁을 확대할 때 여성들에게 입도록 강요한 작업복은 무엇일까요?",
+          "choices": [
+            "몸빼",
+            "국민복",
+            "양복",
+            "한복"
+          ],
+          "answer": 0,
+          "explain": "일본은 침략 전쟁을 확대할 때 남성에게는 국민복, 여성에게는 '몸빼'라는 작업복을 입도록 강요하기도 했어. (책 56쪽)"
+        },
+        {
+          "q": "신식 신발과 함께, 사람들이 버선을 대신해 신기 시작한 것은 무엇일까요?",
+          "choices": [
+            "가죽 장갑",
+            "털모자",
+            "양말",
+            "무릎 보호대"
+          ],
+          "answer": 2,
+          "explain": "일제 강점기에 고무신이 등장했고, 사람들은 버선을 대신해 양말을 신기 시작했어. 운동화나 구두도 널리 퍼졌다고 해. (책 56쪽)"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "tab": "9장",
+      "title": "9장. 시를 쓰는 것이 독립운동이었다고?",
+      "lead": "이육사와 윤동주처럼 시를 통해 독립의 의지를 이어 간 시인들을 떠올려 보자.",
+      "questions": [
+        {
+          "q": "9장의 첫 장면에서 동은이 아빠는 어떤 사람에 대한 이야기를 들려주었을까요?",
+          "choices": [
+            "감옥에서 부여된 수감 번호를 자기 이름 대신 사용한 시인",
+            "일본어로만 노래를 부른 가수",
+            "영화를 처음 만든 감독",
+            "일본 군대의 장군이 된 소설가"
+          ],
+          "answer": 0,
+          "explain": "동은이 아빠는 감옥에 있을 때 붙여진 수감 번호를 자기의 이름 대신 사용한 일제 강점기의 시인 이야기를 해 주었어. (책 57쪽)"
+        },
+        {
+          "q": "시인 이육사의 원래 이름은 무엇일까요?",
+          "choices": [
+            "이봉창",
+            "이범석",
+            "이원록",
+            "이시영"
+          ],
+          "answer": 2,
+          "explain": "이육사의 원래 이름은 이원록이야. 이원록은 일본 유학을 마치고 돌아와 의열단에 들어가 독립운동을 했어. (책 58쪽)"
+        },
+        {
+          "q": "'이육사'라는 이름은 무엇에서 만들어졌을까요?",
+          "choices": [
+            "태어난 해와 태어난 달",
+            "조선 은행 대구 지점 폭발물 사건의 범인으로 몰려 감옥에 갔을 때 받은 수감 번호 264",
+            "일본 유학 시절 받은 학생 번호",
+            "좋아하는 시의 페이지 번호"
+          ],
+          "answer": 1,
+          "explain": "이원록은 조선 은행 대구 지점 폭발물 사건의 범인으로 몰려 감옥살이를 했고, 이때 수감 번호 264를 받았어. 나중에 이 번호를 이용한 '이육사'라는 이름으로 작품을 발표했지. (책 58~59쪽)"
+        },
+        {
+          "q": "일제가 한글을 사용하지 못하게 하자, 이육사는 어떤 방법으로도 저항했을까요?",
+          "choices": [
+            "글을 모두 버리고 일본에 협력했어.",
+            "시 대신 일본 노래만 불렀어.",
+            "중국 황제에게 편지를 보냈어.",
+            "한자로만 적은 시를 발표했어."
+          ],
+          "answer": 3,
+          "explain": "이육사는 일제가 한글을 사용하지 못하도록 하자 한자로만 적은 시를 발표하는 등 다양한 방법으로 일제에 저항했어. (책 59쪽)"
+        },
+        {
+          "q": "이육사가 〈청포도〉에서 표현한 희망은 무엇일까요?",
+          "choices": [
+            "포도를 많이 길러 부자가 되고 싶다는 희망",
+            "일본으로 이주해 편하게 살고 싶다는 희망",
+            "전쟁이 계속되기를 바라는 희망",
+            "오래 기다리던 반가운 손님처럼 우리나라에 해방이 찾아올 것이라는 희망"
+          ],
+          "answer": 3,
+          "explain": "이육사는 〈청포도〉에서 오래 기다리던 반가운 손님처럼 우리나라의 해방이 찾아올 것이라는 희망을 표현했어. (책 59쪽)"
+        },
+        {
+          "q": "간도의 명동촌 출신으로, 어려서부터 국어 시간을 가장 좋아했던 시인은 누구일까요?",
+          "choices": [
+            "이육사",
+            "윤동주",
+            "방정환",
+            "주시경"
+          ],
+          "answer": 1,
+          "explain": "윤동주는 간도의 명동촌 출신으로, 어려서부터 국어 시간을 가장 좋아했던 학생이야. (책 60쪽)"
+        },
+        {
+          "q": "윤동주가 연희전문학교를 졸업할 때 완성했지만 생전에 내놓지 못했던 것은 무엇일까요?",
+          "choices": [
+            "그동안 지은 시를 모은 시집",
+            "독립군을 주제로 한 영화",
+            "일본어 사전",
+            "새로운 학교의 교과서"
+          ],
+          "answer": 0,
+          "explain": "윤동주는 연희전문학교를 졸업할 때 그동안 지은 시를 모아 시집을 완성했어. 하지만 일제가 한글을 탄압하던 시기라 시집을 내지는 못했어. (책 60~61쪽)"
+        },
+        {
+          "q": "윤동주는 어떤 죄로 감옥에 갇혔을까요?",
+          "choices": [
+            "세금을 내지 않았다는 죄",
+            "남의 돈을 훔쳤다는 죄",
+            "일본 유학 중에 독립운동을 했다는 죄",
+            "학교를 몰래 세웠다는 죄"
+          ],
+          "answer": 2,
+          "explain": "윤동주는 일본 유학 중에 독립운동을 했다는 죄로 감옥에 갇혔고, 끝내 광복을 보지 못한 채 스물아홉의 젊은 삶을 마쳤어. (책 61쪽)"
+        },
+        {
+          "q": "광복 후에 나온 윤동주의 시집 《하늘과 바람과 별과 시》는 누가 가지고 있던 원고 덕분에 세상에 나올 수 있었을까요?",
+          "choices": [
+            "일본군 장교",
+            "윤동주를 아끼던 후배",
+            "조선 총독",
+            "일본으로 이어진 철도의 기관사"
+          ],
+          "answer": 1,
+          "explain": "윤동주의 시는 그를 아끼던 후배가 가지고 있던 원고 덕분에 광복 후에 《하늘과 바람과 별과 시》라는 제목으로 세상에 나올 수 있었어. (책 61쪽)"
+        },
+        {
+          "q": "책의 9장에 따르면, 윤동주가 힘든 식민지 현실 속에서도 시에 담은 것은 무엇일까요?",
+          "choices": [
+            "일본 왕에 대한 칭찬",
+            "외국에서 부자가 된 이야기",
+            "전쟁에 나가 공을 세우자는 주장",
+            "독립에 대한 희망"
+          ],
+          "answer": 3,
+          "explain": "윤동주는 식민지 상태인 우리의 현실이 힘들었지만, 그런 가운데서도 독립에 대한 희망을 담은 아름다운 시를 지었어. (책 60쪽)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "tab": "10장",
+      "title": "10장. 이봉창과 윤봉길이 의거를 일으킨 이유는?",
+      "lead": "이봉창과 윤봉길이 어떤 의거를 일으켰고, 그 일이 대한민국 임시 정부에 어떤 영향을 주었는지 떠올려 보자.",
+      "questions": [
+        {
+          "q": "1932년 4월 29일, 윤봉길이 의거를 일으킨 곳은 어디일까요?",
+          "choices": [
+            "일본 도쿄의 궁전 앞",
+            "경성의 탑골 공원",
+            "중국 상하이 홍커우 공원",
+            "만주의 청산리"
+          ],
+          "answer": 2,
+          "explain": "1932년 4월 29일, 한인 애국단 소속의 윤봉길은 중국 상하이 홍커우 공원에서 열린 일본군 행사에서 폭탄을 던졌어. (책 64쪽)"
+        },
+        {
+          "q": "윤봉길이 참석한 일본군 행사는 무엇을 기념하는 자리였을까요?",
+          "choices": [
+            "일본이 상하이를 점령한 것을 기념하고 일왕의 생일을 축하하는 자리",
+            "한국의 독립을 축하하는 자리",
+            "대한민국 임시 정부가 세워진 것을 축하하는 자리",
+            "신흥 무관 학교를 세운 것을 기념하는 자리"
+          ],
+          "answer": 0,
+          "explain": "홍커우 공원의 행사는 일본이 상하이를 점령한 것을 기념하면서 일왕의 생일도 함께 축하하는 자리였어. (책 64쪽)"
+        },
+        {
+          "q": "윤봉길이 의거 전에 자신의 시계를 맞바꾸어 준 사람은 누구일까요?",
+          "choices": [
+            "중국 총통인 장제스",
+            "조선어 학회의 주시경",
+            "봉오동 전투의 홍범도",
+            "한인 애국단 단장인 김구"
+          ],
+          "answer": 3,
+          "explain": "윤봉길은 의거를 일으키기 전에 자신의 좋은 시계를 한인 애국단 단장인 김구의 시계와 맞바꾸었어. (책 65쪽)"
+        },
+        {
+          "q": "만주 사변이란 무엇일까요?",
+          "choices": [
+            "1919년 우리나라 사람들이 만세를 부른 독립 운동",
+            "1931년 일본이 만주 지역을 식민지화하기 위해 일으킨 침략 전쟁",
+            "1920년 독립군이 청산리에서 승리한 전투",
+            "1909년 안중근이 하얼빈에서 일으킨 의거"
+          ],
+          "answer": 1,
+          "explain": "만주 사변은 1931년 일본이 만주 지역을 식민지화하기 위해 일으킨 침략 전쟁이야. 이 사건으로 대한민국 임시 정부는 더욱 어려운 형편에 처했어. (책 65쪽)"
+        },
+        {
+          "q": "김구가 대한민국 임시 정부 안에 조직한 독립운동 단체는 무엇일까요?",
+          "choices": [
+            "한인 애국단",
+            "조선어 학회",
+            "조선 물산 장려회",
+            "극단 토월회"
+          ],
+          "answer": 0,
+          "explain": "김구는 어려운 상황에서 벗어나기 위해 대한민국 임시 정부 안에 한인 애국단을 조직했어. 한인 애국단은 독립운동에 새로운 분위기를 만들려고 했어. (책 66쪽)"
+        },
+        {
+          "q": "1932년 1월 8일 도쿄에서 일왕의 마차를 향해 폭탄을 던진 독립운동가는 누구일까요?",
+          "choices": [
+            "윤봉길",
+            "나석주",
+            "김원봉",
+            "이봉창"
+          ],
+          "answer": 3,
+          "explain": "한인 애국단의 첫 번째 단원인 이봉창은 1932년 1월 8일 도쿄에서 일왕의 마차를 향해 폭탄을 던졌어. 폭탄은 다른 마차 앞에서 터졌고 이봉창은 그 자리에서 체포되었어. (책 66쪽)"
+        },
+        {
+          "q": "이봉창의 의거가 실패한 직접적인 이유는 무엇일까요?",
+          "choices": [
+            "이봉창이 도쿄에 도착하지 못했기 때문이야.",
+            "이봉창이 스스로 계획을 일본에 알렸기 때문이야.",
+            "폭탄이 일왕의 마차가 아닌 다른 마차 앞에서 터졌기 때문이야.",
+            "행사에 일왕이 아닌 중국 총통이 왔기 때문이야."
+          ],
+          "answer": 2,
+          "explain": "이봉창이 던진 폭탄은 다른 마차 앞에서 터졌어. 암살에는 실패했지만 일본은 큰 충격에 빠졌어. (책 66쪽)"
+        },
+        {
+          "q": "윤봉길의 의거를 보고 '수억 명의 중국인이 못한 일을 한 사람의 조선인이 해냈다.'라고 말한 사람은 누구일까요?",
+          "choices": [
+            "일본 총독",
+            "중국 총통 장제스",
+            "인도의 마하트마 간디",
+            "미국의 윌슨 대통령"
+          ],
+          "answer": 1,
+          "explain": "중국 최고 권력자 장제스 총통은 윤봉길의 의거를 보고 높이 평가했어. 그리고 대한민국 임시 정부와 독립군을 경제적으로 지원하고 무장 독립 투쟁을 도왔어. (책 67쪽)"
+        },
+        {
+          "q": "책에서 설명한 '의사'와 '열사' 가운데, 무력을 사용하지 않고 자신의 뜻과 생각을 꿋꿋이 지킨 사람을 뜻하는 말은 무엇일까요?",
+          "choices": [
+            "의사",
+            "변사",
+            "헌병",
+            "열사"
+          ],
+          "answer": 3,
+          "explain": "책은 대체로 무력을 사용해 항거하다 죽은 사람을 '의사', 무력을 사용하지 않고 자신의 뜻과 생각을 꿋꿋이 지킨 사람을 '열사'라고 설명해. (책 68쪽)"
+        },
+        {
+          "q": "3·1 만세 운동에 참여하고 감옥에서도 일본에 굴하지 않고 만세를 부르다 목숨을 잃은 열사는 누구일까요?",
+          "choices": [
+            "유관순",
+            "이준",
+            "안중근",
+            "이봉창"
+          ],
+          "answer": 0,
+          "explain": "유관순 열사는 3·1 만세 운동에 참여했고 감옥에서도 일본에 굴하지 않고 만세를 부르다 목숨을 잃었어. (책 68쪽)"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "tab": "11장",
+      "title": "11장. 아리랑이라는 영화를 들어 봤니?",
+      "lead": "일제 강점기의 연극과 영화, 라디오, 그리고 경평 축구 대항전을 떠올려 보자.",
+      "questions": [
+        {
+          "q": "11장의 첫 장면에서 극장에 있던 사람들은 주인공이 일본 경찰에게 끌려가는 모습을 보던 중 무엇을 했을까요?",
+          "choices": [
+            "모두 웃으며 극장을 나갔어.",
+            "눈물을 흘리며 노래를 따라 불렀어.",
+            "일본 영화를 칭찬하며 박수만 쳤어.",
+            "무대에 올라가 직접 공연을 했어."
+          ],
+          "answer": 1,
+          "explain": "주인공이 일본 경찰에게 끌려가자 누군가 노래를 부르기 시작했고, 많은 사람이 울먹이며 따라 불렀어. 용운이도 눈물을 흘리며 노래를 따라 불렀지. (책 69쪽)"
+        },
+        {
+          "q": "주로 일본에서 공부하던 유학생들을 통해 새로운 문화가 전해졌는데, 유학생들이 사람을 일깨우는 데 좋은 방법이라 생각하여 시작한 것은 무엇일까요?",
+          "choices": [
+            "텔레비전 방송",
+            "올림픽 대회",
+            "만화책 출판",
+            "연극 공연"
+          ],
+          "answer": 3,
+          "explain": "유학생들은 사람들을 일깨우는 데 연극이 좋은 방법이라 생각했어. 그래서 '토월회'라는 극단을 만들어 연극 공연을 시작했지. (책 70쪽)"
+        },
+        {
+          "q": "극단 '토월회'는 주로 어떤 내용의 작품을 공연했을까요?",
+          "choices": [
+            "남녀평등과 일본에 저항하는 내용",
+            "일본의 통치를 칭찬하는 내용",
+            "일본 왕이 전쟁을 이긴 이야기",
+            "왕과 귀족만이 훌륭하다는 내용"
+          ],
+          "answer": 0,
+          "explain": "토월회는 주로 남녀평등과 일본에 저항하는 내용의 작품을 공연했어. (책 70쪽)"
+        },
+        {
+          "q": "소리 없이 영상만 나오는 무성 영화의 내용을 극장에서 해설해 준 사람을 무엇이라고 했을까요?",
+          "choices": [
+            "헌병",
+            "모던보이",
+            "변사",
+            "특사"
+          ],
+          "answer": 2,
+          "explain": "당시 영화는 소리 없이 영상만 나오는 무성 영화였어. 그래서 극장마다 영화 내용을 해설해 주는 '변사'가 있었어. (책 70쪽)"
+        },
+        {
+          "q": "책이 우리나라 최초의 흥행 영화로 소개한, 1926년에 개봉한 영화는 무엇일까요?",
+          "choices": [
+            "윤동주의 〈하늘과 바람과 별과 시〉",
+            "나운규 감독의 〈아리랑〉",
+            "이육사의 〈청포도〉",
+            "방정환의 〈어린이〉"
+          ],
+          "answer": 1,
+          "explain": "책은 우리나라 최초의 흥행 영화로 1926년에 개봉한 나운규 감독의 〈아리랑〉을 소개해. 나운규 감독은 영화를 연출했을 뿐 아니라 주인공 역할도 맡았어. (책 70쪽)"
+        },
+        {
+          "q": "영화 〈아리랑〉의 주인공은 어떤 사건의 충격으로 미쳐 버린 인물일까요?",
+          "choices": [
+            "만주 사변",
+            "임진왜란",
+            "3·1 운동",
+            "파리 강화 회의"
+          ],
+          "answer": 2,
+          "explain": "〈아리랑〉은 3·1 운동 당시의 충격으로 미쳐 버린 주인공이 어떤 사건에 휘말려 비극적인 결말을 맞는다는 내용이야. 주인공의 삶은 당시 억압받던 우리 민족의 처지와 비슷했어. (책 70쪽)"
+        },
+        {
+          "q": "일제 강점기에 처음 생긴 방송국은 어떤 방송을 제작했을까요?",
+          "choices": [
+            "영상과 소리를 함께 보내는 텔레비전 방송",
+            "인터넷 동영상 방송",
+            "화면에 자막을 보내는 통신 방송",
+            "소리만 내보내는 라디오 방송"
+          ],
+          "answer": 3,
+          "explain": "일제 강점기에는 아직 텔레비전이 없었던 시기여서 방송국은 소리만 내보내는 라디오 방송을 제작했어. (책 71쪽)"
+        },
+        {
+          "q": "일제 강점기의 라디오 방송이 주로 일본어로 진행된 이유는 무엇일까요?",
+          "choices": [
+            "라디오가 아주 비싸서 가지고 있던 사람들이 대부분 일본 사람이었기 때문이야.",
+            "우리나라 사람들이 모두 일본어만 알아들었기 때문이야.",
+            "라디오가 무료로 나누어진 물건이었기 때문이야.",
+            "우리나라 사람들이 직접 일본어 방송을 원했기 때문이야."
+          ],
+          "answer": 0,
+          "explain": "당시 라디오는 아주 값비싼 물건이어서 라디오를 가진 사람들은 대부분 일본 사람이었어. 그래서 라디오 방송은 주로 일본어로 진행되었어. (책 71쪽)"
+        },
+        {
+          "q": "많은 사람의 관심을 받은 '경평 축구 대항전'은 어느 두 도시의 축구팀이 벌인 경기일까요?",
+          "choices": [
+            "부산과 대구",
+            "인천과 원산",
+            "경성과 평양",
+            "대전과 상하이"
+          ],
+          "answer": 2,
+          "explain": "경평 축구 대항전은 경성과 평양의 축구팀이 벌인 경기야. 첫해에는 평양 팀이, 다음 해에는 경성 팀이 승리했어. (책 72쪽)"
+        },
+        {
+          "q": "일제 강점기에 일본이 경평 축구 대항전을 중단시킨 배경은 무엇일까요?",
+          "choices": [
+            "축구를 하는 사람이 한 명도 없었기 때문이야.",
+            "한국 사람들이 한데 모이는 것을 꺼렸기 때문이야.",
+            "두 도시가 스스로 경기를 없애 달라고 했기 때문이야.",
+            "축구공을 만드는 회사가 문을 닫았기 때문이야."
+          ],
+          "answer": 1,
+          "explain": "일본은 한국 사람들이 한데 모이는 것을 꺼렸기 때문에 대회 때 일어났던 폭력 사태를 핑계 삼아 경기를 중단시켰어. (책 72쪽)"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "tab": "12장",
+      "title": "12장. 우리 동포들이 해외로 떠난 이유는?",
+      "lead": "우리 동포들이 왜 만주, 연해주, 일본, 미국 등으로 떠났고 그곳에서 어떻게 살았는지 떠올려 보자.",
+      "questions": [
+        {
+          "q": "12장의 첫 장면에서 만복이 아빠는 왜 연해주로 가야 한다고 했을까요?",
+          "choices": [
+            "연해주가 아주 따뜻하고 살기 좋은 곳이었기 때문이야.",
+            "연해주에 관광을 가고 싶었기 때문이야.",
+            "연해주에서 많은 집을 물려받았기 때문이야.",
+            "굶어 죽지 않으려면 어디라도 가야 했기 때문이야."
+          ],
+          "answer": 3,
+          "explain": "만복이 아빠는 연해주가 춥고 척박한 땅이지만 굶어 죽지 않으려면 어디라도 가야 한다고 말했어. (책 73쪽)"
+        },
+        {
+          "q": "1860년대에 국경 근처에 살던 사람들이 아침에 강을 건너 만주 지역에서 농사를 지은 이유는 무엇일까요?",
+          "choices": [
+            "그곳에서 왕에게 벼슬을 받을 수 있었기 때문이야.",
+            "그곳에선 나라에 무거운 세금을 내지 않아도 되었기 때문이야.",
+            "만주에서 공짜로 집을 나누어 주었기 때문이야.",
+            "만주에서만 한글을 가르쳤기 때문이야."
+          ],
+          "answer": 1,
+          "explain": "사람들은 강을 건너 만주 지역에서 농사를 지으면 나라에 무거운 세금을 내지 않아도 되었기 때문에 낮에 건너가곤 했어. 그러다가 아예 국경 너머로 이주해 살게 되었지. (책 74쪽)"
+        },
+        {
+          "q": "압록강과 두만강 건너에 한국인 마을이 만들어진 지역은 어디일까요?",
+          "choices": [
+            "하와이",
+            "인도",
+            "만주",
+            "도쿄"
+          ],
+          "answer": 2,
+          "explain": "압록강과 두만강 건너의 만주 지역에는 한국인 마을이 만들어졌어. (책 74~75쪽)"
+        },
+        {
+          "q": "1910년 일본이 한반도를 식민지로 삼은 이후, 이주하는 한국인이 크게 늘어난 이유는 무엇일까요?",
+          "choices": [
+            "일본의 탄압을 피하거나 독립운동을 하기 위해서야.",
+            "일본이 모든 한국인에게 휴가를 주었기 때문이야.",
+            "외국에서 열리는 축구 대회에 나가기 위해서야.",
+            "해외여행을 즐기려는 사람이 많아졌기 때문이야."
+          ],
+          "answer": 0,
+          "explain": "1910년 이후 일본의 탄압을 피하거나 독립운동을 위해 이주한 한국인이 크게 늘었어. 만복이네 가족도 러시아의 동남쪽 끝에 있는 연해주로 가고 있었어. (책 75쪽)"
+        },
+        {
+          "q": "일제 강점기에 처음에 일본으로 간 사람들은 대부분 누구였을까요?",
+          "choices": [
+            "일본을 다스리려는 관리",
+            "축구 경기를 하는 선수",
+            "공부를 이어 가려는 유학생",
+            "관광을 온 왕족"
+          ],
+          "answer": 2,
+          "explain": "처음에 일본으로 간 사람들은 대부분 유학생들이었어. 일본이 우리나라에 대학 설립을 막았기 때문에 일본으로 건너가 공부를 이어 갔어. (책 75쪽)"
+        },
+        {
+          "q": "일자리를 찾아 일본으로 간 한국인들은 주로 어떤 일을 했을까요?",
+          "choices": [
+            "탄광의 노동자",
+            "큰 회사의 사장",
+            "일본 정부의 고위 관리",
+            "궁전의 왕자"
+          ],
+          "answer": 0,
+          "explain": "일자리를 찾아서 일본으로 간 사람들은 주로 탄광의 노동자로 일했어. 제2차 세계 대전 때 일할 사람이 부족해지자 한국인 노동자들이 그 자리를 채웠어. (책 75쪽)"
+        },
+        {
+          "q": "1903년 미국에 간 최초의 한국인들은 어디에서 일하려고 갔을까요?",
+          "choices": [
+            "뉴욕의 대학교",
+            "하와이 사탕수수 농장",
+            "미국 정부의 궁전",
+            "로스앤젤레스의 영화사"
+          ],
+          "answer": 1,
+          "explain": "1903년 미국에 간 최초의 한국인들은 하와이 사탕수수 농장에서 일할 노동자였어. 사탕수수 농장 일은 가장 힘든 일 중 하나였어. (책 75~76쪽)"
+        },
+        {
+          "q": "미국에 사는 우리 동포들은 어려운 환경 속에서도 어떻게 고국을 잊지 않았을까요?",
+          "choices": [
+            "일본 군대에 무기를 만들어 주었어.",
+            "조선 총독에게 편지를 보내 고맙다고 했어.",
+            "한국말을 모두 잊어버리기로 약속했어.",
+            "돈을 모아 독립군과 대한민국 임시 정부를 도왔어."
+          ],
+          "answer": 3,
+          "explain": "미국의 우리 동포들은 어려운 환경에서 고된 노동을 하면서도 돈을 모아 독립군을 지원하고 대한민국 임시 정부를 도왔어. (책 76쪽)"
+        },
+        {
+          "q": "사진으로 상대를 확인하고 결혼하기로 결심하여 미국으로 건너간 여성들을 무엇이라고 불렀을까요?",
+          "choices": [
+            "사진 신부",
+            "모던걸",
+            "의병",
+            "사진 기자"
+          ],
+          "answer": 0,
+          "explain": "하와이의 우리나라 청년들과 한국의 여성들은 사진을 통해 서로를 확인했어. 뜻이 맞으면 여성이 하와이로 건너가 결혼했는데, 이 여성들을 '사진 신부'라고 불렀어. (책 77쪽)"
+        },
+        {
+          "q": "하와이에 한국인 가정이 늘어나면서 생긴 변화는 무엇일까요?",
+          "choices": [
+            "모든 한국인이 한꺼번에 한국으로 돌아왔어.",
+            "하와이가 우리나라의 수도가 되었어.",
+            "한국인 단체가 만들어지고 우리나라 사람들이 다니는 교회와 학교가 세워졌어.",
+            "한국인들이 더 이상 서로 만나지 않게 되었어."
+          ],
+          "answer": 2,
+          "explain": "한국인 가정들이 늘어나면서 하와이에 한국인 단체가 만들어지고 우리나라 사람들이 다니는 교회와 학교 등이 세워졌어. 그렇게 오늘날 미국 내 한국인 사회의 뿌리가 만들어졌지. (책 77쪽)"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "tab": "13장",
+      "title": "13장. 한글을 지키기 위해 어떤 노력을 했을까?",
+      "lead": "우리말을 없애려 한 일본에 맞서 한글을 지킨 사람들의 노력을 떠올려 보자.",
+      "questions": [
+        {
+          "q": "일본은 우리나라 사람들에게 어떤 말을 '국어'라고 부르도록 했을까요?",
+          "choices": [
+            "일본어",
+            "한국어",
+            "중국어",
+            "영어"
+          ],
+          "answer": 0,
+          "explain": "일본은 일본어를 '국어'로 하고 한국어를 '조선어'라 부르도록 했어. (책 80쪽)"
+        },
+        {
+          "q": "일본이 민족 말살 정책을 실시하면서 한 일은 무엇일까요?",
+          "choices": [
+            "학교에서 한국어만 가르치도록 했어.",
+            "조선어 사전을 무료로 나누어 주었어.",
+            "우리말 수업 시간을 완전히 없애고 이름도 일본식으로 바꾸게 했어.",
+            "어린이날을 만들어 아이들을 존중하게 했어."
+          ],
+          "answer": 2,
+          "explain": "일본은 민족 말살 정책을 실시하면서 우리말 수업 시간을 완전히 없애고 이름도 모두 일본식으로 바꾸게 했어. 일본식 이름을 쓰지 않으면 학교에 다닐 수 없었어. (책 80쪽)"
+        },
+        {
+          "q": "우리나라를 잃은 뒤 한글학자들과 함께 '조선어 사전'을 준비하던 중, 갑자기 세상을 떠난 사람은 누구일까요?",
+          "choices": [
+            "나운규",
+            "주시경",
+            "홍범도",
+            "조만식"
+          ],
+          "answer": 1,
+          "explain": "1910년 나라를 잃게 되자 주시경을 비롯한 한글학자들은 '조선어 사전'을 준비했어. 하지만 주시경이 갑자기 세상을 떠나면서 이 노력은 중단되었어. (책 81쪽)"
+        },
+        {
+          "q": "3·1 운동 이후 〈동아일보〉와 〈조선일보〉 등의 한글 신문이 많은 사람이 글을 읽고 쓸 수 있도록 벌인 운동은 무엇일까요?",
+          "choices": [
+            "물산 장려 운동",
+            "국채 보상 운동",
+            "스와데시 운동",
+            "문맹 퇴치 운동"
+          ],
+          "answer": 3,
+          "explain": "〈동아일보〉와 〈조선일보〉 등의 한글 신문은 많은 사람들이 글을 읽고 쓸 수 있도록 '문맹 퇴치 운동'을 벌였어. 이 덕분에 한글이 더욱 널리 보급되었어. (책 81쪽)"
+        },
+        {
+          "q": "1929년 조선어 학회가 우리말 사전을 만들기 위해 전국의 말을 모으려고 시작한 활동은 무엇일까요?",
+          "choices": [
+            "산미 증식 계획",
+            "토지 조사 사업",
+            "경평 축구 대항전",
+            "말모이 작전"
+          ],
+          "answer": 3,
+          "explain": "조선어 학회는 우리말 사전을 펴내기 위해 전국의 말을 모으는 '말모이 작전'을 시작했어. 사람들은 자기 고장의 말과 뜻을 적은 편지를 보내 응원했어. (책 81쪽)"
+        },
+        {
+          "q": "조선어 사전의 출판이 가까워졌을 때, 일본 경찰이 조선어 학회 사람들을 잡아가는 핑계로 삼은 사람은 누구일까요?",
+          "choices": [
+            "방정환 선생님",
+            "정태진 선생님",
+            "이봉창 의사",
+            "나운규 감독"
+          ],
+          "answer": 1,
+          "explain": "일본 경찰은 정태진 선생님을 핑계로 조선어 학회의 사람들을 줄줄이 감옥으로 끌고 갔어. 끌려간 33명 중 두 명이 감옥에서 세상을 떠났는데, 이를 '조선어 학회 사건'이라고 해. (책 82쪽)"
+        },
+        {
+          "q": "일제에 빼앗겼던 조선어 학회의 사전 원고는 광복 직후 어디에서 발견되었을까요?",
+          "choices": [
+            "서울역의 창고",
+            "하와이의 사탕수수 농장",
+            "일본의 궁전 도서관",
+            "만주의 독립군 기지"
+          ],
+          "answer": 0,
+          "explain": "광복 직후 서울역의 창고를 정리하던 사람들이 커다란 서류 뭉치를 발견했어. 그것이 바로 일제에 빼앗겼던 조선어 학회의 원고였어. (책 83쪽)"
+        },
+        {
+          "q": "되찾은 원고 덕분에 우리말 사전이 처음으로 완성된 해는 언제일까요?",
+          "choices": [
+            "1910년",
+            "1919년",
+            "1957년",
+            "1929년"
+          ],
+          "answer": 2,
+          "explain": "기적적으로 전해진 원고 덕분에 1957년에 우리말 사전이 처음으로 완성될 수 있었어. (책 83쪽)"
+        },
+        {
+          "q": "'어린이'라는 말을 만들고, 아이들을 위해 '어린이날'을 만든 사람은 누구일까요?",
+          "choices": [
+            "윤동주",
+            "방정환",
+            "김구",
+            "이육사"
+          ],
+          "answer": 1,
+          "explain": "방정환은 당시 제대로 대우받지 못하던 아이들을 존중했어. 그는 '어린이'라는 말을 만들고 소년 운동을 시작했으며 '어린이날'도 만들었어. (책 84쪽)"
+        },
+        {
+          "q": "처음 정한 어린이날이던 5월 1일을 5월 첫째 일요일로 바꾼 이유는 무엇일까요?",
+          "choices": [
+            "5월 1일에 비가 많이 왔기 때문이야.",
+            "5월 1일에 모든 아이가 여행을 갔기 때문이야.",
+            "일왕의 생일이었기 때문이야.",
+            "세계 노동자의 날과 겹쳤기 때문이야."
+          ],
+          "answer": 3,
+          "explain": "처음 정한 어린이날은 5월 1일이었는데, 세계 노동자의 날과 겹쳐서 5월 첫째 일요일로 바꾸었어. 광복 후에는 요일에 상관없이 5월 5일을 어린이날로 정했어. (책 84쪽)"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "tab": "14장",
+      "title": "14장. 일제가 전쟁에 우리나라 사람을 동원한 이유는?",
+      "lead": "일본이 전쟁을 확대하면서 우리나라 사람들을 어떻게 동원하고 억압했는지 떠올려 보자.",
+      "questions": [
+        {
+          "q": "일본이 더 많은 군인과 전쟁 물자를 필요로 하게 된 이유는 무엇일까요?",
+          "choices": [
+            "일본이 모든 나라와 평화 조약을 맺었기 때문이야.",
+            "일본에서 새로운 학교를 많이 세웠기 때문이야.",
+            "중일 전쟁에 이어 미국을 공격하는 등 전쟁이 확대되었기 때문이야.",
+            "우리나라가 일본에 많은 도움을 요청했기 때문이야."
+          ],
+          "answer": 2,
+          "explain": "일본은 만주 사변에 이어 중일 전쟁을 일으키고 미국까지 공격했어. 전쟁이 확대되자 더욱 많은 군인과 전쟁 물자가 필요해졌어. (책 86쪽)"
+        },
+        {
+          "q": "일제가 처음에는 한국인이 마치 스스로 일본을 위해 싸우러 가는 것처럼 꾸며 붙인 이름은 무엇일까요?",
+          "choices": [
+            "지원병",
+            "광복군",
+            "독립군",
+            "변사"
+          ],
+          "answer": 0,
+          "explain": "일제는 처음에는 지원병이라는 이름을 만들어 마치 한국인이 스스로 원해서 일본을 위해 싸우러 가는 것처럼 꾸몄어. (책 86쪽)"
+        },
+        {
+          "q": "혜란이의 오빠는 어떤 이름으로 가고 싶지 않았던 전쟁터에 끌려갔을까요?",
+          "choices": [
+            "의열단원",
+            "사진 신부",
+            "문화 경찰",
+            "학도 지원병"
+          ],
+          "answer": 3,
+          "explain": "일제는 부족한 군인을 채우기 위해 학생들을 '학도 지원병'이라는 이름으로 군대로 데려갔어. 혜란이의 오빠도 학도 지원병으로 끌려갔어. (책 86~87쪽)"
+        },
+        {
+          "q": "일본이 한국인을 일본인처럼 만들려고 한 이유는 무엇일까요?",
+          "choices": [
+            "한국인과 일본인이 모두 자유롭게 살게 하려고 했기 때문이야.",
+            "한국인이 일본을 위해 목숨을 바칠 것이라고 생각했기 때문이야.",
+            "한국에 나라를 돌려주려고 했기 때문이야.",
+            "한국의 문화를 일본에 널리 알리고 싶었기 때문이야."
+          ],
+          "answer": 1,
+          "explain": "일본은 한국인을 일본인으로 만들어야 일본을 위해 목숨을 바칠 거라 생각했어. 그래서 일본 말과 일본 역사, 일본식 이름을 강요했는데, 이를 '민족 말살 정책'이라고 해. (책 87쪽)"
+        },
+        {
+          "q": "황국 신민 서사란 무엇일까요?",
+          "choices": [
+            "1930년대 일제가 우리나라 사람들에게 일왕에 대한 충성을 심기 위해 외우기를 강요한 맹세",
+            "3·1 운동 때 우리나라 사람들이 발표한 독립 선언서",
+            "조선어 학회가 만든 우리말 사전",
+            "대한민국 임시 정부가 새로 만든 헌법"
+          ],
+          "answer": 0,
+          "explain": "황국 신민 서사는 1930년대 일제가 우리나라 사람들에게 일왕에 대한 충성을 심기 위해 외우기를 강요한 맹세야. 일제는 아침마다 이를 외우게 했어. (책 87쪽)"
+        },
+        {
+          "q": "일본이 우리나라 사람들에게 신사에 절하라고 강요한 목적은 무엇일까요?",
+          "choices": [
+            "우리나라 전통 놀이를 널리 퍼뜨리기 위해서야.",
+            "어린이들의 건강을 돌보기 위해서야.",
+            "우리나라의 독립을 축하하기 위해서야.",
+            "우리나라 사람들의 종교와 사상을 억압하기 위해서야."
+          ],
+          "answer": 3,
+          "explain": "일본은 일왕을 신처럼 받들게 하려고 일본 왕실의 조상이나 국가 공로자들을 기리는 신사를 만들었어. 그리고 우리나라 사람들의 종교와 사상을 억압하기 위해 신사에 절하라고 강요했지. (책 87쪽)"
+        },
+        {
+          "q": "일제가 침략 전쟁을 위해 우리나라의 젊은이들을 군인으로 끌고 간 것을 무엇이라고 할까요?",
+          "choices": [
+            "강제 징용",
+            "토지 조사 사업",
+            "강제 징병",
+            "문맹 퇴치 운동"
+          ],
+          "answer": 2,
+          "explain": "일제가 침략 전쟁을 위해 우리나라의 젊은이들을 군인으로 끌고 간 것을 '강제 징병'이라고 해. (책 88쪽)"
+        },
+        {
+          "q": "일제가 우리나라 사람들을 공장이나 탄광 등에 강제로 보내 일을 시킨 것을 무엇이라고 할까요?",
+          "choices": [
+            "강제 징병",
+            "강제 징용",
+            "신사 참배",
+            "물산 장려 운동"
+          ],
+          "answer": 1,
+          "explain": "일제가 우리나라 사람들을 전쟁 물자를 만드는 공장이나 탄광 등으로 강제로 동원해 일을 하도록 한 것을 '강제 징용'이라고 해. (책 88쪽)"
+        },
+        {
+          "q": "전쟁 말기에 일제가 쇠붙이 등 각종 생활 도구까지 빼앗아 간 이유는 무엇일까요?",
+          "choices": [
+            "새 생활 도구로 바꾸어 주기 위해서야.",
+            "박물관에 전시하기 위해서야.",
+            "가난한 사람들에게 선물을 만들기 위해서야.",
+            "전쟁에 쓸 무기를 만들기 위해서야."
+          ],
+          "answer": 3,
+          "explain": "전쟁 말기에 일제는 전쟁에 쓸 무기를 만들기 위해 쇠붙이 등 각종 생활 도구도 모두 빼앗아 갔어. (책 88쪽)"
+        },
+        {
+          "q": "근로 보국대나 여자 근로 정신대라는 이름으로 끌려간 여성들은 주로 어디에서 일해야 했을까요?",
+          "choices": [
+            "공장, 농장, 광산",
+            "초등학교의 교무실",
+            "해외의 독립운동 본부",
+            "조선의 왕궁"
+          ],
+          "answer": 0,
+          "explain": "여성들도 근로 보국대, 여자 근로 정신대라는 이름으로 끌려가서 공장, 농장, 광산 등에서 일해야 했어. (책 89쪽)"
+        }
+      ]
+    }
+  ];
+
+const state = { chapter: 8, answers: {} };
+
+function $(id) { return document.getElementById(id); }
+
+function totalCount() {
+  return CHAPTERS.reduce(function(sum, ch) { return sum + ch.questions.length; }, 0);
+}
+
+function chapterById(id) {
+  for (let i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+  return CHAPTERS[0];
+}
+
+function key(chId, qi) { return chId + "-" + qi; }
+
+function scoreChapter(ch) {
+  let ok = 0, done = 0;
+  ch.questions.forEach(function(q, i) {
+    const a = state.answers[key(ch.id, i)];
+    if (typeof a === "number") {
+      done += 1;
+      if (a === q.answer) ok += 1;
+    }
+  });
+  return { ok: ok, done: done, total: ch.questions.length };
+}
+
+function scoreAll() {
+  let ok = 0, done = 0;
+  CHAPTERS.forEach(function(ch) {
+    const s = scoreChapter(ch);
+    ok += s.ok; done += s.done;
+  });
+  return { ok: ok, done: done, total: totalCount() };
+}
+
+function updateScores() {
+  const ch = chapterById(state.chapter);
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  $("chapterScore").textContent = "이 장 점수 " + s.ok + "/" + s.total + (s.done < s.total ? " (푼 문제 " + s.done + ")" : "");
+  $("totalScore").textContent = "전체 점수 " + t.ok + "/" + t.total;
+}
+
+function renderTabs() {
+  const nav = $("tabs");
+  nav.innerHTML = "";
+  CHAPTERS.forEach(function(ch) {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    const s = scoreChapter(ch);
+    b.setAttribute("aria-current", ch.id === state.chapter ? "true" : "false");
+    b.textContent = ch.tab;
+    if (s.done === s.total) {
+      const span = document.createElement("span");
+      span.className = "done";
+      span.textContent = " " + s.ok + "/" + s.total;
+      b.appendChild(span);
+    }
+    b.addEventListener("click", function() {
+      state.chapter = ch.id;
+      render();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function render() {
+  const ch = chapterById(state.chapter);
+  const main = $("main");
+  main.innerHTML = "";
+  const h2 = document.createElement("h2");
+  h2.textContent = ch.title;
+  const lead = document.createElement("p");
+  lead.className = "lead";
+  lead.textContent = ch.lead;
+  main.appendChild(h2);
+  main.appendChild(lead);
+
+  ch.questions.forEach(function(q, qi) {
+    const card = document.createElement("article");
+    card.className = "qcard";
+    card.id = "q-" + ch.id + "-" + qi;
+    const num = document.createElement("div");
+    num.className = "qnum";
+    num.textContent = "문제 " + (qi + 1);
+    const text = document.createElement("p");
+    text.className = "qtext";
+    text.textContent = q.q;
+    const box = document.createElement("div");
+    box.className = "choices";
+    const chosen = state.answers[key(ch.id, qi)];
+    const locked = typeof chosen === "number";
+    q.choices.forEach(function(label, ci) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.textContent = ["①","②","③","④"][ci] + "  " + label;
+      if (locked) {
+        btn.disabled = true;
+        if (ci === q.answer) btn.classList.add(chosen === ci ? "correct" : "missed");
+        if (ci === chosen && chosen !== q.answer) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function() { pick(ch.id, qi, ci); });
+      }
+      box.appendChild(btn);
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    if (locked) {
+      const good = chosen === q.answer;
+      exp.classList.add("show", good ? "ok" : "no");
+      exp.textContent = (good ? "정답이야! " : "아쉽다. ") + q.explain;
+    }
+    card.appendChild(num);
+    card.appendChild(text);
+    card.appendChild(box);
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  const s = scoreChapter(ch);
+  const t = scoreAll();
+  const sum = document.createElement("div");
+  sum.className = "summary";
+  const h3 = document.createElement("h3");
+  if (s.done === s.total) {
+    h3.textContent = s.ok === s.total ? "이 장을 모두 맞혔어! 정말 잘했어." : "이 장을 다 풀었어. " + s.ok + "개 맞혔어.";
+  } else {
+    h3.textContent = "보기를 누르면 바로 정답을 알려 줄게. " + (s.total - s.done) + "문제가 남았어.";
+  }
+  const p = document.createElement("p");
+  p.textContent = "이 장 " + s.ok + "/" + s.total + " · 전체 " + t.ok + "/" + t.total;
+  sum.appendChild(h3);
+  sum.appendChild(p);
+  if (t.done === t.total) {
+    const done = document.createElement("p");
+    done.innerHTML = "<strong>8장부터 14장까지 모두 풀었구나!</strong> 전체 " + t.ok + "개 맞혔어.";
+    sum.appendChild(done);
+  }
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn";
+  retry.textContent = "이 장 다시 풀기";
+  retry.addEventListener("click", function() { resetChapter(ch.id); });
+  const retryAll = document.createElement("button");
+  retryAll.type = "button";
+  retryAll.className = "btn secondary";
+  retryAll.textContent = "모든 장 다시 풀기";
+  retryAll.addEventListener("click", function() { resetAll(); });
+  actions.appendChild(retry);
+  actions.appendChild(retryAll);
+  const next = nextChapter(ch.id);
+  if (next) {
+    const nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "btn secondary";
+    nb.textContent = next.tab + "으로";
+    nb.addEventListener("click", function() {
+      state.chapter = next.id;
+      render();
+      window.scrollTo(0, 0);
+    });
+    actions.appendChild(nb);
+  }
+  sum.appendChild(actions);
+  main.appendChild(sum);
+
+  renderTabs();
+  updateScores();
+}
+
+function nextChapter(id) {
+  for (let i = 0; i < CHAPTERS.length - 1; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i + 1];
+  return null;
+}
+
+function pick(chId, qi, ci) {
+  const k = key(chId, qi);
+  if (typeof state.answers[k] === "number") return;
+  state.answers[k] = ci;
+  render();
+  const el = document.getElementById("q-" + chId + "-" + qi);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetChapter(id) {
+  Object.keys(state.answers).forEach(function(k) {
+    if (k.indexOf(id + "-") === 0) delete state.answers[k];
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function resetAll() {
+  state.answers = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
